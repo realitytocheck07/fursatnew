@@ -23,7 +23,8 @@
     "compress:phase2": "node scripts/compress-assets.mjs --phase=2",
     "compress:phase3": "node scripts/compress-assets.mjs --phase=3",
     "compress:phase4": "node scripts/compress-assets.mjs --phase=4",
-    "compress:reset": "node scripts/compress-assets.mjs --reset"
+    "compress:reset": "node scripts/compress-assets.mjs --reset",
+    "test:ask": "node --test tests/ask-phrases.test.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.2",

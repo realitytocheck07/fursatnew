@@ -52,10 +52,21 @@ if (dropped.length) console.warn('[ask] hidden (not in food.json/drinks.json at 
 const chips = {
   food: [
     ['I’m hungry', 'i-utensils'],
-    ['It’s raining', 'i-rain'],
-    ['Something spicy under 400', 'i-chilli']
+    ['Something spicy', 'i-chilli'],
+    ['Veg', 'i-leaf'],
+    ['Non veg', 'i-sprig'],
+    ['Protein'],
+    ['Kids'],
+    ['Couple'],
+    ['Family'],
+    ['Soft drinks'],
+    ['Hard drinks'],
+    ['Coffee'],
+    ['Latest'],
+    ['Menu'],
+    ['Order now']
   ],
-  drinks: [['Something refreshing'], ['Coffee'], ['Milk shake under 250'], ['Tea']]
+  drinks: [['Soft drinks'], ['Cool'], ['Hard drinks'], ['Coffee'], ['Milk shake'], ['Mocktails'], ['Tea'], ['Energy']]
 };
 // Reception desk data: confirmed values only (hours, phone and area from site.json; the unit number is TODO(client), so it is left out).
 const host = {
@@ -106,7 +117,7 @@ const host = {
       </div>
       <p class="ah-sr" id="as-status" role="status" aria-live="polite" aria-atomic="true"></p>
       <ul class="ah-chips" data-for="food" aria-label="Try one of these">
-        {chips.food.map(([t, ic]) => <li><button type="button" class="fk-press" data-mood={t}><svg viewBox="0 0 24 24" aria-hidden="true"><use href={'#' + ic}/></svg>{t}</button></li>)}
+        {chips.food.map(([t, ic]) => <li><button type="button" class="fk-press" data-mood={t}>{ic && <svg viewBox="0 0 24 24" aria-hidden="true"><use href={'#' + ic}/></svg>}{t}</button></li>)}
       </ul>
       <ul class="ah-chips" data-for="drinks" aria-label="Try one of these" hidden>{chips.drinks.map(([t]) => <li><button type="button" class="fk-press" data-mood={t}>{t}</button></li>)}</ul>
       <ul class="ah-desk" aria-label="Reception desk"><li class="ah-desk-l" aria-hidden="true">At the desk</li><li><button type="button" class="fk-btn fk-btn--ghost fk-btn--md" data-desk="reserve"><svg class="ah-di" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg>Reserve a table</button></li><li><button type="button" class="fk-btn fk-btn--ghost fk-btn--md" data-desk="hours"><svg class="ah-di" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>Hours</button></li><li><button type="button" class="fk-btn fk-btn--ghost fk-btn--md" data-desk="where"><svg class="ah-di" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Find us</button></li><li><button type="button" class="fk-btn fk-btn--ghost fk-btn--md" data-desk="party"><svg class="ah-di" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-party"/></svg>Parties</button></li><li><button type="button" class="fk-btn fk-btn--ghost fk-btn--md" data-desk="call"><svg class="ah-di" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Call</button></li><li><a class="fk-btn fk-btn--ghost fk-btn--md" data-rate href={site.address.review} target="_blank" rel="noopener" aria-label="Rate us on Google (opens in a new tab)"><svg class="ah-di" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>Rate us</a></li></ul>
@@ -143,9 +154,9 @@ const host = {
  function page(){var li=r.querySelectorAll('.rs-list>li');if(!li.length)return;var tot=Math.ceil(li.length/N);li.forEach(function(el,k){el.classList.toggle('pg',Math.floor(k/N)===pg);el.style.setProperty('--j',k%N)});var m=r.querySelector('.rs-more');if(m){var left=li.length-(pg+1)*N;m.textContent=left>0?'More picks ('+left+')':'Back to the first picks';m.hidden=tot<2}}
  /* try 6 rows, then fewer; at 3 rows switch to the tighter row, then go down to 1 */
  function fit(){r.classList.remove('tight');N=6;pg=0;page();var g=0;while(over()&&g++<14){if(N>3)N--;else if(!r.classList.contains('tight'))r.classList.add('tight');else if(N>1)N--;else break;page()}}
- function build(){var li=r.querySelectorAll('.rs-list>li');if(!li.length||r.querySelector('.rs-foot'))return;var f=document.createElement('div');f.className='rs-foot';var m=document.createElement('button');m.type='button';m.className='fk-btn fk-btn--md fk-btn--secondary fk-btn--on-dark rs-more';m.addEventListener('click',function(){var t=Math.ceil(r.querySelectorAll('.rs-list>li').length/N);pg=(pg+1)%t;page()});f.appendChild(m);var wa=r.querySelector('.rs-wa');if(wa)f.appendChild(wa);var fine=r.querySelector('.rs-fine');r.querySelector('.rs-list').after(f);if(fine)f.after(fine);fit()}
+ function build(){var li=r.querySelectorAll('.rs-list>li');if(!li.length||r.querySelector('.rs-foot'))return;var f=document.createElement('div');f.className='rs-foot';var m=document.createElement('button');m.type='button';m.className='fk-btn fk-btn--md fk-btn--secondary fk-btn--on-dark rs-more';m.addEventListener('click',function(){var t=Math.ceil(r.querySelectorAll('.rs-list>li').length/N);pg=(pg+1)%t;page()});f.appendChild(m);r.querySelectorAll('.rs-cta').forEach(function(c){f.appendChild(c)});var wa=r.querySelector('.rs-wa');if(wa)f.appendChild(wa);var fine=r.querySelector('.rs-fine');r.querySelector('.rs-list').after(f);if(fine)f.after(fine);fit()}
  addEventListener('resize',function(){if(!a.hidden&&r.querySelector('.rs-foot'))fit()});
- new MutationObserver(function(){a.hidden=r.hidden;if(!r.hidden)build()}).observe(r,{attributes:true,attributeFilter:['hidden'],childList:true});
+ new MutationObserver(function(){a.hidden=r.hidden;var ai=a.closest('.ah-in');if(ai)ai.classList.toggle('has-ans',!r.hidden);if(!r.hidden)build()}).observe(r,{attributes:true,attributeFilter:['hidden'],childList:true});
  x.addEventListener('click',function(){r.hidden=true;a.hidden=true;var q=document.getElementById('af-q');q&&q.focus()});})();
 </script>
 <script is:inline>
@@ -346,10 +357,54 @@ picture.ah-sl img{display:block;object-position:34% 55%}
   .ah-input::placeholder{font-size:15px}
   .ah-tabs button{padding:0 11px;font-size:.9rem}
 }
+/* ---------- answers: lead line, chips, buttons for the non-dish answers ---------- */
+.ah-ans .rs-lead{margin:-6px 58px 10px 88px;font:400 .9rem/1.4 var(--fk-sans);color:var(--as-on-green)}
+.ah-ans .rs-lead--big{margin:4px 4px 14px;font:400 1.1rem/1.5 var(--fk-serif);color:#fbf1dc}
+.ah-ans .rs-chips{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ah-ans .rs-chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(243,197,107,.7);background:rgba(255,255,255,.08);color:#fbf1dc;font:400 .85rem/1 var(--fk-sans)}
+.ah-ans .rs-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.ah-ans .rs.rs-plain{overflow:auto}
+.ah-ans .rs-foot{flex-wrap:wrap}
+.ah-chips li{flex:none}
+/* ---------- phone: ONE screen. The question is at the top, the answer (or the photo) fills the rest; only the answer list pages inside its panel ---------- */
+@media(max-width:900px){
+  .ah{height:100vh;height:var(--vvh,100svh);min-height:0;box-sizing:border-box;display:flex;flex-direction:column}
+  .ah-in{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px;padding:6px 14px calc(env(safe-area-inset-bottom,0px) + 82px)}
+  .ah-copy{order:0;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:10px;margin:0}
+  .ah-copy .ah-lead,.ah-flour,.ah-bg-g{display:none}
+  .ah .ah-h1{font-size:1.65rem;margin:0}
+  .ah-status{margin:0}
+  .ah-search{order:1;display:flex;flex-direction:column;min-width:0;width:100%;max-width:100%;align-self:stretch;box-sizing:border-box}
+  .ah-lbl{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ah-pill{order:1;min-height:54px}
+  .ah-tabs{order:2;align-self:flex-start;margin:8px 0 0}
+  .ah-tabs button{min-height:36px}
+  .ah-chips{order:3;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;margin:8px -14px 0;padding:0 14px 2px;scrollbar-width:none}
+  .ah-chips::-webkit-scrollbar{display:none}
+  .ah-chips button{min-height:40px;padding:0 14px}
+  .ah-hero,.ah-ans{order:2;flex:1 1 0;min-height:0;max-height:none;aspect-ratio:auto;contain:none}
+  .ah-hero{border-radius:28px}
+  .ah-in.has-ans .ah-hero{display:none}
+  html,body{height:var(--vvh,100svh);overflow:hidden}
+  .ah{height:calc(var(--vvh,100svh) - var(--ah-top,118px))}
+  .ah-in{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+  .sf-footer,#plan,.eh,.ah-btn[href="#plan"]{display:none!important}
+  .ah-desk{order:4;display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;gap:4px;margin:4px -14px 0;padding:0 14px;scrollbar-width:none}
+  .ah-desk::-webkit-scrollbar{display:none}
+  .ah-desk .ah-desk-l{display:none!important}
+  .ah-desk li{flex:none}
+  .ah-copy{margin-top:2px}
+  .ah-ans .rs{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:900px) and (max-height:700px){
+  .ah-desk{display:none}
+  .ah-ans .rs-lead{margin:-4px 54px 8px 70px;font-size:.85rem}
+}
 </style>
 <script is:inline type="application/json" id="ask-ok" set:html={JSON.stringify(okMap)} />
 <script is:inline type="application/json" id="ask-host-data" set:html={JSON.stringify(host)}></script>
 <script is:inline src="/js/ask-host.js"></script>
+<script is:inline src="/js/ask-core.js"></script>
 <script is:inline src="/js/ask.js"></script>
 <SiteFooter />
 <MobileBar active="ask" />
