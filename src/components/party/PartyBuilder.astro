@@ -1,6 +1,7 @@
 ---
 // "Build Your Celebration" (like INSPO-1): pick event type + guests + package, see the estimate, explore the menu, send on WhatsApp.
 // Everything (names, prices, dishes, add-ons) comes from party.json. Behaviour lives in public/js/party.js.
+import { courseIcon } from '../../lib/course-icons';
 import data from '../../data/party.json';
 const inr = (n: number) => '\u20b9' + n.toLocaleString('en-IN');
 const WA = '919059670033';
@@ -23,35 +24,6 @@ const pkgs = (data.packages as any[]).map((p) => {
 });
 const groups = data.groups as any[];
 const dot = (h: string) => (/non-veg/i.test(h) ? 'n' : /veg/i.test(h) ? 'v' : '');
-const rowIcon = (h: string) => {
-  const t = h.toLowerCase();
-  if (/drink/.test(t)) return '<path d="M5 4h14l-7 8z"/><path d="M12 12v8M8 20h8"/>';
-  if (/dessert/.test(t)) return '<path d="M5 12a7 7 0 0 1 14 0z"/><path d="M6 12l1.5 8h9L18 12"/><circle cx="12" cy="4.5" r="1.3"/>';
-  if (/rice|biryani|pulav/.test(t)) return '<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-1.5 1-1.5 1-3M12 8c0-1.5 1-1.5 1-3M16 8c0-1.5 1-1.5 1-3"/>';
-  if (/non-veg/.test(t) && /appetizer|starter|fry/.test(t)) return '<path d="M14.5 4.5a5 5 0 0 1 5 5c0 3-3 5-6 5l-3-3c0-3 1-7 4-7z"/><path d="M10.5 13.5L5 19M4 16l4 4"/>';
-  if (/soup|dal|curr|main/.test(t)) return '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M12 3v4M10 3h4"/>';
-  if (/appetizer|starter|fry|salad/.test(t)) return '<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19L14 10"/>';
-  if (/bread/.test(t)) return '<path d="M4 14a8 6 0 0 1 16 0v4H4z"/><path d="M9 11l1 3M13 11l1 3"/>';
-  return '<path d="M3 20h18"/><path d="M20 16a8 8 0 1 0-16 0"/><path d="M12 4v4M10 4h4"/>';
-};
-const secIcon = (h: string) => {
-  const t = h.toLowerCase();
-  if (/drink/.test(t)) return '<path d="M7 4h10l-1.2 15a1.5 1.5 0 0 1-1.5 1.4H9.7a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M7.6 10h8.8"/>';
-  if (/dessert|sweet/.test(t)) return '<path d="M3 17V11l18-4.5V17z"/><path d="M3 14l18-4.5"/><path d="M3 17h18"/>';
-  if (/rice|biryani|pulao|pulav/.test(t)) return '<path d="M3.5 12h17a8.5 8.5 0 0 1-17 0z"/><path d="M7 12c1-3 3-4 5-4s4 1 5 4"/><path d="M10 9.6h.01M13 9h.01M14.6 10.6h.01M9 11h.01"/>';
-  if (/starter|appetizer/.test(t)) return '<path d="M4 16a8 8 0 0 1 16 0z"/><path d="M3 19h18"/><path d="M12 8V6.5M10.5 6.5h3"/>';
-  if (/main|curr/.test(t)) return '<path d="M3.5 12h17a8.5 8.5 0 0 1-17 0z"/><path d="M7 12c0-3 2.2-4.5 5-4.5s5 1.5 5 4.5"/>';
-  if (/accompan/.test(t)) return '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.7 1.1-5.9L3.5 9.7l5.9-.8z"/>';
-  return '<circle cx="12" cy="12" r="3.2"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/>';
-};
-const addIcon = (n: string) => {
-  const t = n.toLowerCase();
-  if (/seafood/.test(t)) return '<path d="M3 12c3-5 8-6 13-3l5-2v10l-5-2c-5 3-10 2-13-3z"/><circle cx="8" cy="11" r=".8"/>';
-  if (/chicken|mutton/.test(t)) return '<path d="M14.5 4.5a5 5 0 0 1 5 5c0 3-3 5-6 5l-3-3c0-3 1-7 4-7z"/><path d="M10.5 13.5L5 19M4 16l4 4"/>';
-  if (/main/.test(t)) return '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M12 3v4M10 3h4"/>';
-  if (/dessert/.test(t)) return '<path d="M5 12a7 7 0 0 1 14 0z"/><path d="M6 12l1.5 8h9L18 12"/><circle cx="12" cy="4.5" r="1.3"/>';
-  return '<path d="M4 12a8 8 0 0 0 16 0z"/><path d="M8 12c0-4 2-6 4-8 2 2 4 4 4 8"/>';
-};
 const pick = (r?: string) => (r && /any\s+\d+/i.test(r) ? 'Pick ' + r.toLowerCase() : '');
 const initial = pkgs.find((x) => x.id === 'platinum') || pkgs[0];
 const initGuests = 25;
@@ -119,9 +91,9 @@ const client = { groups: groups.map((g) => ({ id: g.id, label: g.label })), pkgs
                   <div class="pb-inc-in">
                     <dl class="pb-dl">
                       {x.p.sections?.map((s: any) => (
-                        <div><dt><svg class="pb-di" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={secIcon(s.h)} />{s.h}</dt><dd>{x.group === 'banquet' ? (s.rule ? s.rule : (s.items || s.lines).join(' \u00b7 ')) : (s.lines || s.items).join(' \u00b7 ')}</dd></div>
+                        <div><dt><svg class="pb-di" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={courseIcon(s.h)} />{s.h}</dt><dd>{x.group === 'banquet' ? (s.rule ? s.rule : (s.items || s.lines).join(' \u00b7 ')) : (s.lines || s.items).join(' \u00b7 ')}</dd></div>
                       ))}
-                      {x.p.drinks && <div><dt><svg class="pb-di" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={secIcon('Drinks')} />Drinks{x.p.drinks.serve ? ' \u00b7 ' + x.p.drinks.serve : ''}</dt><dd>{[...(SHOW_LIQUOR_BRANDS ? x.p.drinks.brands : []), ...x.p.drinks.lines].join(' \u00b7 ')}</dd></div>}
+                      {x.p.drinks && <div><dt><svg class="pb-di" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={courseIcon('Drinks')} />Drinks{x.p.drinks.serve ? ' \u00b7 ' + x.p.drinks.serve : ''}</dt><dd>{[...(SHOW_LIQUOR_BRANDS ? x.p.drinks.brands : []), ...x.p.drinks.lines].join(' \u00b7 ')}</dd></div>}
                     </dl>
                     {x.group === 'bar' && <p class="pb-age">Alcohol is served to guests aged 21 and above only.</p>}
                     {x.group === 'banquet' && <a class="pb-build" href={`/banquet?pkg=${x.id}#packages`}>Choose the dishes for this menu <span aria-hidden="true">&rarr;</span></a>}
@@ -161,7 +133,7 @@ const client = { groups: groups.map((g) => ({ id: g.id, label: g.label })), pkgs
           {(data.choices as any[]).map((c, i) => (
             <div class="pb-row" data-row={i}>
               <button type="button" class="pb-row-b" aria-expanded="false" aria-controls={`pb-rp-${i}`} id={`pb-rb-${i}`}>
-                <span class="pb-tile" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={rowIcon(c.h)} /></span>
+                <span class="pb-tile" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={courseIcon(c.h)} /></span>
                 <span class="pb-row-t">{c.h}</span>
                 <span class="pb-row-k" data-pick></span>
                 <svg class="pb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -185,7 +157,7 @@ const client = { groups: groups.map((g) => ({ id: g.id, label: g.label })), pkgs
               return (
                 <div class="pb-row">
                   <button type="button" class="pb-row-b" aria-expanded="false" aria-controls={`pb-rp-${x.id}-${i}`} id={`pb-rb-${x.id}-${i}`}>
-                    <span class="pb-tile" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={rowIcon(s.h)} /></span>
+                    <span class="pb-tile" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={courseIcon(s.h)} /></span>
                     <span class="pb-row-t">{s.h}</span>
                     <span class="pb-row-k">{pick(s.rule) || 'Included'}</span>
                     <svg class="pb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -206,7 +178,7 @@ const client = { groups: groups.map((g) => ({ id: g.id, label: g.label })), pkgs
         <h3 class="pb-h3 pb-h3--r pb-h3--add"><span class="pb-n" aria-hidden="true"></span>Add-ons</h3>
         <ul class="pb-adds">
           {(data.addons as any[]).map((a) => (
-            <li class="pb-add"><span class="pb-tile pb-tile--s" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={addIcon(a.n)} /></span><span class="pb-add-n">{a.n}</span><b class="pb-add-p">{'\u20b9' + a.p}</b></li>
+            <li class="pb-add"><span class="pb-tile pb-tile--s" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={courseIcon(a.n)} /></span><span class="pb-add-n">{a.n}</span><b class="pb-add-p">{'\u20b9' + a.p}</b></li>
           ))}
         </ul>
         <p class="pb-fine">Add-on prices are as printed on the Fursat party menu.</p>

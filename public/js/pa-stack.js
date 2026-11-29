@@ -74,26 +74,29 @@
   w.addEventListener('resize', onScroll); frame();
 
   /* 3) hero buttons: land the target panel exactly where it sticks (under the header), smooth on the real scroller */
-  var ids = { 'pa-packs': 1, 'pa-plan': 3 };
-  function landY(i) {
-    var sc = scroller(), y0 = getY(), top = stack.getBoundingClientRect().top + y0;
-    if (sc) top = stack.getBoundingClientRect().top - sc.getBoundingClientRect().top + y0;
-    for (var j = 0; j < i; j++) top += panels[j].offsetHeight;
-    return Math.max(0, Math.round(top - (i === 0 ? 0 : shH())));
+  var ids = { 'pa-packs': 1, 'pa-plan': 1 };
+  /* land the real target element (not a panel index) just under the sticky header; a missing element never throws */
+  function landY(el) {
+    var sc = scroller(), top = el.getBoundingClientRect().top;
+    if (sc) top -= sc.getBoundingClientRect().top;
+    return Math.max(0, Math.round(getY() + top - shH()));
   }
-  function go(i, smooth) {
-    var y = landY(i), sc = scroller();
+  function go(el, smooth) {
+    if (!el) return false;
+    var y = landY(el), sc = scroller();
     if (sc) sc.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
     else w.scrollTo({ top: y, left: 0, behavior: smooth ? 'smooth' : 'auto' });
+    return true;
   }
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#pa-"]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var k = a.getAttribute('href').slice(1);
     if (!(k in ids)) return;
-    e.preventDefault(); go(ids[k], !calm);
-    var t = d.getElementById(k); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+    var t = d.getElementById(k); if (!t) return;
+    e.preventDefault(); go(t, !calm);
+    t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
   });
   var h = location.hash.slice(1);
-  if (h in ids) w.addEventListener('load', function () { go(ids[h], false); });
+  if (h in ids) w.addEventListener('load', function () { go(d.getElementById(h), false); });
 })();

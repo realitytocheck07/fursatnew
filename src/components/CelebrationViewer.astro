@@ -77,20 +77,53 @@ if (dlg) {
     return all.filter((el) => !el.closest('[hidden]'));
   };
 
-  function paint(i: number, dir: number) {
-    idx = (i + items.length) % items.length;
-    const el = items[idx];
-    const w = Number(el.dataset.cvW) || 640;
-    const h = Number(el.dataset.cvH) || 853;
-    dlg!.style.setProperty('--cv-r', String(w / h));
-    img.width = w; img.height = h;
-    img.alt = el.dataset.cvAlt || '';
-    img.src = el.dataset.cvFull || '';
-    count.textContent = `${idx + 1} / ${items.length}`;
-    if (dir) {
-      img.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: 'translateX(0)' }], { duration: 220, easing: EASE });
+  /* A photo is only swapped in once it has decoded on a detached Image: until then the current photo stays on screen (no empty frame). A failed load keeps the old photo. */
+  const decoded = new Map<string, Promise<boolean>>();
+  function ready(url: string): Promise<boolean> {
+    if (!url) return Promise.resolve(false);
+    let p = decoded.get(url);
+    if (!p) {
+      const im = new Image();
+      im.src = url;
+      p = (im.decode ? im.decode() : new Promise<void>((ok, no) => { im.onload = () => ok(); im.onerror = () => no(); }))
+        .then(() => true, () => { decoded.delete(url); return false; });
+      decoded.set(url, p);
     }
-    [1, -1].forEach((d) => { const n = items[(idx + d + items.length) % items.length]; if (n) new Image().src = n.dataset.cvFull || ''; });
+    return p;
+  }
+  let seq = 0;
+  let tgt = 0;
+
+  function paint(i: number, dir: number) {
+    const target = (i + items.length) % items.length;
+    const el = items[target];
+    const url = el.dataset.cvFull || '';
+    const my = ++seq;
+    tgt = target;
+    const show = (src: string) => {
+      idx = target;
+      const w = Number(el.dataset.cvW) || 640;
+      const h = Number(el.dataset.cvH) || 853;
+      dlg!.style.setProperty('--cv-r', String(w / h));
+      img.width = w; img.height = h;
+      img.alt = el.dataset.cvAlt || '';
+      img.src = src;
+      count.textContent = `${idx + 1} / ${items.length}`;
+      if (dir) {
+        img.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: 'translateX(0)' }], { duration: 220, easing: EASE });
+      }
+    };
+    const ahead = () => { [1, -1, 2, -2].forEach((d) => { const n = items[(target + d + items.length * 2) % items.length]; if (n) ready(n.dataset.cvFull || ''); }); };
+    if (dir === 0) {
+      /* opening: show the tile's small picture at once if it has one, then the full photo when it has decoded */
+      const sb = el.closest('.ch-sb');
+      const th = el.querySelector('img') || (sb ? sb.querySelectorAll('.ch-sl')[Array.from(sb.querySelectorAll('.ch-cvb')).indexOf(el)]?.querySelector('img') : null);
+      show((th && th.complete && th.naturalWidth && th.currentSrc) || url);
+      ready(url).then((ok) => { if (ok && my === seq && img.getAttribute('src') !== url) img.src = url; });
+    } else {
+      ready(url).then((ok) => { if (my !== seq) return; if (ok) show(url); else tgt = idx; });
+    }
+    ahead();
   }
 
   function open(t: HTMLElement) {
@@ -112,7 +145,7 @@ if (dlg) {
       .then(() => { closing = false; dlg!.close(); });
   }
 
-  const go = (d: number) => { if (items.length > 1) paint(idx + d, d); };
+  const go = (d: number) => { if (items.length > 1) paint(tgt + d, d); };
 
   document.addEventListener('click', (e) => {
     const t = (e.target as Element).closest<HTMLElement>('[data-cv-full]');
@@ -121,6 +154,7 @@ if (dlg) {
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
   dlg.addEventListener('close', () => {
     items = [];
+    seq++;
     img.removeAttribute('src');
     if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
     opener = null;

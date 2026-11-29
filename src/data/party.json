@@ -439,19 +439,16 @@
   {
    "id": "b1049",
    "group": "banquet",
-   "name": "Package 1049 · Veg",
+   "name": "Package 1049",
    "price": 1049,
-   "veg": true,
    "tone": "red",
    "sections": [
     {
      "h": "Welcome drink (mocktail)",
-     "rule": "Any 2",
+     "rule": "Any 1",
      "items": [
       "Orange Chaska",
-      "Virgin Mojito",
-      "Blue Lagoon",
-      "Fruit Punch"
+      "Virgin Mojito"
      ]
     },
     {
@@ -459,44 +456,56 @@
      "rule": "Any 1",
      "items": [
       "Veg Manchow Soup",
-      "Tomato Soup",
-      "Sweet Corn Soup",
-      "Hot n Sour Soup"
+      "Tomato Soup"
      ]
     },
     {
      "h": "Salad",
-     "rule": "Any 2",
+     "rule": "Any 1",
      "items": [
       "Green Salad",
-      "Russian Salad",
-      "Waldorf Salad",
-      "Aloo Papadi Salad"
+      "Russian Salad"
      ]
     },
     {
      "h": "Veg starters",
-     "rule": "Any 4",
+     "rule": "Any 2",
      "items": [
-      "Baby Corn Lollipop",
-      "Gongura Paneer Vepudu",
-      "Mini Burmese Parcel",
-      "Shanghai Roll",
-      "Paneer Tikka",
-      "Tempura Broccoli Bites",
-      "Jalapeno Cheese Balls",
-      "Beetroot Cheesy Sticks"
+      "Baby Corn Manchurian",
+      "Kothameera Paneer",
+      "Veg Manchurian",
+      "Bhutan Veg"
+     ]
+    },
+    {
+     "h": "Non-veg starters",
+     "rule": "Any 2",
+     "items": [
+      "Apollo Fish",
+      "Fish Tikka",
+      "Karivepaku Kodi Vepudu",
+      "Buhari Chicken 65",
+      "Chicken Tikka"
      ]
     },
     {
      "h": "Rice, veg",
-     "rule": "Any 2",
+     "rule": "Any 1",
      "items": [
       "Veg Dum Biryani",
       "Brown Onion Bagara Rice",
       "Gongura Paneer Pulao",
-      "Kothameera Paneer Pulao",
-      "Coconut Rice"
+      "Kothameera Paneer Pulao"
+     ]
+    },
+    {
+     "h": "Rice, non-veg",
+     "rule": "Any 1",
+     "items": [
+      "Chicken Dum Biryani",
+      "Fursat Spl Chicken Pulao",
+      "Chicken Fry Piece Pulao (Bone)",
+      "Chicken 65 Biryani"
      ]
     },
     {
@@ -507,6 +516,16 @@
       "Palak Paneer",
       "Mix Veg Curry",
       "Guttivankaya"
+     ]
+    },
+    {
+     "h": "Non-veg curries",
+     "rule": "Any 1",
+     "items": [
+      "Telangana Chicken Curry",
+      "Chettinad Chicken",
+      "Chepala Pulusu",
+      "Fish Masala"
      ]
     },
     {
@@ -521,13 +540,9 @@
     },
     {
      "h": "Indian breads",
-     "rule": "Any 2",
+     "rule": "",
      "items": [
-      "Roti",
-      "Naan",
-      "Butter Naan",
-      "Kulcha",
-      "Garlic Naan"
+      "Roti / Naan"
      ]
     },
     {
@@ -544,12 +559,9 @@
     },
     {
      "h": "Desserts",
-     "rule": "Any 2",
+     "rule": "Any 1",
      "items": [
-      "Melange Fruit Pudding",
-      "Double ka Meetha",
-      "Chocolate Brownie",
-      "Apricot Delight",
+      "Gulab Jamun",
       "Kadhu ka Kheer",
       "Vanilla Ice Cream"
      ]
@@ -869,7 +881,7 @@
    "sections": [
     {
      "h": "Welcome drink (mocktail)",
-     "rule": "Any 2",
+     "rule": "Any 1",
      "items": [
       "Orange Chaska",
       "Virgin Mojito",
@@ -1003,7 +1015,7 @@
     },
     {
      "h": "Desserts",
-     "rule": "Any 2",
+     "rule": "Any 3",
      "items": [
       "Melange Fruit Pudding",
       "Double ka Meetha",
