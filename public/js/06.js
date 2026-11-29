@@ -32,15 +32,16 @@ if(calm||seen){finish()}else{H.classList.add("lock");frame(0);window.__fzGo=func
    - No tap (auto-enter after 3 s): the intro is silent, the reel plays MUTED from its 0:00; "Sound on" unmutes the reel in place. Sound turned on during the intro: the song joins at the intro's clock (seek only in the buffered part; if it cannot seek it stays silent and the reel gets the sound at hand-over).
    - Skip intro: the song fades out in 150 ms, the reel starts from 0:00 (muted or not as the sound state says). Slow / Save-Data network: no song, the old 540 reel, muted. If the browser refuses sound the reel stays muted and the button shows "Sound on".
    sessionStorage['fk-sound'] ('1' on) + window events fk:sound {on} and fk:music {id:"main"}; other players (drinks, tour) take over via fk:music. */
-var IV=.85,ac,an,fd,avg=0,last=0,B=0,sb=$("snd"),fkb=$("fksndb"),fkv=$("fksndv"),ended=false,rf=$("fxrvf"),viaReel=false;
+var V,IV=.85,ac,an,fd,avg=0,last=0,B=0,sb=$("snd"),fkb=$("fksndb"),fkv=$("fksndv"),ended=false,rf=$("fxrvf"),viaReel=false;
 var M={a:new Audio("/assets/audio/intro-song.mp3"),on:false,f:0};M.a.preload="none";M.a.volume=0;
 function flag(v){try{sessionStorage.setItem("fk-sound",v?"1":"0")}catch(e){}}
 function emit(n,d){window.dispatchEvent(new CustomEvent(n,{detail:d}))}
 function fade(t,v,ms,cb){cancelAnimationFrame(t.f);var s=t.a.volume,t0=performance.now();(function f(n){var k=cl((n-t0)/ms,0,1);t.a.volume=s+(v-s)*k;if(k<1)t.f=requestAnimationFrame(f);else if(cb)cb()})(t0)}
-function ui(){var v=M.on,t=v?"Sound off":"Sound on",l=v?"Turn sound off":"Turn sound on";
- /* #rsnd is the sound button of the hero reel: shown while the reel is on screen, "Sound on" (muted reel) or "Reel sound off" */
- var rsb=$("rsnd");if(rsb){var ro=!!(rf&&hero.classList.contains("reel-on")&&!rf.ended&&!rf.error);rsb.hidden=!ro;rsb.setAttribute("aria-label",v?"Turn reel sound off":"Turn sound on");rsb.lastElementChild.textContent=v?"Reel sound off":"Sound on"}
- if(fkb){fkb.removeAttribute("aria-pressed");fkb.lastElementChild.textContent=t;fkb.setAttribute("aria-label",l)}}
+function sbset(b,on){b.dataset.on=on?"1":"0";b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Sound on":"Sound off")}
+function ui(){var v=M.on;
+ /* one round button on the hero: the reel's audio while the reel is on screen (#rsnd), the vibe track after it (#snd). Same corner, same look. */
+ var rsb=$("rsnd");if(rsb){var ro=!!(rf&&hero.classList.contains("reel-on")&&!rf.ended&&!rf.error);rsb.hidden=!ro;sbset(rsb,v);if(sb)sb.hidden=ro&&!(V&&V.on);if(ro&&!v&&!rsb.dataset.p){rsb.dataset.p="1";rsb.classList.add("pulse")}}
+ if(fkb)sbset(fkb,v)}
 function hook(a){if(ac||!/^https?:/.test(location.protocol))return;try{ac=new(window.AudioContext||window.webkitAudioContext)();var s=ac.createMediaElementSource(a);an=ac.createAnalyser();an.fftSize=256;fd=new Uint8Array(an.frequencyBinCount);s.connect(an);an.connect(ac.destination)}catch(e){an=null}}
 /* true while the intro song is audibly playing */
 window.__fzSongOn=function(){return !!(M.on&&!viaReel&&!M.a.paused&&!M.a.ended)};
@@ -76,8 +77,8 @@ function toggle(sync){M.on?stop():play(sync)}
 /* v5.62 VIBE WITH US: a separate track (611fb91032.mp3, from 27 s, looping) on its own button #snd.
    The reel's own sound (the song carried by the hero video) has NO play button: it comes with the video after the Enter tap, and while it plays #rsnd offers to switch it off.
    Vibe and reel sound never play together: starting one stops the other. To use another song, change VIBE_SRC. */
-var VIBE_SRC="/assets/611fb91032.mp3",VIBE_START=27,V={a:new Audio(VIBE_SRC),on:false,f:0};V.a.preload="none";V.a.loop=true;V.a.volume=0;
-function vui(){if(!sb)return;var v=V.on;sb.removeAttribute("aria-pressed");sb.lastElementChild.textContent=v?"Vibe off":"Vibe with us";sb.setAttribute("aria-label",v?"Turn vibe music off":"Play vibe music");if(v)sb.classList.remove("nudge")}
+var VIBE_SRC="/assets/611fb91032.mp3",VIBE_START=27;V={a:new Audio(VIBE_SRC),on:false,f:0};V.a.preload="none";V.a.loop=true;V.a.volume=0;
+function vui(){if(!sb)return;var v=V.on;sbset(sb,v);if(v)sb.classList.remove("nudge")}
 function vfade(v,ms,cb){cancelAnimationFrame(V.f);var s=V.a.volume,t0=performance.now();(function f(n){var k=cl((n-t0)/ms,0,1);V.a.volume=s+(v-s)*k;if(k<1)V.f=requestAnimationFrame(f);else if(cb)cb()})(t0)}
 /* dance: route the vibe track through the same analyser the song and the reel use, so Ask Fursat dances to ANY music that is playing (needs http/https; without it the 120 bpm pulse takes over) */
 var vh=false;

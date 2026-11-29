@@ -391,21 +391,27 @@ window.FursatConcierge={open:openIt,route:route};
     if(!m.src&&stg)stg.click();
     var p=m.play();if(p&&p.catch)p.catch(function(){});
     var sw=false;
-    function swap(){if(sw)return;sw=true;hero.classList.remove("reel-on");m.classList.add("zin");rv.classList.add("out");hero.classList.add("reel-again");placeAgain(4200);
+    function swap(){if(sw)return;sw=true;hero.classList.remove("reel-on");m.classList.add("zin");rv.classList.add("out");hero.classList.add("reel-again");placeAgain(4200);if(rep)reshrink();
       clearTimeout(cleanT);cleanT=setTimeout(function(){m.classList.remove("zin");halt();rv.style.visibility="hidden"},700)}
     frame(m,swap,1500)}                             /* the reel's last frame stays up until a master frame is decoded */
   /* U2: "Watch again": the master keeps playing while the reel reloads; when it can play, swap in one frame */
+  var rep=false;
+  function reshrink(){setTimeout(function(){hero.classList.remove("fxs-now");hero.classList.add("fxs-go");setTimeout(function(){hero.classList.add("fxs-done")},1700)},800)}   /* a replayed round ends: shrink to the card again, same as the first time */
   function replay(){if(st!=="done")return;st="wait";warm=false;clearTimeout(cleanT);hero.classList.remove("reel-again");
+    var shr=hero.classList.contains("fxm")&&hero.classList.contains("fxs-on"),gd=!shr,rdy=false;
+    if(shr){rep=true;hero.classList.remove("fxs-now","fxs-go","fxs-done");hero.classList.add("fxs-grow");setTimeout(function(){gd=true;if(rdy&&!fin)go()},900)}   /* HERO-CTRL: card/tile/mascot leave in .3 s, the window grows back to full size in .85 s, then the reel starts at 0:00 */
     if(bar)bar.style.transform="scaleX(0)";
     [fg,bg].forEach(function(x){if(x){x.preload="auto";x.load()}});loaded=true;bgL=true;
     var fin=false,t;
-    function go(){if(fin)return;fin=true;clearTimeout(t);fg.removeEventListener("canplay",go);
+    function cp(){rdy=true;if(gd)go()}
+    function go(){if(fin)return;fin=true;clearTimeout(t);fg.removeEventListener("canplay",cp);
+      if(shr)hero.classList.remove("fxs-grow");
       st="play";window.__fzReel.on=true;
       if(window.__fzReel.heard&&window.__fzReplayOn)window.__fzReplayOn();else try{fg.muted=true}catch(e){}   /* AV1: replay keeps the reel sound only if it was on when the reel ended */
       if(pv&&paused()){pv.dataset.s="playing";pv.setAttribute("aria-label","Pause background video")}
       rv.style.visibility="";rv.classList.remove("out");m.classList.remove("zin");hero.classList.add("reel-on");m.pause();run()}
-    fg.addEventListener("canplay",go);
-    t=setTimeout(function(){if(fin)return;fin=true;fg.removeEventListener("canplay",go);st="done";hero.classList.add("reel-again");placeAgain(300)},15000)}
+    fg.addEventListener("canplay",cp);
+    t=setTimeout(function(){if(fin)return;fin=true;fg.removeEventListener("canplay",cp);if(shr){hero.classList.remove("fxs-grow");hero.classList.add("fxs-go","fxs-done")}st="done";hero.classList.add("reel-again");placeAgain(300)},15000)}
   if(ag)ag.addEventListener("click",replay);
   /* phone: the card with "Book a table" sits at the bottom, so the pill rides just above the card (and the elephant on it): bottom-left of the video, clear of the Book button and the ribbon. Position = one translateY, tracked while the card slides in. */
   function placeAgain(ms){if(!ag)return;var t0=Date.now();(function f(){
