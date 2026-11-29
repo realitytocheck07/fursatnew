@@ -54,14 +54,20 @@ function fetchAll(){if(getComputedStyle(tile).display==='none')return;
  Promise.all([ld(fc[0],B+'lz-a-720.webp'),ld(fc[1],B+'lz-b-720.webp')]).then(function(){facesOk=fc[0].naturalWidth>0&&fc[1].naturalWidth>0;arm()});
  dishP=Promise.all([ld(di[0],B+'lz-burger-900.webp'),ld(di[1],B+'lz-tira-900.webp')]).then(function(){return di[0].naturalWidth>0&&di[1].naturalWidth>0})}
 function sync(){var p=document.hidden||!vis;anims.forEach(function(a){if(p){if(a.playState==='running')a.pause()}else if(a.playState==='paused')a.play()})}
-function reveal(k,delay){var D=2650,o=550/D,h=1650/D+o,c='circle(0% at '+C[k][0]+'% '+C[k][1]+'%)',f='circle(90% at '+C[k][0]+'% '+C[k][1]+'%)',op='cubic-bezier(.22,1,.36,1)',cl='cubic-bezier(.32,.72,0,1)';
- var a=dh[k].animate([{clipPath:c,easing:op},{clipPath:f,offset:o},{clipPath:f,offset:h,easing:cl},{clipPath:c}],{duration:D,delay:delay});
- var z=di[k].animate([{transform:'scale(1.14)',transformOrigin:C[k][0]+'% '+C[k][1]+'%',easing:op},{transform:'scale(1)',offset:o},{transform:'scale(1)'}],{duration:D,delay:delay});
+function reveal(k,delay,t){t=t||0;var f=k?1.9:1,D=2650,o=550/D,h=1650/D+o,x=C[k][0]/f+t,y=C[k][1],c='circle(0% at '+C[k][0]+'% '+C[k][1]+'%)',g='circle(90% at '+C[k][0]+'% '+C[k][1]+'%)',op='cubic-bezier(.22,1,.36,1)',cl='cubic-bezier(.32,.72,0,1)',tr='translate3d('+t+'%,0,0) ',org=x+'% '+y+'%';
+ var a=dh[k].animate([{clipPath:c,easing:op},{clipPath:g,offset:o},{clipPath:g,offset:h,easing:cl},{clipPath:c}],{duration:D,delay:delay});
+ var z=di[k].animate([{transform:tr+'scale(1.14)',transformOrigin:org,easing:op},{transform:tr+'scale(1)',offset:o},{transform:tr+'scale(1)'}],{duration:D,delay:delay});
  anims.push(a,z);return D}
-function arm(){if(armed||!facesOk||!hero.classList.contains('fxs-go'))return;armed=true;mo&&mo.disconnect();hero.classList.add('fxs-ladyon');
+/* lens change: first reveal (left burger, right cocktail), then every 3.8 s the picture changes once more (left: burger, face, burger, face, burger; right: cocktail, tiramisu, face), 3 rounds at most, then both rest on the full face. The right photo is one wide picture panned with translate, no filter. */
+function run(){anims.forEach(function(a){a.cancel()});anims=[];
  var t=performance.now(),ent=hero.classList.contains('fxm')?2400:1900;
- (dishP||Promise.resolve(false)).then(function(ok){if(!ok||!L.isConnected)return;var wait=Math.max(0,ent-(performance.now()-t)),d=reveal(0,wait);reveal(1,wait+d+150);sync()})}
-var mo=window.MutationObserver?new MutationObserver(arm):null;mo&&mo.observe(hero,{attributes:true,attributeFilter:['class']});
+ (dishP||Promise.resolve(false)).then(function(ok){if(!ok||!L.isConnected)return;var wait=Math.max(0,ent-(performance.now()-t)),P=3800,d=reveal(0,wait),r=wait+d+150;
+  reveal(1,r,-3);reveal(0,wait+P);reveal(1,r+P,-32);reveal(0,wait+2*P);sync()})}
+function arm(){if(armed||!facesOk||!hero.classList.contains('fxs-go'))return;armed=true;wasGo=true;hero.classList.add('fxs-ladyon');run()}
+var wasGo=false;
+function obs(){var g=hero.classList.contains('fxs-go');if(!armed){arm();return}
+ if(g&&!wasGo)run();else if(!g&&wasGo){anims.forEach(function(a){a.cancel()});anims=[]}wasGo=g}
+var mo=window.MutationObserver?new MutationObserver(obs):null;mo&&mo.observe(hero,{attributes:true,attributeFilter:['class']});
 if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting;sync()}).observe(hero);
 document.addEventListener('visibilitychange',sync);
 var go=false;function start(){if(go)return;go=true;(window.requestIdleCallback||function(f){setTimeout(f,300)})(fetchAll,{timeout:2500})}
@@ -200,8 +206,11 @@ function open(){wrap.removeAttribute('inert');wrap.removeAttribute('aria-hidden'
 var M=matchMedia('(max-width:767px)').matches,armed=false,rzT=0;
 if(M)hero.classList.add('fxm');
 function fxmGeo(){
+ hero.classList.remove('fxs-nop');
  var hh=hero.clientHeight,pw=hero.clientWidth,mq=parseFloat(getComputedStyle(hero).getPropertyValue('--mq-h'))||56,ph=hh-mq,ch=wrap.offsetHeight,
-  top=8,wb=hh-mq-8-ch-56,wh=Math.max(120,wb-top),k=Math.max((pw-24)/pw,wh/ph),st=hero.style;
+  top=8,wb=hh-mq-8-ch-56,wh=Math.max(120,wb-top),k,st=hero.style;
+ if(pw<=430&&wh<220){hero.classList.add('fxs-nop');ch=wrap.offsetHeight;wb=hh-mq-8-ch-56;wh=Math.max(120,wb-top)}
+ k=Math.max((pw-24)/pw,wh/ph);
  wb=top+wh;
  st.setProperty('--fxm-b',(ph-wb)+'px');
  st.setProperty('--fxm-k',k.toFixed(4));
@@ -385,6 +394,7 @@ html .fxhero.fxs-go .fx-stage::before{opacity:0;transition:opacity .4s ease}
 .fxs-hf-a .fxs-dish{clip-path:circle(0% at 64.3% 46.2%)}
 .fxs-hf-b .fxs-dish{clip-path:circle(0% at 34.4% 45.3%)}
 .fxs-dish img{display:block;width:100%;height:100%;object-fit:cover}
+.fxs-hf-b .fxs-dish img{width:190%;max-width:none}
 .fxs-ring{position:absolute;inset:0;border-radius:var(--lr,16px);pointer-events:none;opacity:0;box-shadow:0 18px 36px -18px rgba(60,32,8,.55),0 0 0 1px rgba(214,160,64,.55)}
 html .fxhero.fxs-go.fxs-ladyon .fxs-hf{opacity:1;transform:none;transition:opacity .5s ease-out calc(.65s + var(--o,0s)),transform .6s cubic-bezier(.34,1.4,.64,1) calc(.65s + var(--o,0s))}
 html .fxhero.fxs-go.fxs-ladyon .fxs-ring{opacity:1;transition:opacity .4s ease-out 1.3s}
@@ -422,8 +432,8 @@ html .fxhero.fxs-now *{transition:none!important}
 @media (max-width: 899px) {
   html .fxhero.fxs-on .fx-pl{left:0;right:0;top:0;bottom:auto;width:auto;height:56%;flex:none;min-height:0}
   html .fxhero .fxs-wrap{left:12px;right:12px;bottom:calc(var(--mq-h) + 8px)}
-  .fxs-tile{position:absolute;right:8px;bottom:calc(100% + 60px);z-index:2;width:var(--lw);aspect-ratio:1440 / 697;--lw:clamp(150px,42vw,176px);--lr:14px}
-  @media (min-width:600px){.fxs-tile{--lw:220px}}
+  .fxs-tile{position:absolute;right:6px;bottom:calc(100% - 22px);z-index:2;width:var(--lw);aspect-ratio:1440 / 697;--lw:clamp(112px,33vw,152px);--lr:14px}
+  @media (min-width:600px){.fxs-tile{--lw:190px;bottom:calc(100% - 66px)}}
   .fxs-card{padding:40px 18px 18px;border-radius:24px}
   .fxs-el{left:-6px;top:-54px;width:90px}
   .fxs-h{--fxs-h1:clamp(26px,8vw,34px)}
@@ -460,12 +470,13 @@ html .fxhero.fxs-now *{transition:none!important}
   html .fxhero.fxm.fxs-go .fxs-el{opacity:1;transform:none;transition:opacity .4s cubic-bezier(.23,1,.32,1) 1.35s,transform .7s cubic-bezier(.34,1.56,.64,1) 1.35s}
   html .fxhero.fxm.fxs-now *{transition:none!important}
   /* Watch again: icon + label, centred in the free strip above the card between the mascot and the tile; only after the card is in */
-  html .fxhero.fxm .fx-again{left:50%;right:auto;bottom:var(--fxm-ab,calc(var(--mq-h) + 14px));padding:0 14px 0 12px;gap:6px;font-size:12.5px;opacity:0;visibility:hidden;transform:translate(-50%,8px)}
+  html .fxhero.fxm .fx-again{left:98px;right:auto;bottom:var(--fxm-ab,calc(var(--mq-h) + 14px));padding:0 10px 0 9px;gap:5px;font-size:12px;opacity:0;visibility:hidden;transform:translate(0,8px)}
   html .fxhero.fxm .fx-again span:first-child{display:none}
-  html .fxhero.fxm.reel-again.fxs-done .fx-again{opacity:1;visibility:visible;transform:translate(-50%,0)}
-  html .fxhero.fxm.reel-again.fxs-done .fx-again:active{transform:translate(-50%,0) scale(.96)}
+  html .fxhero.fxm.reel-again.fxs-done .fx-again{opacity:1;visibility:visible;transform:translate(0,0)}
+  html .fxhero.fxm.reel-again.fxs-done .fx-again:active{transform:translate(0,0) scale(.96)}
   /* one row of buttons and tighter padding, so the card stays short enough on 360x740 */
   html .fxhero.fxm .fxs-btns{flex-wrap:nowrap;gap:8px}
+  @media (max-width:599px){.fxs-card{padding:32px 18px 14px}.fxs-h{margin-top:8px}.fxs-btns{margin-top:10px}html .fxhero.fxm.fxs-nop .fxs-p{display:none}}
   html .fxhero.fxm .fxs-btns .fk-btn{min-width:0;padding-left:14px;padding-right:14px}
   /* HERO-CTRL: phone window a little taller (hero slack 20 -> 6 px; band under the window 64 -> 56 px in fxmGeo); sound/pause sit in the window's top-left corner; Watch again grows the window back (.fxs-grow) */
   html .fxhero.fxm{height:calc(100svh - var(--sh-h,94px) - 62px - env(safe-area-inset-bottom,0px))}

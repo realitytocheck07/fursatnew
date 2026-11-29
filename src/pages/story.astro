@@ -17,8 +17,6 @@ import '../styles/mx-mascot.css';
 // TODO(client): founder / story line (not shown until the client provides one).
 // Business details (address, hours, phone, FSSAI, GSTIN) live in SiteFooter and the LocalBusiness JSON-LD in Base.astro; the Story page no longer repeats them.
 
-// Red elephant silhouette traced from the real logo (/assets/c86f49db5a.webp), viewBox 0 0 140 176
-const elephant = 'M109.5 10.2 L108.2 10.8 L100.2 6.0 L94.5 5.0 L93.2 4.0 L81.5 4.0 L70.5 8.0 L64.0 13.2 L61.0 18.5 L60.0 24.2 L62.8 30.5 L66.5 33.8 L68.2 33.8 L69.5 34.8 L76.2 34.8 L81.8 31.2 L83.5 27.2 L81.2 24.0 L79.5 24.0 L76.2 27.0 L73.5 27.0 L71.8 25.2 L71.8 22.5 L75.5 18.8 L79.5 16.8 L88.2 16.8 L92.5 18.8 L98.0 25.5 L98.0 32.2 L95.0 37.5 L88.2 44.0 L73.5 52.0 L68.2 56.0 L65.0 56.5 L64.5 58.0 L55.0 67.5 L54.0 71.2 L52.0 72.5 L51.0 74.5 L51.0 76.2 L48.0 83.5 L48.0 98.2 L50.8 104.2 L50.2 105.5 L52.0 106.2 L52.8 107.2 L52.2 108.5 L57.5 112.8 L69.5 118.8 L72.2 118.8 L73.5 119.8 L80.2 119.8 L81.5 118.8 L84.5 119.5 L85.5 117.8 L88.2 116.8 L91.8 113.2 L91.8 111.5 L92.8 110.2 L92.8 105.5 L94.5 104.0 L96.0 106.5 L96.0 114.2 L95.0 115.5 L95.0 117.2 L89.2 123.0 L85.5 124.0 L82.2 126.0 L66.5 126.0 L65.2 125.0 L62.5 125.0 L56.5 122.0 L55.5 120.2 L54.2 120.8 L50.2 118.0 L43.8 110.2 L40.2 102.0 L38.5 102.0 L29.5 107.0 L24.2 112.0 L20.2 114.2 L20.5 116.0 L14.0 123.5 L5.2 139.2 L7.2 140.8 L13.2 138.0 L14.0 138.5 L12.2 141.2 L13.0 142.5 L13.0 150.2 L12.0 151.5 L12.0 160.2 L13.0 161.5 L13.0 166.2 L12.2 167.5 L14.0 168.5 L14.5 170.8 L35.2 170.8 L35.8 163.5 L36.8 162.2 L36.8 160.5 L39.8 157.2 L41.5 157.5 L42.5 155.8 L48.2 155.8 L53.0 160.5 L52.2 162.5 L54.0 163.5 L54.5 170.8 L74.2 170.8 L74.8 161.5 L76.8 158.2 L78.2 157.0 L79.5 157.5 L80.5 155.8 L86.2 155.8 L90.0 158.2 L92.0 161.5 L92.5 170.8 L117.8 170.2 L117.8 168.5 L116.8 167.2 L116.8 159.5 L115.8 158.2 L115.8 142.5 L116.8 141.2 L116.8 133.5 L117.8 132.2 L117.8 127.5 L119.8 125.2 L119.2 122.8 L125.8 114.2 L128.8 108.2 L128.8 106.5 L130.8 103.2 L130.8 101.5 L133.8 94.2 L133.8 90.5 L135.5 89.5 L134.8 88.2 L134.8 84.5 L136.5 82.5 L135.8 81.2 L135.8 64.5 L136.5 63.2 L134.8 61.2 L134.8 57.5 L135.5 56.2 L133.8 55.2 L132.8 48.5 L128.8 39.2 L129.5 37.2 L127.8 36.2 L121.8 24.5Z';
 
 // "Inside Fursat" plays in the big hero window (index 1). The 16:9 file is a blurred pillarbox of this same vertical shot, so both views use the vertical file.
 // The words "Inside Fursat" are baked into the video's title card (video-src/inside-fursat/index.html, plaque ~90% of the frame width). The oval window is a diagonal blob, so a full-width video cuts the plaque at its edge.
@@ -99,7 +97,7 @@ import InstagramFeed from '../components/InstagramFeed.astro';
         <p class="hy-kicker" data-fx-step>About Us</p>
         <h1 class="fk-ty-hero hy-h1 st-h1" id="st-h1" data-fx-step data-fx-words>Our <span class="hl">Story</span></h1>
         <p class="st-sub" data-fx-step>A celebration of food, people and togetherness.</p>
-        <div class="hy-orn st-orn" data-fx-step aria-hidden="true"><i></i><svg viewBox="0 0 140 176"><path d={elephant} /></svg><i></i></div>
+        <div class="hy-orn st-orn" data-fx-step aria-hidden="true"><i></i><img src="/assets/brand/fursat-elephant-3d-v1@2x.webp" srcset="/assets/brand/fursat-elephant-3d-v1@2x.webp 1x, /assets/brand/fursat-elephant-3d-v1@3x.webp 2x" width="40" height="51" alt="" loading="lazy" decoding="async" /><i></i></div>
       </div>
 
       <div class="st-craft" data-fx-reveal>
@@ -209,7 +207,6 @@ import InstagramFeed from '../components/InstagramFeed.astro';
   .st-h1 { white-space: nowrap; }
   .st-sub { font: 400 calc(25 * var(--u)) / 1.3 var(--fk-serif); color: #1b3a26; max-width: calc(330 * var(--u)); }
   .st-orn { width: calc(270 * var(--u)); margin-top: calc(8 * var(--u)); }
-  .st-orn svg { fill: #c0291f; }
 
   /* Crafted for Good Times: text on the left, the mascot (.st-mx1) stands at its right. .st-craft-gap is a float that holds the mascot's place so the text wraps around it and never runs under it. */
   .st-craft { z-index: 3; left: calc(548 * var(--u)); top: calc(552 * var(--u)); width: calc(436 * var(--u)); display: block; }
