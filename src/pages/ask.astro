@@ -400,6 +400,22 @@ picture.ah-sl img{display:block;object-position:34% 55%}
   .ah-desk{display:none}
   .ah-ans .rs-lead{margin:-4px 54px 8px 70px;font-size:.85rem}
 }
+/* DESK-1 desktop only: the gold wave is the .ah art (height = .563 x width), so chips and the desk row are kept clear of it. Phone rules untouched. */
+@media(min-width:901px) and (max-width:1760px){
+ .ah{--ay:max(calc(var(--sh-h,104px) - 6vw),calc(561px - 47.6vw))}
+ .ah{background-position:center var(--ay),0 0}
+}
+@media(min-width:1500px) and (max-width:1760px){.ah{background-position:center var(--ay)}}
+@media(min-width:901px) and (max-width:1400px){.ah .ah-h1{font-size:clamp(3rem,1rem + 3.9vw,4.4rem)}.ah-status{margin-bottom:8px}.ah-chips{margin-top:10px}.ah-in{padding-top:14px}}
+@media(min-width:901px) and (max-width:1279px){
+ .ah-chips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:2px}
+ .ah-chips::-webkit-scrollbar{display:none}
+ .ah-desk{margin-top:calc(var(--ay) + 56.3vw - 534px)}
+}
+@media(min-width:1280px) and (max-width:1760px){
+ .ah-chips li:nth-child(n+9){display:none}
+ .ah-desk{margin-top:calc(var(--ay) + 56.3vw - 598px)}
+}
 </style>
 <script is:inline type="application/json" id="ask-ok" set:html={JSON.stringify(okMap)} />
 <script is:inline type="application/json" id="ask-host-data" set:html={JSON.stringify(host)}></script>
