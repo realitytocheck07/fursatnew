@@ -3,6 +3,7 @@ import InstaFollow from '../components/InstaFollow.astro';
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import ReelCard from '../components/ReelCard.astro';
 import MobileBar from '../components/MobileBar.astro';
 import HyWindows from '../components/hybrid/HyWindows.astro';
 import CornerHero from '../components/CornerHero.astro';
@@ -29,7 +30,7 @@ const paSS = {
     paSlide('Corporate evening', 'A corporate audience seated in the hall facing a lit stage', C + 'corporate-audience-stage-640.webp', 640, 853, 'corporate', `${A}g-corporate.webp`, ['50% 59%', '50% 50%']),
     paSlide('Felicitation', 'A felicitation group photo on the stage at Fursat', C + 'felicitation-group-stage-640.webp', 640, 853, 'corporate', `${A}g-felicitation.webp`, ['50% 41%', '50% 33%']),
     paSlide('Celebration cake', 'A rose celebration cake', '/assets/bites/bw-03-720.webp', 720, 900, 'cakes', `${A}g-cake-rose.webp`, ['50% 90%', '50% 70%']),
-    paSlide('Celebration cake', 'A celebration cake with decorations', '/assets/bites/bw-21-720.webp', 720, 900, 'cakes', '/assets/bites/bw-21-720.webp', ['50% 100%', '50% 90%'], 'sepia(.2)'),
+    paSlide('Celebration cake', 'Guests cutting a celebration cake together on the Fursat stage', '/assets/bites/bw-21-720.webp', 720, 900, 'cakes', '/assets/bites/bw-21-720.webp', ['50% 77%', '50% 66%']),
   ],
 };
 const closePhoto = { src: '/assets/interior/tour-high-tables.webp', alt: 'High tables at Fursat ready for a party', w: 1050, h: 1400, pos: '50% 55%' };
@@ -69,6 +70,7 @@ import InstagramFeed from '../components/InstagramFeed.astro';
           alt="A round table filled with plates of food and desserts" loading="lazy" decoding="async" />
         <figcaption>A table for the whole group.</figcaption>
       </figure>
+      <ReelCard base="/assets/reels/party" alt="Fursat entrance and flower decor video" heading="Real celebrations at Fursat" />
     </div>
   </main>
 

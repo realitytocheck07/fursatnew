@@ -12,6 +12,7 @@ import MobileBar from '../components/MobileBar.astro';
 import MascotOfferModal from '../components/MascotOfferModal.astro';
 import InstagramFeed from '../components/InstagramFeed.astro';
 import InstaPostTile from '../components/InstaPostTile.astro';
+import ReelCard from '../components/ReelCard.astro';
 // last slot start hour (24h) from slots.json: after it, the date strip starts at Tomorrow
 const lastHour = (() => { const t = String((slotsData as any[]).at(-1)?.time || '11 PM').match(/(\d+)\s*(AM|PM)/i); return t ? (Number(t[1]) % 12) + (/pm/i.test(t[2]) ? 12 : 0) : 23; })();
 // Catering step 1: the four existing cuisine mixes as photo tiles. v = exact text sent on WhatsApp (unchanged). Real Fursat dish photos.
@@ -341,6 +342,8 @@ const FE_T = feHas('public' + FE_M + 'thumbs-480.webp');
       <StoryRail label="Dishes from our kitchen, swipe or drag sideways" items={railItems} railClass="ct-gallery-scroll" itemClass="ct-gallery-item" />
       <p class="ct-gallery-cap">From our kitchen at Capital Park</p>
     </section>
+
+    <ReelCard base="/assets/reels/catering" alt="Buffet counters at Fursat video" heading="From our kitchen at Capital Park" />
 
   </main>
 

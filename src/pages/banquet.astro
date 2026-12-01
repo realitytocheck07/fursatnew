@@ -9,6 +9,7 @@ import '../styles/fe-form.css';
 import FeGo from '../components/FeGo.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import ReelCard from '../components/ReelCard.astro';
 import MobileBar from '../components/MobileBar.astro';
 import MascotOfferModal from '../components/MascotOfferModal.astro';
 import PackageBuilder from '../components/banquet/PackageBuilder.astro';
@@ -258,6 +259,7 @@ const FE_T = feHas('public' + FE_M + 'thumbs-480.webp');
     </section>
 
     <PackageBuilder />
+    <ReelCard base="/assets/reels/banquet" alt="Banquet hall walkthrough video" heading="The Fursat banquet hall" />
     <CelebrationViewer />
 
     <!-- FAQ -->
