@@ -31,6 +31,7 @@ const occasions = [
 ];
 // TODO(client): booking conditions (minimum spend, time limit, deposit, offer terms). Empty = renders "No conditions".
 const conditions: string[] = [];
+const uniformOff = slots.length > 0 && slots.every((x) => x.discount > 0 && x.discount === slots[0].discount) ? slots[0].discount : 0; // one offer line instead of the same label on every chip
 ---
 <OrganicFrame shape="blobBooking" class="rs-panel-frame" fill lip={16}>
 <section id="book" class="rs-panel fk-organic__body" tabindex="-1" aria-labelledby="rs-book-h">
@@ -74,10 +75,11 @@ const conditions: string[] = [];
 
         <div class="rs-q" id="f-time">
           <p class="rs-ql" id="rs-ql-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Select Time<span class="rs-req" aria-hidden="true"> *</span></p>
+          {uniformOff > 0 && <p class="rs-offer">{uniformOff}% off when you book online</p>}
           <div class="rs-chips rs-times fk-rail fk-rail--m" id="rs-times" role="radiogroup" aria-labelledby="rs-ql-time" aria-required="true" aria-describedby="rs-time-err">
             {slots.map(s => (
               <button type="button" class="rs-chip fk-pill" role="radio" aria-checked="false" tabindex="-1" data-m={s.min} data-t={s.text} data-d={s.discount}>
-                <span class="rs-tm">{s.text}</span>{s.discount > 0 && <span class="rs-off">{s.discount}% off</span>}
+                <span class="rs-tm">{s.text}</span>{s.discount > 0 && !uniformOff && <span class="rs-off">{s.discount}% off</span>}
               </button>
             ))}
           </div>

@@ -80,7 +80,8 @@ if(document.readyState==='complete')afterLoad();else addEventListener('load',aft
 </section>
 <script is:inline>
 /* Time-of-day greeting: the data-greet text in the HTML is the neutral fallback; swap it by the visitor's local hour. Same size, so nothing shifts. */
-(function(){var e=document.querySelector('.fx-h1[data-greet]');if(!e)return;var h=new Date().getHours();
+(function(){var e=document.querySelector('.fx-h1[data-greet]');if(!e)return;var h=parseInt(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hourCycle:'h23'}).format(new Date()),10),b=document.querySelector('.sh-open');
+if(!b||!b.classList.contains('is-open'))return;/* closed (or status unknown): keep the neutral welcome, never claim the bar is on */
 e.setAttribute('data-greet',h>=5&&h<12?'Good morning · slow brunch mood':h>=12&&h<17?'Good afternoon · long lunch':h>=17&&h<22?'Good evening · drinks & dinner':'Late night · the bar is on')})();
 </script>
 
