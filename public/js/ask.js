@@ -13,9 +13,18 @@
       WAI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.47 15.04L2 22l5.1-1.34A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15.02l-.3-.18-3 .79.8-2.92-.2-.31A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.4c-.2 0-.5.07-.75.35-.26.28-1 .97-1 2.37s1.03 2.75 1.17 2.94c.14.19 2 3.17 4.9 4.32 2.4.95 2.9.76 3.42.71.52-.05 1.68-.69 1.92-1.35.24-.66.24-1.23.17-1.35-.07-.12-.26-.19-.54-.33-.28-.14-1.68-.83-1.94-.92-.26-.1-.45-.14-.64.14-.19.28-.73.92-.9 1.1-.16.19-.33.21-.61.07-.28-.14-1.2-.44-2.28-1.4-.84-.75-1.41-1.68-1.58-1.96-.16-.28-.02-.43.12-.57.13-.13.28-.33.43-.5.14-.16.19-.28.28-.47.1-.19.05-.35-.02-.5-.07-.14-.62-1.55-.86-2.1-.22-.5-.45-.5-.64-.51z"/></svg>';
   function btn(c,cls){var ext=c.ext?' target="_blank" rel="noopener"':"";
     return '<a class="fk-btn fk-btn--md fk-btn--'+(c.k==="primary"?"primary":"secondary")+' fk-btn--on-dark '+cls+'" href="'+esc(c.h)+'"'+ext+'>'+(c.ext&&/wa\.me/.test(c.h)?WAI:"")+"<span>"+esc(c.t)+"</span>"+ARROW+"</a>"}
+  /* gold tile icon by category: ONE map. Key = category text, lower case. Unknown category -> generic food (i-utensils) or generic drink (i-cup) by food/drink. */
+  var CAT={"soft drinks":"i-soft","energy":"i-soft","mocktails":"i-mock","smoothies":"i-mock","milk shakes":"i-mock","cold coffee & frappes":"i-mock","iced coffee":"i-mock",
+    "silly classic":"i-cocktail","the classic":"i-cocktail","long island iced tea":"i-cocktail","shooters":"i-cocktail","beer":"i-beer",
+    "whisky":"i-spirit","vodka":"i-spirit","gin":"i-spirit","rum":"i-spirit","brandy":"i-spirit","tequila":"i-spirit","liqueur":"i-spirit",
+    "starters":"i-starter","appetizers":"i-starter","finger bites":"i-starter","quick bites":"i-starter","momos":"i-starter",
+    "mains":"i-main","asian mains":"i-main","regional specials":"i-main","pasta":"i-main","pizza":"i-main","sandwiches & burgers":"i-main","healthy bowls":"i-main",
+    "biryani & rice":"i-biryani","desserts":"i-dessert","cookies":"i-dessert","breads":"i-bread","indian breads":"i-bread"};
+  function catIcon(it){var c=String(it.c||"").toLowerCase();if(c==="special drinks"&&it.a)return"i-cocktail";
+    return CAT[c]||(it.k==="drink"||c==="special drinks"?"i-cup":"i-utensils")}
   function card(r,k){var it=r.it,tags=[it.c,it.a?"Contains alcohol, 21+":""].filter(Boolean).join(" \u00b7 "),
     vg=it.v==="veg"?'<span class="ar-vg is-veg" role="img" aria-label="Veg"></span>':it.v==="nonveg"?'<span class="ar-vg is-nv" role="img" aria-label="Non-veg"></span>':"",
-    ic=it.v==="veg"?"i-leaf":it.s?"i-chilli":"i-sprig";/* gold tile icon: leaf = veg, chilli = spicy, sprig = the rest */
+    ic=catIcon(it);/* gold tile icon by category (CAT map above); the veg / non-veg dot beside the name carries veg */
     return '<li class="fk-card ar" style="--k:'+k+'"><div class="fk-card__b"><span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#'+ic+'"/></svg></span><h3 class="fk-ty-h4 fk-card__t" translate="no">'+vg+'<a href="/menu/#dish='+encodeURIComponent(it.n)+'"><span>'+esc(it.n)+'</span></a></h3><p class="fk-card__p">'+esc(tags)+'</p><div class="fk-card__foot"><span class="fk-card__price">'+(it.f?'<small>from</small>':'')+'\u20b9'+it.p+'</span><span class="fk-card__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></li>'}
   function render(text,a,quiet){
     var list=a.items||[],dish=a.type==="dishes"&&list.length,fine=(a.fine||[]).slice();
