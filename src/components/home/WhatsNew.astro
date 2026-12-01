@@ -6,7 +6,7 @@ import { getNews } from '../../lib/cms/news';
 import type { NewsItem, NewsStat } from '../../lib/cms/news';
 
 const res = await getNews();
-const items: NewsItem[] = res.enabled ? res.items.slice(0, 6) : [];
+const items: NewsItem[] = res.enabled ? res.items.filter((i) => i.title !== 'Party packages').slice(0, 6) : [];
 const wish = res.enabled ? res.wish : null;
 
 // A date-only end ("2026-11-30") means the end of that day in India, not midnight UTC.
@@ -75,7 +75,7 @@ const SIZES = '(max-width: 639px) 92vw, (max-width: 1019px) 50vw, 34vw';
     <ul class="fw-grid" data-n={cards.length}>
       {cards.map(({ c, stats, href, external, ends, hasBg, hasTop, lqip }) => (
         <li class="fw-card" data-ends={c.end ? endIso(c.end) : undefined}>
-          <article class:list={['fw-face', hasBg && 'has-bg']} data-look={c.look} data-kind={c.kind} data-stats={stats.length || undefined}>
+          <article class:list={['fw-face', hasBg && 'has-bg']} data-look={c.look ?? (c.kind === 'ask' ? 'glass' : undefined)} data-kind={c.kind} data-stats={stats.length || undefined}>
             {hasBg && c.image && (
               <>
                 <img class="fw-bg" src={c.image.src} srcset={c.image.srcset} sizes={SIZES} width={c.image.width} height={c.image.height} alt={c.image.alt} loading="lazy" decoding="async" />

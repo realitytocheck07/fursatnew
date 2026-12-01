@@ -103,7 +103,7 @@ function isFresh(p: IgPost): boolean {
 const altOf = (p: IgPost) => { const c = (p.caption || '').replace(/\s+/g, ' ').trim(); return c ? c.slice(0, 100) : 'Fursat Instagram post'; };
 const fmtDate = (p: IgPost) => { const t = parseTs(p.timestamp); return t ? new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(t)) : ''; };
 
-function tile(p: Tagged, i: number, showTag: boolean): HTMLLIElement {
+function tile(p: Tagged, i: number): HTMLLIElement {
   const li = document.createElement('li'); li.className = 'igfeed-li is-pre'; li.style.setProperty('--d', String(i));
   const wave = document.createElement('span'); wave.className = 'igfeed-wave';
   const b = document.createElement('button'); b.type = 'button'; b.className = 'igfeed-tile'; b.dataset.id = p.id;
@@ -119,7 +119,6 @@ function tile(p: Tagged, i: number, showTag: boolean): HTMLLIElement {
     b.appendChild(k);
     b.setAttribute('aria-label', `Open ${p.type === 'VIDEO' ? 'video' : 'album'}: ${altOf(p)}`);
   }
-  if (showTag) { const t = document.createElement('span'); t.className = 'igfeed-tag'; t.textContent = IG_ACCOUNTS[p.acct].label; b.appendChild(t); }
   b.addEventListener('click', () => openLightbox(p, b, img));
   wave.appendChild(b); li.appendChild(wave); return li;
 }
@@ -274,7 +273,7 @@ async function initFeed(root: HTMLElement) {
   let current: 'all' | IgAcct = 'all';
   const draw = (cur: 'all' | IgAcct, animate: boolean) => {
     const list = (cur === 'all' ? pool : pool.filter((p) => p.acct === cur)).slice(0, countFor(root, grid, limit));
-    grid.replaceChildren(...list.map((p, i) => tile(p, i, account === 'all')));
+    grid.replaceChildren(...list.map((p, i) => tile(p, i)));
     grid.setAttribute('aria-busy', 'false'); relayout(grid);
     if (animate) reveal(grid); else grid.querySelectorAll('.igfeed-li').forEach((li) => li.classList.add('is-in'));
   };
