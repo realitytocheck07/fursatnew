@@ -2,3 +2,17 @@
 /* the offer pill duplicated the header Reserve and the tab-bar Reserve: ~70px of permanent chrome on a phone */
 @media(max-width:899px){html body .fx-sticky.fk-bookbar,html body #fxsticky{display:none!important}}
 .rs-offer{margin:-2px 0 10px;font:600 13px/1.3 var(--sans,"Poppins",system-ui,sans-serif);color:#7a2a12}
+/* 1 Dec: header bar never shows page text through it (frosted layer was 78% see-through) */
+html body .sh-inner::after{background:#fbf1e2!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* footer: legal row fits one line, credit on its own line, no empty cream band under the footer, equal-height action buttons */
+@media(max-width:899px){
+html body:has(.sf-footer):not(.zz-a):not(.zz-b){padding-bottom:0!important}
+.sf-legal a,.sf-legal-btn{font-size:.75rem!important;padding-right:8px!important}
+.sf-legal a + a,.sf-legal-btn + a{padding-left:8px!important}
+.sf-legal .sf-by{flex-basis:100%;border-left:0!important;padding-left:0!important;min-height:32px!important}
+.sf-actions{grid-template-columns:1.7fr 1.3fr .8fr!important;gap:8px!important}
+.sf-btn{white-space:nowrap;padding:0 8px!important;font-size:.875rem!important}
+}
+/* Visit & reserve: the arch is cut to the photo so there is no empty cream above the elephant */
+.hv-elew{aspect-ratio:640/582!important;overflow:hidden;place-items:stretch!important}
+.hv-elew img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover}
