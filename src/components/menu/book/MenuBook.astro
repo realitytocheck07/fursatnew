@@ -1,99 +1,98 @@
 ---
-// FURSAT menu book (kit 40d, prefix mb-). Button + full-screen dialog. Pages are built in the browser by book.ts
-// from the real menu data embedded below (src/data/food.json, dish-photos.json, site.json). Nothing is invented here.
+// FURSAT menu book v2: a page-flip book styled exactly like the printed PDF menus (no dish photos).
+// Every row, price and tag comes from src/data/food.json + drinks.json; the (i) panel text comes from src/data/dish-info.json.
 import food from '../../../data/food.json';
 import drinks from '../../../data/drinks.json';
-import photos from '../../../data/dish-photos.json';
+import info from '../../../data/dish-info.json';
 import site from '../../../data/site.json';
-import focus from '../../../data/photo-focus.json';
-import { FOOD_GROUPS, DRINK_GROUPS } from '../menuGroups';
 import '../../../styles/menu-book.css';
 
 interface Props { label?: string }
 const { label = 'Open the menu book' } = Astro.props;
 const lead = label.startsWith('Open the ') ? 'Open the ' : '', rest = label.slice(lead.length);
 
-// Photos of hands or a person are for menu rows only (dish-photos.json note): they get a small row thumb, never the big plate.
-const NO_PLATE = new Set(['Chicken Fry Piece Pulao', 'LIFE FURSAT BHAI', 'Classic Paneer Tikka', 'Tiramisu']);
-const FOC = focus as Record<string, { cx: number; cy: number; z: number }>;
-const P = (photos as { photos: Record<string, { src: string; sm: string; xs: string }> }).photos;
-
-// Sections of the book = the live menu's groups (FOOD_GROUPS: "Starters", "Mains", ...), each holding its member sections' dishes in menu order.
-// Same display-name override map as menu.astro (empty: food.json already says "Special menu").
-const SHOWN_SECTION: Record<string, string> = {};
-const bySection = new Map((food as { section: string; items: any[] }[]).map((s) => [SHOWN_SECTION[s.section] ?? s.section, s.items]));
-// Full and Half are two choices only where the data has both prices: description "Half ₹599 | Full ₹999".
+type It = Record<string, any>;
+const FS = new Map((food as unknown as { section: string; items: It[] }[]).map((s) => [s.section, s.items]));
+const DS = new Map((drinks as unknown as { section: string; items: It[] }[]).map((s) => [s.section, s.items]));
+const VAR = /^(.*?)\s*\((Veg|Non-veg|Chicken|Fish|Prawns|Egg|Mix|Plain|Peri Peri|Truffle)\)$/;
 const HF = /Half\s*₹?\s*([\d,]+)\s*\|\s*Full\s*₹?\s*([\d,]+)/i;
-const num = (s: string) => Number(s.replace(/,/g, ''));
-const secs = FOOD_GROUPS.map((g) => ({ id: g.id, name: g.label, items: g.sections.flatMap((n) => bySection.get(n) ?? []) }));
-const placed = secs.reduce((n, s) => n + s.items.length, 0);
-if (placed !== (food as any[]).reduce((n, s) => n + s.items.length, 0)) throw new Error('menu book: a food section is not in any FOOD_GROUPS group');
+const seen = new Set<string>();
+const used = (n: string) => { if (seen.has(n)) throw new Error(`menu book: "${n}" placed twice`); seen.add(n); };
 
-// Drinks follow the live menu: same groups (DRINK_GROUPS), same variants and the same main price rule as menu.astro (a second price shows only when there are two or more).
-const titleCase = (t: string) => (t === t.toUpperCase() && /[A-Z]/.test(t) ? t.toLowerCase().replace(/(^|[\s(/&-])([a-z])/g, (_m, a, b) => a + b.toUpperCase()) : t);
-const VARIANTS: [string, string][] = [['price30ml', '30 ml'], ['priceGlass', 'Glass'], ['price330ml', '330 ml'], ['price500ml', '500 ml'], ['pricePitcher', 'Pitcher'], ['priceBucket', 'Bucket'], ['priceTower', 'Tower'], ['priceBottle', 'Bottle']];
-const drinkBySection = new Map((drinks as { section: string; items: any[] }[]).map((s) => [s.section, s.items]));
-const allNames = [...(food as any[]), ...(drinks as any[])].flatMap((s) => s.items.map((i: any) => i.name as string));
-const nameCount = new Map<string, number>();
-for (const n of allNames) nameCount.set(n, (nameCount.get(n) || 0) + 1);
-const usedDrinks = DRINK_GROUPS.reduce((n, g) => n + g.sections.reduce((m, sn) => m + (drinkBySection.get(sn)?.length ?? 0), 0), 0);
-if (usedDrinks !== (drinks as any[]).reduce((n, s) => n + s.items.length, 0)) throw new Error('menu book: a drink section is not in any DRINK_GROUPS group');
-const bar = DRINK_GROUPS.map((g) => {
-  const multi = g.sections.length > 1;
-  let last = '';
-  const its = g.sections.flatMap((sn) => (drinkBySection.get(sn) ?? []).map((it: any) => ({ it, sn })));
-  const labels = new Set(its.map(({ it, sn }) => it.subCategory || (multi ? sn : '')));
-  const items = its.map(({ it, sn }) => {
-    const lab = it.subCategory || (multi ? sn : '');
-    const sub = labels.size > 1 && lab !== last ? lab || sn : '';
-    last = lab;
-    const vv = VARIANTS.filter(([k]) => typeof it[k] === 'number').map(([k, l]) => [l, it[k]] as [string, number]);
-    const nm = titleCase(it.name as string);
-    const ph = P[it.name];
-    return {
-      n: nm,
-      ln: (nameCount.get(it.name) || 0) > 1 ? `${nm} (${titleCase(sn)})` : nm, // the same name twice in the data (Canned Juice, B52): the section tells them apart
-      k: `${sn}|${it.name}`,
-      p: (it.price ?? null) as number | null,
-      v: false, x: true, // every drink is marked vegetarian in the data, which says nothing for a bar menu: no veg mark on drinks
-      h: false,
-      d: [it.description, it.note].filter(Boolean).join(' · ') as string,
-      vs: vv.length > 1 ? vv : null,
-      ph: ph?.xs ?? null, big: ph?.src ?? null,
-      f: FOC[it.name] ? [FOC[it.name].cx, FOC[it.name].cy, FOC[it.name].z] : null,
-      pl: !!ph && !NO_PLATE.has(it.name),
-      sub,
-      alc: !!it.alc,
-    };
+// merge "Alfredo Pasta (Veg) / (Chicken) / (Prawns)" into one row with three prices, as the printed menu does
+function rows(items: It[]) {
+  const out: any[] = [];
+  for (const it of items) {
+    used(it.name);
+    const m = VAR.exec(it.name), prev = out[out.length - 1];
+    const hf = HF.exec(it.description || '');
+    if (m && prev && prev.base === m[1]) { prev.vs.push([m[2], it.price, it.veg ? 1 : 0]); prev.v ||= it.veg ? 1 : 0; continue; }
+    out.push({ n: m ? m[1] : it.name, base: m ? m[1] : null, k: it.name, d: (it.description || '').replace(HF, '').trim(), v: it.veg ? 1 : 0, c: it.chefSpecial ? 1 : 0, s: it.spicy ? 1 : 0,
+      vs: hf ? [['Half', Number(hf[1].replace(/,/g, '')), it.veg ? 1 : 0], ['Full', Number(hf[2].replace(/,/g, '')), it.veg ? 1 : 0]] : [[m ? m[2] : null, it.price, it.veg ? 1 : 0]], hf: hf ? 1 : 0 });
+  }
+  for (const r of out) {
+    if (r.vs.length > 1 && !r.hf) {
+      if (r.base === 'French Fries') { r.vs.reverse(); r.d = 'Truffle, Peri Peri, Plain'; r.n = 'French Fries'; }
+      else r.n = `${r.base} (${r.vs.map((x: any) => x[0]).join('/ ')})`;
+    }
+    delete r.base;
+  }
+  return out;
+}
+const sec = (s: string, a = 0, b?: number) => { const l = FS.get(s); if (!l) throw new Error(`menu book: food section "${s}" missing`); return rows(l.slice(a, b)); };
+const SP = "Sreemukhi's Special Menu";
+// Food pages follow the printed PDF page by page. sub: [label, from, to, mark(v|n|'')]
+const B = (t: string, r: any[], subs?: any[]) => ({ t, r, subs });
+const subs = (s: string, defs: [string, number, number, string][]) => defs.map(([l, a, b, m]) => ({ l, m, r: sec(s, a, b) }));
+const foodPages: any[] = [
+  { k: 'cafe', b: [B('All Day Breakfast', sec('All day breakfast')), B('Finger Bites', sec('Finger bites'))] },
+  { k: 'cafe', b: [B('Cookies', sec('Cookies')), B('Healthy Bowls', sec('Healthy bowls')), B("Sandwichs & Burger's", sec('Sandwiches & burgers'))] },
+  { k: 'cafe', m: 1, b: [B('Kids Menu', sec('Kids menu')), B('Extras/Sides', sec('Extras/Sides'))] },
+  { k: 'sp', b: [{ t: SP, r: sec(SP, 0, 6), r2: sec(SP, 6, 10) }] },
+  { k: 'p', b: [B('Healthy Salads', sec('Healthy Salads')), { t: 'Soups', subs: subs('Soups', [['Veg', 0, 2, 'v'], ['Non Veg', 2, 6, 'n'], ['Pakka Hyderabadi Soups', 6, 8, '']]) }, B('Quick Bites', sec('Quick Bites'))] },
+  { k: 'p', b: [{ t: "Fursat Regional Spl's", subs: subs('Regional specials', [['Veg', 0, 4, 'v'], ['Non Veg', 4, 15, 'n']]) }, { t: 'Appetizers', subs: subs('Appetizers', [['Tandoori Veg', 0, 3, 'v'], ['Tandoori Non Veg', 3, 9, 'n']]) }] },
+  { k: 'p', b: [{ t: '', subs: subs('Appetizers', [['Asian Veg', 9, 13, 'v'], ['Asian Non Veg', 13, 15, 'n'], ['Continental Veg', 15, 17, 'v'], ['Continental Non Veg', 17, 22, 'n']]) }, { t: 'Pizza', sl: 'ThinCrust or Puffy', r: sec('Pizza') }] },
+  { k: 'p', b: [B('Mains & Pasta', sec('Mains', 16, 18)), B('Pasta', sec('Pasta')), B('Momos', sec('Asian mains', 14, 16)), B('Asian Mains', sec('Asian mains', 0, 14))] },
+  { k: 'p', b: [{ t: 'Mains', subs: subs('Mains', [['Veg', 0, 7, 'v'], ['Non Veg', 7, 16, 'n']]) }, B('Indian Breads', sec('Indian Breads'))] },
+  { k: 'p', b: [{ t: "Biryani's, Pulao's & Rice", subs: subs('Biryani & rice', [['Veg', 0, 11, 'v'], ['Non Veg', 11, 26, 'n']]) }] },
+  { k: 'p', b: [{ t: '', subs: [{ l: 'SOUTH INDIAN', m: '', sm: 1, r: sec('South Indian', 0, 10) }] }, B('DESSERTS', sec('Desserts'))], tc: 1 },
+];
+// Drinks pages follow the printed drinks PDF (beige / red pages alternate)
+const D2 = new Set(['Mocktails', 'Silly Classic', 'The Classic', 'Long Island Iced Tea', 'Shooters', 'Soft Drinks']); // printed with .00
+const COLS: [string, string][] = [['price30ml', '30 ML'], ['priceGlass', 'GLASS'], ['price330ml', '330ML'], ['price500ml', '500ML'], ['pricePitcher', 'PITCHER'], ['priceTower', 'TOWER'], ['priceBottle', 'BOTTLE'], ['priceBucket', 'BUCKET']];
+const SUBT: Record<string, string> = { 'Single Malt': 'SINGLE MALT', 'American and Irish': 'AMERICAN AND IRISH', 'Japanese Whiskey': 'JAPANESE WHISKEY', 'Blended Scotch Whiskey': 'BLENDED SCOTCH WHISKEY', 'Wines White': 'WINES WHITE', 'Wines Red': 'WINES RED', 'Sparkling Wine': 'SPARKLING WINE', Brezzer: 'BREZZER', 'Draught Beer': '', 'Hot Coffees': 'HOT COFFEES', 'Frappes & Cold Coffee': 'FRAPPES & COLD COFFEE', 'Iced Coffee': 'ICED COFFEE' };
+function dsec(name: string, title: string, only?: string[]) {
+  const l = DS.get(name); if (!l) throw new Error(`menu book: drinks section "${name}" missing`);
+  const groups: { sub: string; items: It[] }[] = [];
+  for (const it of l) { if (only && !only.includes(it.subCategory || '')) continue; used('d|' + name + '|' + it.name); const g = groups[groups.length - 1]; if (g && g.sub === (it.subCategory || '')) g.items.push(it); else groups.push({ sub: it.subCategory || '', items: [it] }); }
+  return groups.map((g, i) => {
+    const cols = COLS.filter(([k]) => g.items.some((x) => typeof x[k] === 'number'));
+    return { t: g.sub ? SUBT[g.sub] ?? g.sub.toUpperCase() : i === 0 || groups.length === 1 ? title : name.toUpperCase(), top: i === 0, cols: cols.map(([, c]) => c), d2: D2.has(name) ? 1 : 0,
+      r: g.items.map((x) => ({ n: x.name, k: x.name, d: [x.description, x.note].filter(Boolean).join(' · '), pr: cols.length ? cols.map(([k]) => (typeof x[k] === 'number' ? x[k] : null)) : [x.price], vs: cols.length ? cols.map(([k, c]) => [c, x[k]]).filter((v) => v[1] != null) : [[null, x.price]] })) };
   });
-  return { id: g.id, name: g.label, alc: items.some((i) => i.alc), items };
-});
-
-const data = {
-  secs: secs.map((s) => ({
-    id: s.id,
-    name: s.name,
-    items: s.items.map((it) => {
-      const m = HF.exec(it.description || '');
-      const vs = m && num(m[2]) === it.price ? ([['Half', num(m[1])], ['Full', num(m[2])]] as [string, number][]) : null;
-      return {
-        n: it.name as string,
-        p: (it.price ?? null) as number | null,
-        v: !!it.veg,
-        h: !!it.spicy,
-        d: ((it.description || '') as string).replace(HF, '').trim(), // "Half | Full" prices become the two choices, not text
-        vs,
-        ph: P[it.name]?.xs ?? null,
-        big: P[it.name]?.src ?? null,
-        f: FOC[it.name] ? [FOC[it.name].cx, FOC[it.name].cy, FOC[it.name].z] : null,
-        pl: !!P[it.name] && !NO_PLATE.has(it.name),
-      };
-    }),
-  })),
-  bar,
-  wa: (site as any).whatsapp as string,
-  dotpe: (site as any).order.dotpe as string,
-};
+}
+const dp = (...b: any[][]) => b.flat();
+const drinkPages = [
+  dp(dsec('Mocktails', 'MOCKTAILS')),
+  dp(dsec('Silly Classic', 'SILLY CLASSIC')),
+  dp(dsec('The Classic', 'THE CLASSIC')),
+  dp(dsec('Long Island Iced Tea', 'THE TALL LONG ISLAND ICED TEA'), dsec('Shooters', 'SHOOTERS')),
+  dp(dsec('Whisky', 'WHISKY', ['Single Malt', 'American and Irish', 'Japanese Whiskey'])),
+  dp(dsec('Whisky', 'BLENDED SCOTCH WHISKEY', ['Blended Scotch Whiskey']), dsec('Vodka', 'VODKA')),
+  dp(dsec('Gin', 'GIN'), dsec('Rum', 'RUM')),
+  dp(dsec('Brandy', 'BRANDY AND COGNAC'), dsec('Tequila', 'TEQUILA'), dsec('Liqueur', 'LIQUER AND APERITIFS')),
+  dp(dsec('Wines', 'WINES'), dsec('Beer', 'BREZZER', ['Brezzer'])),
+  dp(dsec('Beer', 'BEER', ['', 'Draught Beer'])),
+  dp(dsec('Soft Drinks', 'SOFT DRINKS'), dsec('Milk Shakes', 'MILK SHAKES')),
+  dp(dsec('Smoothies', 'SMOOTHIES'), dsec('Coffee', 'HOT COFFEES', ['Hot Coffees'])),
+  dp(dsec('Coffee', 'FRAPPES & COLD COFFEE', ['Frappes & Cold Coffee', 'Iced Coffee'])),
+  dp(dsec('Tea', 'HOT TEAS')),
+].map((b, i) => ({ c: i % 2 ? 'r' : 'b', b }));
+const total = [...FS.values(), ...DS.values()].reduce((n, l) => n + l.length, 0);
+if (seen.size !== total) throw new Error(`menu book: placed ${seen.size} dishes, data has ${total}`);
+const names = new Set<string>(); const walk = (o: any) => { if (o && typeof o === 'object') { if (o.k) names.add(o.k); Object.values(o).forEach(walk); } }; walk(foodPages); walk(drinkPages);
+const infoUsed: Record<string, any> = {}; for (const n of names) if ((info as any)[n]) infoUsed[n] = (info as any)[n];
+const data = { food: foodPages, drinks: drinkPages, info: infoUsed, wa: (site as any).whatsapp as string, dotpe: (site as any).order.dotpe as string, phones: ['+91 905 967 0033', '+91 984 836 0033'] };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 
@@ -103,74 +102,45 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
 </button>
 
 <dialog class="mb-root" id="mb-root" aria-label="FURSAT menu book" data-mb>
-  <div class="mb-bd"></div>
-  <div class="mb-top">
-    <img class="mb-brand" src="/assets/brand/fursat-wordmark.svg" alt="FURSAT" width="132" height="26" />
-    <button type="button" class="mb-x" data-mb-close aria-label="Close the menu book">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-  </div>
-
-  <div class="mb-stage">
-    <div class="mb-intro"><div class="mb-tilt"><div class="mb-shift"><div class="mb-book" id="mb-book"></div></div></div></div>
-    <nav class="mb-tabs" id="mb-tabs" aria-label="Menu sections"></nav>
-  </div>
-
-  <div class="mb-dock">
-    <button type="button" class="mb-nav mb-prev" id="mb-prev" aria-label="Previous page">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
-    </button>
-    <p class="mb-where" id="mb-where"></p>
-    <button type="button" class="mb-nav mb-next" id="mb-next" aria-label="Next page">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
-    </button>
-  </div>
-  <p class="mb-live" id="mb-live" aria-live="polite"></p>
-
-  <button type="button" class="mb-picks-bar" id="mb-picks-bar" aria-expanded="false" aria-controls="mb-drawer">
-    <span class="mb-pb-t">My picks</span>
-    <span class="mb-pb-n" id="mb-pb-n">0</span>
-    <span class="mb-pb-s" id="mb-pb-s">₹0</span>
-  </button>
-
-  <div class="mb-dr-bd" id="mb-dr-bd" hidden></div>
-  <section class="mb-drawer" id="mb-drawer" aria-label="My picks" hidden>
-    <div class="mb-dr-h"><span class="mb-dr-grip" aria-hidden="true"></span><h2>My picks</h2><button type="button" class="mb-dr-x" id="mb-dr-x" aria-label="Close my picks"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
-    <ul class="mb-dr-l" id="mb-dr-l"></ul>
-    <p class="mb-dr-empty" id="mb-dr-empty">Tap + on any dish to add it here.</p>
-    <p class="mb-dr-t"><span>Total</span><b id="mb-dr-total">₹0</b></p>
-    <div class="mb-dr-a">
-      <a class="mb-btn mb-roll mb-wa" id="mb-wa" target="_blank" rel="noopener">
-        <span class="mb-roll-w"><span class="mb-roll-in"><span>Send on WhatsApp</span><span aria-hidden="true">Send on WhatsApp</span></span></span>
-        <span class="mb-chip" aria-hidden="true">
-          <svg class="mb-arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          <i class="mb-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7.5" pathLength="20"/></svg></i>
-        </span>
-      </a>
-      <button type="button" class="mb-btn mb-fill mb-fill-l" id="mb-show"><span>Show to waiter</span><span class="mb-fill-p" aria-hidden="true">Show to waiter</span></button>
-      <a class="mb-btn mb-fill mb-fill-r" id="mb-order" href={data.dotpe} target="_blank" rel="noopener"><span>Order online</span><span class="mb-fill-p" aria-hidden="true">Order online</span></a>
+  <div class="fb-top">
+    <div class="fb-tabs" role="tablist" aria-label="Menu">
+      <button type="button" role="tab" id="fb-t-food" data-tab="food" aria-selected="true">Food</button>
+      <button type="button" role="tab" id="fb-t-drinks" data-tab="drinks" aria-selected="false">Drinks</button>
     </div>
-  </section>
-
-  <section class="mb-waiter" id="mb-waiter" aria-label="My picks for the waiter" hidden>
-    <button type="button" class="mb-x mb-w-x" id="mb-w-x" aria-label="Back to the menu book"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <h2>My picks</h2>
-    <ul id="mb-w-l"></ul>
-    <p class="mb-w-t"><span>Total</span><b id="mb-w-total">₹0</b></p>
-  </section>
-
-  <dialog class="mb-age" id="mb-age" aria-labelledby="mb-age-t" aria-describedby="mb-age-p">
-    <form method="dialog" class="mb-age-in">
-      <h2 id="mb-age-t">The bar menu is for guests 21 and over</h2>
-      <p id="mb-age-p">Alcohol is served only to guests aged 21 or older, with valid ID on request. Please drink responsibly.</p>
-      <div class="mb-age-a">
-        <button class="mb-btn mb-pri" value="yes" id="mb-age-yes">I'm 21 or older</button>
-        <button class="mb-btn" value="no" id="mb-age-no">Show me food</button>
-      </div>
+    <div class="fb-search">
+      <input type="search" id="fb-q" placeholder="Search the menu" autocomplete="off" enterkeyhint="search" aria-label="Search the menu" aria-controls="fb-res" />
+      <ul id="fb-res" class="fb-res" role="listbox" aria-label="Search results" hidden></ul>
+    </div>
+    <button type="button" class="fb-x" data-mb-close aria-label="Close the menu book"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="fb-bar2">
+    <div class="fb-chips" role="group" aria-label="Filter dishes">
+      <button type="button" class="fb-chip" data-flt="v" aria-pressed="false"><i class="fb-vg"></i>Veg</button>
+      <button type="button" class="fb-chip" data-flt="n" aria-pressed="false"><i class="fb-vg n"></i>Non-veg</button>
+      <button type="button" class="fb-chip" data-flt="s" aria-pressed="false"><img src="/assets/menu-book/spicy.webp" alt="" width="14" height="14">Spicy</button>
+      <button type="button" class="fb-chip" data-flt="c" aria-pressed="false"><img src="/assets/menu-book/chef.webp" alt="" width="16" height="14">Chef's special</button>
+    </div>
+    <button type="button" class="fb-chip toc" id="fb-toc" aria-controls="fb-drawer">Jump to</button>
+  </div>
+  <div class="fb-stage" id="fb-stage"><div id="fb-book"></div></div>
+  <div class="fb-lv" id="fb-lv" hidden></div>
+  <div class="fb-dock">
+    <div class="fb-zm" role="group" aria-label="Text size"><button type="button" id="fb-zm" aria-label="Smaller text">A<small>−</small></button><button type="button" id="fb-zp" aria-label="Larger text">A<small>+</small></button></div>
+    <button type="button" class="fb-nav" id="fb-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <p class="fb-where" id="fb-where" aria-live="polite"></p>
+    <button type="button" class="fb-view" id="fb-view" aria-pressed="false">List view</button>
+    <button type="button" class="fb-nav" id="fb-next" aria-label="Next page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <button type="button" class="fb-picks" id="fb-picks" aria-controls="fb-drawer"><span>My picks</span><b id="fb-pn">0</b><em id="fb-ps">₹0</em></button>
+  <aside class="fb-drawer" id="fb-drawer" role="dialog" aria-modal="false" aria-labelledby="fb-dt" tabindex="-1"></aside>
+  <dialog class="fb-age" id="fb-age" aria-labelledby="fb-age-t">
+    <form method="dialog">
+      <h2 id="fb-age-t">The bar menu is for guests 21 and over</h2>
+      <p>Alcohol is served only to guests aged 21 or older, with valid ID on request. Please drink responsibly.</p>
+      <div><button value="yes" id="fb-age-yes">I'm 21 or older</button><button value="no">Show me food</button></div>
     </form>
   </dialog>
 </dialog>
-
 
 <script type="application/json" id="mb-data" set:html={json}></script>
 <script>

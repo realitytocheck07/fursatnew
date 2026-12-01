@@ -359,7 +359,7 @@
     ]
   },
   {
-    "section": "Special menu",
+    "section": "Sreemukhi's Special Menu",
     "items": [
       {
         "name": "Diet Salad",
@@ -368,7 +368,7 @@
         "veg": true,
         "spicy": false,
         "chefSpecial": true,
-        "section": "Special menu"
+        "section": "Sreemukhi's Special Menu"
       },
       {
         "name": "Healthy Soup",
@@ -376,7 +376,7 @@
         "veg": true,
         "spicy": false,
         "chefSpecial": true,
-        "section": "Special menu",
+        "section": "Sreemukhi's Special Menu",
         "description": ""
       },
       {
@@ -385,7 +385,7 @@
         "veg": true,
         "spicy": false,
         "chefSpecial": true,
-        "section": "Special menu",
+        "section": "Sreemukhi's Special Menu",
         "description": ""
       },
       {
@@ -394,7 +394,7 @@
         "veg": false,
         "spicy": true,
         "chefSpecial": true,
-        "section": "Special menu",
+        "section": "Sreemukhi's Special Menu",
         "description": ""
       },
       {
@@ -403,7 +403,7 @@
         "veg": false,
         "spicy": true,
         "chefSpecial": true,
-        "section": "Special menu",
+        "section": "Sreemukhi's Special Menu",
         "description": ""
       },
       {
@@ -412,7 +412,7 @@
         "veg": true,
         "spicy": false,
         "chefSpecial": true,
-        "section": "Special menu",
+        "section": "Sreemukhi's Special Menu",
         "description": ""
       },
       {
@@ -423,7 +423,7 @@
         "spicy": false,
         "chefSpecial": true,
         "alc": true,
-        "section": "Special menu"
+        "section": "Sreemukhi's Special Menu"
       },
       {
         "name": "Sundari",
@@ -433,7 +433,7 @@
         "spicy": false,
         "chefSpecial": true,
         "alc": true,
-        "section": "Special menu"
+        "section": "Sreemukhi's Special Menu"
       },
       {
         "name": "B52",
@@ -443,7 +443,7 @@
         "spicy": false,
         "chefSpecial": true,
         "alc": true,
-        "section": "Special menu"
+        "section": "Sreemukhi's Special Menu"
       },
       {
         "name": "One Anchor",
@@ -452,7 +452,7 @@
         "veg": true,
         "spicy": false,
         "chefSpecial": true,
-        "section": "Special menu"
+        "section": "Sreemukhi's Special Menu"
       }
     ]
   },

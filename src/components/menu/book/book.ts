@@ -1,749 +1,242 @@
-// FURSAT menu book (kit 40d). Plain DOM + WAAPI (transform and opacity only). No libraries.
-// Model: leaf 0 is the cover. Two-page view: content leaf k has front = page 2k, back = page 2k+1.
-// One-page view: content leaf k has front = page k and a blank back. `turned` = how many leaves are flipped.
-
-type Dish = { k?: string; ln?: string; x?: boolean; sub?: string; n: string; p: number | null; v: boolean; h: boolean; d: string; vs: [string, number][] | null; ph: string | null; big: string | null; f: number[] | null; pl: boolean };
-type Sec = { id: string; name: string; items: Dish[]; alc?: boolean };
-type Data = { secs: Sec[]; bar: Sec[]; wa: string; dotpe: string };
-type Page = { kind: 'contents' | 'sec' | 'bar'; sec?: Sec; items?: Dish[]; plate?: Dish; first?: boolean; chunk?: Sec[]; cIdx?: number };
-
-const EASE_IO = 'cubic-bezier(.77,0,.175,1)';
-const EASE_OUT = 'cubic-bezier(.23,1,.32,1)';
-const EASE_DRAWER = 'cubic-bezier(.32,.72,0,1)';
-const KEY = 'mb-picks';
-const AGE = 'fursat_age_ok'; // the same key the site's own 21+ check uses (menu-v2.ts), so one "yes" counts everywhere
-const K = (d: Dish) => d.k ?? d.n, L = (d: Dish) => d.ln ?? d.n;
-const money = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-const $ = <T extends HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
+// FURSAT menu book v2 — page-flip book that mirrors the printed PDFs. Data comes from #mb-data (built from food.json / drinks.json / dish-info.json).
+const AGE = 'fursat_age_ok'; // same key the site's 21+ check uses (menu-v2.ts)
+const A = '/assets/menu-book/';
+const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
+const RATIO = 0.7054; // PDF art box width / height
+const MARK = { v: '<svg class="fb-mk" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2" fill="none" stroke="#2f7d32" stroke-width="1.6"/><circle cx="8" cy="8" r="3.6" fill="#2f7d32"/></svg>', n: '<svg class="fb-mk" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2" fill="none" stroke="#c4302b" stroke-width="1.6"/><path d="M8 4.2 12.2 11.6H3.8Z" fill="#c4302b"/></svg>' };
+const money = (n: number) => '₹' + n.toLocaleString('en-IN');
+const KEY = 'fursat_picks_v1';
+const cap = (t: string) => (t === t.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t);
+const tocName = (t: string, first: string, cur: string) => (t ? cap(t) : /^Asian Veg/.test(first || '') ? 'Asian & Continental' : cap(first || cur));
+const RM = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function initMenuBook() {
-  const root = $<HTMLDialogElement>('#mb-root');
-  const opener = $<HTMLButtonElement>('[data-mb-open]');
-  if (!root || !opener) return;
-  const data: Data = JSON.parse($('#mb-data').textContent || '{}');
-  const bookEl = $('#mb-book'), tabsEl = $('#mb-tabs'), intro = $('.mb-intro', root), tilt = $('.mb-tilt', root), shift = $('.mb-shift', root);
-  const bd = $('.mb-bd', root), top = $('.mb-top', root), dock = $('.mb-dock', root), picksBar = $('#mb-picks-bar');
-  const prevBtn = $<HTMLButtonElement>('#mb-prev'), nextBtn = $<HTMLButtonElement>('#mb-next');
-  const where = $('#mb-where'), live = $('#mb-live');
-  const mq = matchMedia('(min-aspect-ratio: 5/4) and (min-width: 640px)');
+  const root = document.getElementById('mb-root') as HTMLDialogElement | null;
+  const raw = document.getElementById('mb-data')?.textContent;
+  if (!root || !raw) return;
+  const D = JSON.parse(raw);
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector(s) as T;
+  const lv = $('#fb-lv'), stage = $('#fb-stage'), drawer = $('#fb-drawer'), where = $('#fb-where');
+  let bookEl = $('#fb-book');
+  const picks = new Map<string, { n: string; l: string | null; p: number }>();
+  let pf: any = null, tab: 'food' | 'drinks' = 'food', starts = { food: 0, drinks: 0 }, opener: HTMLElement | null = null, zoom = 1, listView = false, curPg = 0, curSec = '', pendingPg = -1;
+  const meta: Record<string, { pg: number; sec: string; n: string }> = {}; const toc: { t: string; pg: number }[] = [];
 
-  /* ── pages ─────────────────────────────────────────────────
-     Pagination is measured, not guessed: the page height and width come from the open book, each row's height is estimated
-     (name wrap, description lines), and rows are poured into pages. A section's last page is never left nearly empty. */
-  const CAFE = new URLSearchParams(location.search).get('menu') === 'cafe'; // /menu?menu=cafe: café drinks only, no alcohol, so no 21+ question (as on the live menu)
+  // ───────── page html
+  const infoIc = '<i class="fb-i" aria-hidden="true">i</i>';
+  function foodRow(r: any) {
+    const price = r.hf ? `${r.vs[0][1]} <small>(Half)</small> | ${r.vs[1][1]}/-` : r.vs.map((x: any) => x[1]).join('/') + '/-';
+    meta[r.k] = { pg: curPg, sec: curSec, n: r.n };
+    const fl = `${r.v ? ' fv' : ''}${r.vs.some((x: any) => !x[2]) ? ' fn' : ''}${r.s ? ' fs' : ''}${r.c ? ' fc' : ''}`;
+    return `<li><button type="button" data-f="1" class="fb-d${fl}" data-k="${esc(r.k)}" aria-label="${esc(r.n)}, ${esc(price.replace(/<[^>]+>/g, ''))}. Dish details"><span class="fb-n">${esc(r.n)}${r.c ? `<img src="${A}chef.webp" alt="Chef's special" class="fb-ic">` : ''}${r.s ? `<img src="${A}spicy.webp" alt="Spicy" class="fb-ic">` : ''}${infoIc}</span><span class="fb-p">${price}</span>${r.d ? `<span class="fb-ds">${esc(r.d)}</span>` : ''}</button></li>`;
+  }
+  const list = (rs: any[]) => `<ul class="fb-l">${rs.map(foodRow).join('')}</ul>`;
+  function foodBlock(b: any, cafe: boolean) {
+    curSec = b.t || b.subs?.[0]?.l || curSec; toc.push({ t: tocName(b.t, b.subs?.[0]?.l, curSec), pg: curPg });
+    const head = b.t ? (cafe ? `<h2 class="fb-lab"><span>${esc(b.t)}</span></h2>` : `<h2 class="fb-h">${esc(b.t)}</h2>`) : '';
+    const sl = b.sl ? `<p class="fb-sl">${esc(b.sl)}</p>` : '';
+    const body = b.subs ? b.subs.map((s: any) => { if (!b.t) curSec = s.l; return `<h3 class="fb-s${s.sm ? ' sm' : ''}">${s.m ? MARK[s.m as 'v' | 'n'] : ''}${esc(s.l)}</h3>${list(s.r)}`; }).join('') : list(b.r) + (b.r2 ? list(b.r2) : '');
+    return `<section class="fb-b">${head}${sl}${body}</section>`;
+  }
+  const foot = `<img class="fb-ot" src="${A}orn-top.webp" alt="" aria-hidden="true"><div class="fb-ft" aria-hidden="true"><img src="${A}orn-bot-l.webp" alt=""><img class="fb-rd" src="${A}roundel.webp" alt=""><img src="${A}orn-bot-r.webp" alt=""></div>`;
+  const legend = `<p class="fb-lg"><span><img src="${A}chef.webp" alt="">Chef's Special</span><span><img src="${A}spicy.webp" alt="">Spicy</span></p>`;
+  function foodPage(p: any) {
+    if (p.k === 'cafe') return `<div class="fb-pg f cafe">${foot}<div class="fb-side"><img src="${A}hat-white.webp" alt=""><b>CAFE</b><span>FOOD MENU</span></div><div class="fb-in">${p.b.map((b: any) => foodBlock(b, true)).join('')}</div>${p.m ? `<img class="fb-mascot" src="${A}mascot.webp" alt="Fursat chef elephant" loading="lazy">` : ''}</div>`;
+    if (p.k === 'sp') { const b = p.b[0]; return `<div class="fb-pg f sp"><div class="fb-sp-t"><h2>${esc(b.t.toUpperCase())}</h2><p>Her Menu. Your New Favorite.</p></div><div class="fb-sp-b"><div class="fb-sp-c"><div>${list(b.r)}</div><div>${list(b.r2)}</div></div></div></div>`; }
+    return `<div class="fb-pg f">${foot}<div class="fb-in">${p.b.map((b: any) => foodBlock(b, false)).join('')}${p.tc ? `<section class="fb-tc"><h3>Terms and Conditions</h3><p>* Taxes Applicable * We levy 5% service charge on the bill which is optional. * An order takes a minimum of 15 to 20 mins to be served. * If you have any food allergies or dietary restrictions, please notify our staff. * Outside food and beverages are not permitted within the premises. * Children must be supervised by an adult at all times for safety. * Smoking is allowed only in designated areas. * We accept all major cards and digital payment options for your convenience.</p></section>` : ''}</div>${legend}</div>`;
+  }
+  const fmtD = (n: number | null, d2: number) => (n == null ? '–' : d2 ? n.toFixed(2) : String(n));
+  function drinkBlock(b: any) {
+    if (b.t) { curSec = b.t.charAt(0) + b.t.slice(1).toLowerCase(); toc.push({ t: curSec, pg: curPg }); }
+    const head = (b.t ? `<h2 class="fb-dh">${esc(b.t)}</h2>` : '') + (b.cols.length ? `<p class="fb-ch" style="--nc:${b.cols.length}"><span></span>${b.cols.map((c: string) => `<b>${c}</b>`).join('')}</p>` : '');
+    const rs = b.r.map((r: any) => { meta[r.k] = { pg: curPg, sec: curSec, n: r.n }; return `<li><button type="button" class="fb-d" data-k="${esc(r.k)}" aria-label="${esc(r.n)}. Drink details"><span class="fb-n">${esc(r.n)}${infoIc}</span><span class="fb-pc" style="--nc:${b.cols.length || 1}">${r.pr.map((p: number | null) => `<span>${fmtD(p, b.d2)}</span>`).join('')}</span>${r.d ? `<span class="fb-ds">${esc(r.d)}</span>` : ''}</button></li>`; }).join('');
+    return `<section class="fb-b"${b.cols.length ? ' style="--nc:' + b.cols.length + '"' : ''}>${head}<ul class="fb-l">${rs}</ul></section>`;
+  }
+  const drinkPage = (p: any) => `<div class="fb-pg d ${p.c}"><img class="fb-dl" src="${A}${p.c === 'r' ? 'roundel-cream' : 'roundel'}.webp" alt=""><div class="fb-in">${p.b.map(drinkBlock).join('')}</div></div>`;
+  curPg = -1;
+  const TC = 'Taxes applicable. 5% service charge on the bill is optional. An order takes a minimum of 15 to 20 mins to be served. If you have any food allergies or dietary restrictions, please notify our staff. Outside food and beverages are not permitted within the premises. Children must be supervised by an adult at all times. Smoking is allowed only in designated areas. We accept all major cards and digital payments.';
+  const lvFood = D.food.map((p: any) => p.b.map((x: any) => foodBlock(x, false)).join('')).join('') + `<section class="fb-tc"><h3>Terms and Conditions</h3><p>${TC}</p><p class="fb-ph2">Corporate bookings, kitty parties, private parties and outdoor catering: <a href="tel:+919059670033">${D.phones[0]}</a>, <a href="tel:+919848360033">${D.phones[1]}</a></p></section>`;
+  const lvDrinks = D.drinks.map((p: any) => p.b.map(drinkBlock).join('')).join('');
+  toc.length = 0;
+  const pages: string[] = [`<div class="fb-pg cover" data-density="hard"><div class="fb-cv"><img src="${A}logo.webp" alt="FURSAT Kitchen Bar"><p>FOOD MENU</p></div></div>`];
+  D.food.forEach((p: any) => { curPg = pages.length; pages.push(foodPage(p)); });
+  pages.push(`<div class="fb-pg cover back"><div class="fb-cv"><p class="fb-bk">For Corporate bookings, Kitty parties, Private parties and Outdoor Catering Services</p><p class="fb-ph"><a href="tel:+919059670033">${D.phones[0]}</a>,<br><a href="tel:+919848360033">${D.phones[1]}</a></p><img class="fb-rd2" src="${A}roundel.webp" alt=""></div></div>`);
+  starts = { food: 0, drinks: pages.length };
+  pages.push(`<div class="fb-pg dcover"><div class="fb-cv"><img src="${A}logo-cream.webp" alt="FURSAT Kitchen Bar"><p>DRINKS MENU</p></div></div>`);
+  D.drinks.forEach((p: any) => { curPg = pages.length; pages.push(drinkPage(p)); });
+  pages.push(`<div class="fb-pg dcover" data-density="hard"><div class="fb-cv"><img class="fb-rd2" src="${A}roundel-cream.webp" alt=""></div></div>`);
+  const dedupe = (l: { t: string; pg: number }[]) => l.filter((x, i) => l.findIndex((y) => y.t === x.t) === i);
+  const tocFood = dedupe(toc.filter((x) => x.pg < starts.drinks)), tocDrinks = dedupe(toc.filter((x) => x.pg >= starts.drinks));
+
+  // ───────── build / flip
+  const lib = () => new Promise<void>((ok, no) => { if ((window as any).St) return ok(); const s = document.createElement('script'); s.src = A + 'page-flip.min.js'; s.onload = () => ok(); s.onerror = () => no(); document.head.appendChild(s); });
+  function size() {
+    const w = stage.clientWidth, h = stage.clientHeight, single = w < 860 || w < h;
+    const pw = Math.floor(Math.min(single ? w * 0.98 : w * 0.49, h * RATIO * 0.99) * zoom);
+    return { single, pw, ph: Math.round(pw / RATIO) };
+  }
+  // measure every page off-screen (page-flip hides the other pages), shrink text until it fits, remember the factor per page
+  function fitAll(pw: number, ph: number): number[] {
+    const m = document.createElement('div'); m.style.cssText = `position:absolute;left:-9999px;top:0;width:${pw}px;height:${ph}px;visibility:hidden;--fs:${pw / 37}px`;
+    m.innerHTML = pages.map((p) => `<div style="position:relative;width:${pw}px;height:${ph}px">${p}</div>`).join(''); root.appendChild(m);
+    const out = [...m.querySelectorAll<HTMLElement>('.fb-pg')].map((pg) => {
+      const inn = pg.querySelector<HTMLElement>('.fb-in, .fb-sp-b'); let r = 1; if (!inn) return r;
+      while (r > 0.72 && inn.scrollHeight > inn.clientHeight + 1) { r -= 0.02; pg.style.setProperty('--r', r.toFixed(2)); }
+      return +r.toFixed(2);
+    });
+    m.remove(); return out;
+  }
+  async function build(at = 0) {
+    if (listView) return;
+    const { single, pw, ph } = size();
+    await ((document as any).fonts?.ready ?? Promise.resolve());
+    const rs = fitAll(pw, ph);
+    pf?.destroy(); pf = null; stage.querySelectorAll('#fb-book').forEach((x) => x.remove()); bookEl = document.createElement('div'); bookEl.id = 'fb-book'; stage.appendChild(bookEl);
+    bookEl.innerHTML = pages.map((p, i) => `<div class="fb-leaf">${p.replace('class="fb-pg', `style="--r:${rs[i]}" class="fb-pg`)}</div>`).join('');
+    bookEl.style.setProperty('--fs', pw / 37 + 'px');
+    await lib();
+    pf = new (window as any).St.PageFlip(bookEl, { width: pw, height: ph, size: 'fixed', showCover: true, usePortrait: single, drawShadow: !RM, flippingTime: RM ? 120 : 650, maxShadowOpacity: 0.45, mobileScrollSupport: zoom > 1, swipeDistance: 24, startPage: at, useMouseEvents: true, disableFlipByClick: false, clickEventForward: true });
+    pf.loadFromHTML(bookEl.querySelectorAll('.fb-leaf'));
+    pf.on('flip', label); label();
+  }
+  function label() {
+    const i = pf?.getCurrentPageIndex?.() ?? 0, n = pages.length, dri = i >= starts.drinks;
+    if (dri && !ageOk()) { pendingPg = starts.drinks; pf.turnToPage(starts.drinks - 1); ageDlg.showModal(); return; }
+    tab = dri ? 'drinks' : 'food';
+    root.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    where.textContent = i === 0 ? 'Cover' : i >= n - 1 ? 'Back cover' : `${dri ? 'Drinks' : 'Food'} · page ${i + 1} of ${n}`;
+    ($('#fb-prev') as HTMLButtonElement).disabled = i <= 0; ($('#fb-next') as HTMLButtonElement).disabled = i >= n - 1;
+  }
+
+  // ───────── dish drawer, picks, search, contents
+  const waLink = (t: string) => `https://wa.me/${D.wa}?text=${encodeURIComponent(t)}`;
+  const find = (k: string) => { let hit: any = null; const w = (o: any) => { if (hit || !o || typeof o !== 'object') return; if (o.k === k) { hit = o; return; } Object.values(o).forEach(w); }; w(D.food); w(D.drinks); return hit; };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...picks])); } catch { /* private mode */ } };
+  try { // restore picks, re-priced from today's data; dishes that no longer exist are dropped
+    for (const [id, p] of JSON.parse(localStorage.getItem(KEY) || '[]') as [string, any][]) {
+      const r = find(id.split('|')[0]); const v = r?.vs.find((x: any) => (x[0] ?? '') === (p.l ?? ''));
+      if (r && v) picks.set(id, { n: r.n, l: v[0], p: v[1] });
+    }
+  } catch { /* ignore a bad value */ }
+  function open(html: string, cls = '') {
+    drawer.className = 'fb-drawer on ' + cls; drawer.inert = false; drawer.innerHTML = html + '<button type="button" class="fb-dx" data-dx aria-label="Close">×</button>';
+    drawer.scrollTop = 0; root.classList.add('dr-on'); (drawer.querySelector('.fb-dx') as HTMLElement)?.focus({ preventScroll: true });
+  }
+  const closeDrawer = () => { if (!drawer.classList.contains('on')) return; drawer.classList.remove('on'); drawer.inert = true; root.classList.remove('dr-on'); };
+  const NOTE = ['Core', 'Taste', 'Best with'];
+  function dish(k: string, again = false) {
+    const r = find(k); if (!r) return; const inf = D.info[k], sec = meta[k]?.sec || '';
+    const food = r.v !== undefined;
+    const tags = [food ? (r.vs.every((v: any) => v[2]) ? '<span class="t v">Vegetarian</span>' : r.vs.some((v: any) => v[2]) ? '<span class="t v">Veg and non-veg options</span>' : '<span class="t n">Non-vegetarian</span>') : '', r.c ? '<span class="t c">Chef special</span>' : '', r.s ? '<span class="t s">Spicy</span>' : '', inf?.a ? '<span class="t a">Contains alcohol</span>' : ''].join('');
+    const notes = inf?.x?.length ? `<dl class="fb-nt">${inf.x.map((t: string, i: number) => (t ? `<div><dt>${NOTE[i] || ''}</dt><dd>${esc(t)}</dd></div>` : '')).join('')}</dl>` : '';
+    const vs = r.vs.map((v: any, i: number) => { const on = picks.has(k + '|' + (v[0] ?? '')); return `<li><span>${esc(v[0] ?? 'Price')}</span><b>${money(v[1])}</b><button type="button" class="${on ? 'on' : ''}" data-add="${esc(k)}" data-i="${i}" aria-pressed="${on}">${on ? '✓ On my table' : 'Add to my table'}</button></li>`; }).join('');
+    const prices = r.vs.map((v: any) => (v[0] ? v[0] + ' ' : '') + money(v[1])).join(' / ');
+    open(`<h2 id="fb-dt">${esc(r.n)}</h2><div class="fb-tg">${tags}</div>${inf?.ab ? `<p class="fb-ab">${esc(inf.ab)}</p>` : r.d ? `<p class="fb-ab">${esc(r.d)}</p>` : ''}${notes}<ul class="fb-vs">${vs}</ul><div class="fb-df"><span class="fb-br"><img src="${A}ele.webp" alt="">${esc(sec)}</span></div><div class="fb-ac2"><a class="fb-wa" href="${waLink('Hi Fursat, a question about ' + r.n)}" target="_blank" rel="noopener">Ask on WhatsApp</a><button type="button" class="fb-btn alt" data-share="${esc(k)}" data-t="${esc(r.n + ' at Fursat: ' + prices)}">Share</button></div>`, again ? 'swap' : '');
+  }
+  const sum = () => [...picks.values()].reduce((a, p) => a + p.p, 0);
+  function paint() { $('#fb-pn').textContent = String(picks.size); $('#fb-ps').textContent = money(sum()); root.classList.toggle('has-picks', picks.size > 0); }
+  function pickList(waiter = false) {
+    if (!picks.size) return open('<h2 id="fb-dt">My table</h2><p class="fb-ab">Nothing here yet. Tap a dish, then Add to my table.</p>');
+    const items = [...picks.entries()].map(([id, p]) => `<li><span>${esc(p.n)}${p.l ? ` <small>${esc(p.l)}</small>` : ''}</span><b>${money(p.p)}</b>${waiter ? '' : `<button type="button" data-rm="${esc(id)}" aria-label="Remove ${esc(p.n)}">×</button>`}</li>`).join('');
+    const msg = 'Hi Fursat! My picks from the menu:\n' + [...picks.values()].map((p) => `- ${p.n}${p.l ? ' (' + p.l + ')' : ''} (${money(p.p)})`).join('\n') + `\nMenu prices total: ${money(sum())} (+ taxes)`;
+    open(`<h2 id="fb-dt">${waiter ? 'Show this to your server' : 'My table'}</h2><ul class="fb-pl">${items}</ul><p class="fb-tt"><span>Menu prices total</span><b>${money(sum())}</b></p>${waiter ? '<button type="button" class="fb-btn" data-picks>Back</button>' : `<div class="fb-ac"><a class="fb-btn" href="${waLink(msg)}" target="_blank" rel="noopener">Send to Fursat on WhatsApp</a><button type="button" class="fb-btn alt" data-waiter>Show to server</button><a class="fb-btn alt" href="${D.dotpe}" target="_blank" rel="noopener">Order online</a></div>`}`, waiter ? 'big' : '');
+  }
+  // scroll inside the list only (scrollIntoView also scrolled the dialog and pushed the top bar off-screen)
+  function scrollList(el: HTMLElement | null | undefined, center = false) {
+    if (!el) return; const top = el.getBoundingClientRect().top - lv.getBoundingClientRect().top + lv.scrollTop - (center ? lv.clientHeight / 2 - el.offsetHeight / 2 : 8);
+    lv.scrollTo({ top: Math.max(0, top), behavior: RM ? 'auto' : 'smooth' });
+  }
+  // keep the Food / Drinks tab in step with the list while it scrolls or jumps
+  function syncTabList() {
+    const d = lv.querySelector<HTMLElement>('#lv-drinks'); if (!d) return;
+    const dri = d.getBoundingClientRect().top - lv.getBoundingClientRect().top < lv.clientHeight * 0.35; tab = dri ? 'drinks' : 'food';
+    root.querySelectorAll<HTMLElement>('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.tab === tab)));
+  }
+  let lvRaf = 0; lv.addEventListener('scroll', () => { if (!lvRaf) lvRaf = requestAnimationFrame(() => { lvRaf = 0; if (listView) syncTabList(); }); }, { passive: true });
+  function contents() {
+    if (listView) { const hs = [...lv.querySelectorAll<HTMLElement>('.fb-h,.fb-dh,.fb-s.sm')].filter((h) => h.offsetParent); return open(`<h2 id="fb-dt">Jump to</h2><ul class="fb-toc">${hs.map((h, i) => { h.dataset.hi = String(i); return `<li><button type="button" data-hi="${i}"><span>${esc(cap((h.textContent || '').trim()))}</span></button></li>`; }).join('')}</ul>`); }
+    const li = (l: { t: string; pg: number }[]) => l.map((x) => `<li><button type="button" data-pg="${x.pg}"><span>${esc(x.t)}</span><em>${x.pg + 1}</em></button></li>`).join('');
+    open(`<h2 id="fb-dt">Jump to</h2><h3 class="fb-ch2">Food</h3><ul class="fb-toc">${li(tocFood)}</ul><h3 class="fb-ch2">Drinks</h3><ul class="fb-toc">${li(tocDrinks)}</ul>`);
+  }
+  // elephant that trots up from the Add button (transform/opacity only, off with reduced motion)
+  function fly(b: HTMLElement) {
+    if (RM) return; const r = b.getBoundingClientRect(), a = root.getBoundingClientRect(), e = document.createElement('img');
+    e.src = A + 'ele.webp'; e.alt = ''; e.className = 'fb-fly'; e.style.left = r.left - a.left + r.width / 2 - 12 + 'px'; e.style.top = r.top - a.top - 6 + 'px';
+    root.appendChild(e); e.addEventListener('animationend', () => e.remove(), { once: true });
+  }
+  // search
+  const q = $('#fb-q') as HTMLInputElement, res = $('#fb-res');
   const ageOk = () => { try { return localStorage.getItem(AGE) === '1'; } catch { return false; } };
-  const barOn = () => CAFE || ageOk();
-  const barSecs = () => (barOn() ? data.bar.filter((g) => !CAFE || !g.alc) : []);
-  const barTitle = () => (CAFE ? 'Drinks' : 'The Bar · 21+');
-  let pages: Page[] = [];
-  let secStart: Record<string, number> = {};
-  let H = 560, W = 360;
-  const ROW = 52, CHROME = 107; // row min height; top padding + section header + footer
-  const rowH = (d: Dish) => {
-    const fs = Math.max(15, W * 0.0335), cpl = Math.max(14, (W - 150) / (fs * 0.5)), cplD = Math.max(16, (W - 150) / (fs * 0.8 * 0.5));
-    const nameLines = Math.ceil((d.n.length + (d.h ? 3 : 0) + (d.pl || d.ph ? 3 : 0) + 6) / cpl);
-    const dl = d.d ? Math.ceil(d.d.length / cplD) : 0;
-    if (d.x) { const base = 4 + nameLines * fs * 1.3 + dl * fs * 0.8 * 1.4; return (d.vs ? base + Math.ceil(d.vs.length / 2) * 56 + 10 : Math.max(ROW, base + 4)) + (d.sub ? 26 : 0); } // drinks: measured on the real rows
-    return Math.max(ROW, 11 + nameLines * fs * 1.3 + 3 + dl * fs * 0.8 * 1.42) + (d.vs ? 58 : 0) + (d.sub ? 36 : 0);
-  };
-  function buildPages() {
-    H = bookEl.clientHeight || H; W = bookEl.clientWidth || W;
-    // contents: the first page carries the plate, so it holds fewer rows
-    const capC0 = Math.max(3, Math.floor((H * 0.64 - 25 - 60 - 30) / ROW)), capC = Math.max(5, Math.floor((H - 25 - 60 - 30 - 8) / ROW));
-    const chunks: Sec[][] = [];
-    // how many contents pages are needed, then an even split (4 + 4, not 5 + 3)
-    const toc: Sec[] = [...data.secs, { id: '__bar', name: barTitle(), items: [] }];
-    let nC = 1, left = toc.length - capC0;
-    while (left > 0) { nC++; left -= capC; }
-    const per = Math.ceil(toc.length / nC);
-    for (let i = 0; i < toc.length; i += per) chunks.push(toc.slice(i, i + per));
-    if (!chunks.length) chunks.push([]);
-    pages = chunks.map((chunk, cIdx) => ({ kind: 'contents' as const, chunk, cIdx }));
-    secStart = {};
-    const capFull = H - CHROME - 8, capPlate = H * 0.7 - CHROME - 26;
-    const all = [...data.secs, ...barSecs()];
-    for (const sec of all) {
-      if (sec.id === barSecs()[0]?.id) { secStart['__bar'] = pages.length; pages.push({ kind: 'bar' }); }
-      secStart[sec.id] = pages.length;
-      const pour = (f: number) => {
-        const out: Page[] = [];
-        let cur: Dish[] = [], used = 0, plate: Dish | undefined, first = true;
-        const flush = () => { if (cur.length) out.push({ kind: 'sec', sec, items: cur, plate, first }); cur = []; used = 0; plate = undefined; first = false; };
-        for (const it of sec.items) {
-          const h = rowH(it);
-          if (it.pl && !plate && cur.length && used > (capPlate - h) * f) flush();
-          const cap = (plate || (it.pl && !plate) ? capPlate : capFull) * f;
-          if (cur.length && used + h > cap) flush();
-          if (it.pl && !plate && capPlate > ROW * 2) plate = it;
-          cur.push(it); used += h;
-        }
-        flush();
-        return out;
-      };
-      let best = pour(1);
-      for (let f = 0.9; f >= 0.55 && best.length > 1; f -= 0.05) {
-        const cand = pour(f);
-        if (cand.length !== best.length) break;
-        best = cand; // same page count, fuller balance: keep tightening
-        const lastH = cand[cand.length - 1].items!.reduce((a, d) => a + rowH(d), 0);
-        if (lastH >= capFull * 0.38) break;
-      }
-      pages.push(...best);
+  const ageDlg = $('#fb-age') as HTMLDialogElement;
+  function jump(pg: number, k?: string) {
+    if (pg >= starts.drinks && !ageOk()) { pendingPg = pg; return ageDlg.showModal(); }
+    closeDrawer();
+    if (listView) {
+      const el = k ? [...lv.querySelectorAll<HTMLElement>('.fb-d')].find((x) => x.dataset.k === k) : (lv.querySelector(pg >= starts.drinks ? '#lv-drinks' : '#lv-food') as HTMLElement);
+      scrollList(el, !!k); setTimeout(syncTabList, 400); if (k && el) { el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 2200); }
+      return;
     }
+    pf?.turnToPage(pg); setTimeout(() => { if (pf && Math.abs((pf.getCurrentPageIndex?.() ?? 0) - pg) > 1) pf.turnToPage(pg); label(); }, 80);
+    if (k) setTimeout(() => { const el = [...bookEl.querySelectorAll<HTMLElement>('.fb-d')].find((x) => x.dataset.k === k); if (!el) return; el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 2200); }, RM ? 200 : 900);
   }
-  const sectionOf = (i: number) => { const pg = pages[i]; return !pg ? '' : pg.kind === 'contents' ? 'Contents' : pg.kind === 'bar' ? barTitle() : pg.sec!.name; };
-  const tabOf = (pg?: Page) => (!pg || pg.kind === 'contents' ? '' : pg.kind === 'bar' || pg.sec!.id.startsWith('d-') ? '__bar' : pg.sec!.id);
+  const norm = (t: string) => t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+  function search() {
+    const t = norm(q.value); if (t.length < 2) { res.hidden = true; return; }
+    const hits = Object.entries(meta).map(([k, m]) => ({ k, m, a: norm(m.n), s: norm(m.sec) })).filter((x) => x.a.includes(t) || x.s.includes(t)).sort((x, y) => +(y.a.startsWith(t)) - +(x.a.startsWith(t))).slice(0, 8);
+    res.innerHTML = hits.length ? hits.map((h) => `<li role="option"><button type="button" data-hit="${esc(h.k)}"><span>${esc(h.m.n)}</span><em>${esc(h.m.sec)}</em></button></li>`).join('') : '<li class="none">No match. Try another word.</li>'; res.hidden = false;
+  }
+  q.addEventListener('input', search);
+  q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { (res.querySelector('[data-hit]') as HTMLElement | null)?.click(); e.preventDefault(); } if (e.key === 'Escape' && !res.hidden) { res.hidden = true; e.stopPropagation(); e.preventDefault(); } });
 
-  /* ── picks (sessionStorage only) ───────────────────────── */
-  let picks: Record<string, number> = {};
-  try { picks = JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch { picks = {}; }
-  // every orderable thing: a dish with one price, or each of Half / Full where the data has both
-  type Opt = { k: string; label: string; p: number; v: boolean };
-  const opts = new Map<string, Opt>();
-  for (const sc of [...data.secs, ...data.bar]) for (const d of sc.items) {
-    if (d.vs) for (const [l, p] of d.vs) opts.set(`${K(d)} (${l})`, { k: `${K(d)} (${l})`, label: `${L(d)} (${l})`, p, v: d.v });
-    else if (d.p != null) opts.set(K(d), { k: K(d), label: L(d), p: d.p, v: d.v });
+  // ───────── readability: text size + list view (large type, same data)
+  const ZS = [1, 1.25, 1.5, 1.8];
+  let zi = 0; try { zi = Math.max(0, Math.min(3, +(localStorage.getItem('fursat_menu_zoom') || 0))); } catch { /* ignore */ } zoom = ZS[zi];
+  function paintZoom() { lv.style.setProperty('--lvfs', 16 * zoom + 'px'); ($('#fb-zm') as HTMLButtonElement).disabled = zi === 0; ($('#fb-zp') as HTMLButtonElement).disabled = zi === 3; stage.classList.toggle('zoomed', zoom > 1); }
+  function setZoom(d: number) { zi = Math.max(0, Math.min(3, zi + d)); zoom = ZS[zi]; try { localStorage.setItem('fursat_menu_zoom', String(zi)); } catch { /* ignore */ } paintZoom(); if (!listView) build(pf?.getCurrentPageIndex?.() ?? 0); }
+  function setView(v: boolean) {
+    listView = v; root.classList.toggle('lv', v); lv.hidden = !v; closeDrawer(); const vb = $('#fb-view'); vb.textContent = v ? 'Book view' : 'List view'; vb.setAttribute('aria-pressed', String(v));
+    if (v) { pf?.destroy(); pf = null; where.textContent = 'List view'; } else build(0);
   }
-  for (const k of Object.keys(picks)) if (!opts.has(k) || !(picks[k] > 0)) delete picks[k];
-  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(picks)); } catch { /* ignore */ } };
-  const list = () => Object.keys(picks).map((k) => ({ o: opts.get(k)!, q: picks[k] })).filter((x) => x.o);
-  const count = () => list().reduce((a, x) => a + x.q, 0);
-  const total = () => list().reduce((a, x) => a + x.q * x.o.p, 0);
+  lv.innerHTML = `<div id="lv-food" class="fb-lvs f">${lvFood}</div><div id="lv-drinks" class="fb-lvs d b${ageOk() ? '' : ' gated'}">${lvDrinks}</div>`;
 
-  /* ── page markup ───────────────────────────────────────── */
-  const vm = (v: boolean) => `<span class="mb-vm ${v ? 'v' : 'n'}" role="img" aria-label="${v ? 'Vegetarian' : 'Non-vegetarian'}"></span>`;
-  const chili = '<svg class="mb-chili" viewBox="0 0 24 24" width="15" height="15" role="img" aria-label="Spicy"><path fill="currentColor" d="M17.6 3.2c1.5.5 2.3 2 1.9 3.5-.6 2.2-.3 4.3-1.5 7.4-1.5 3.8-5.3 6.4-9.7 6.9-2 .2-3.2-1-2.4-2.4 3.7.2 6.2-1.6 7.5-4.6 1-2.2.7-4.5 1.3-6.7.3-1.3 1.7-1.9 2.9-2.1Z"/></svg>';
-  const addBtn = (k: string, label: string) => { const q = picks[k] || 0; return `<button type="button" class="mb-add" data-add="${esc(k)}" aria-label="Add ${esc(label)} to my picks"><span class="mb-plus" aria-hidden="true">+</span><span class="mb-q" data-q="${esc(k)}" ${q ? '' : 'hidden'}>${q}</span></button>`; };
-  function row(d: Dish, thumb: boolean) {
-    const sub = d.sub ? `<li class="mb-sub" role="presentation"><h3>${esc(d.sub)}</h3></li>` : '';
-    return sub + row0(d, thumb);
-  }
-  function row0(d: Dish, thumb: boolean) {
-    const head = `${thumb && d.ph ? `<img class="mb-th" src="${d.ph}" alt="${esc(d.n)}" width="44" height="44" loading="lazy" decoding="async" style="${fit(d, false)}">` : ''}<span class="mb-nm">${esc(d.n)}</span>${d.h ? chili : ''}`;
-    const nm = d.x ? ' mb-row--nm' : '', mk = d.x ? '' : vm(d.v);
-    if (d.vs) return `<li class="mb-row mb-row--vs${nm}">${mk}<div class="mb-mid"><div class="mb-line">${head}</div>${d.d ? `<p class="mb-ds">${esc(d.d)}</p>` : ''}<div class="mb-vs${d.x ? ' mb-vs-st' : ''}">${d.vs.map(([l, p]) => `<div class="mb-ch"><span class="mb-chl">${esc(l)}</span><span class="mb-pr">${money(p)}</span>${addBtn(`${K(d)} (${l})`, `${L(d)} (${l})`)}</div>`).join('')}</div></div></li>`;
-    return `<li class="mb-row${nm}">${mk}<div class="mb-mid"><div class="mb-line">${head}<i class="mb-ld"></i><span class="mb-pr">${d.p != null ? money(d.p) : ''}</span></div>${d.d ? `<p class="mb-ds">${esc(d.d)}</p>` : ''}</div>${d.p != null ? addBtn(K(d), L(d)) : '<span class="mb-add-sp"></span>'}</li>`;
-  }
-  const fit = (d: Dish, zoom = true) => { const [cx, cy, z] = d.f || [0.5, 0.62, 1.1]; return `object-position:${(cx * 100).toFixed(0)}% ${(cy * 100).toFixed(0)}%;transform-origin:${(cx * 100).toFixed(0)}% ${(cy * 100).toFixed(0)}%;${zoom ? `transform:scale(${z})` : ''}`; };
-  const plateHtml = (d: Dish, cls = '') => `<figure class="mb-plate ${cls}" data-plate><span class="mb-plate-sh"></span><div class="mb-plate-in"><img src="${d.big}" alt="${esc(d.n)}" decoding="async" style="${fit(d)}"></div><figcaption>${esc(d.n)}</figcaption></figure>`;
-  function pageHtml(i: number) {
-    const pg = pages[i];
-    if (!pg) return '<div class="mb-pg mb-blank"></div>';
-    if (pg.kind === 'contents') {
-      const first = data.secs[0]?.items.find((x) => x.pl && x.big);
-      return `<div class="mb-pg mb-contents">${pg.cIdx === 0 && first ? plateHtml(first, 'mb-plate-c') : ''}<h2 class="mb-h">${pg.cIdx === 0 ? 'Menu' : 'Menu, continued'}</h2><ol class="mb-toc">${pg.chunk!.map((s) => (s.id === '__bar' && !barOn() ? `<li><button type="button" class="mb-toc-b" data-mb-bar><span class="mb-toc-n">${esc(s.name)}</span><i class="mb-ld"></i><span class="mb-pn mb-pn-21">21+ check</span></button></li>` : `<li><button type="button" class="mb-toc-b" data-mb-go="${secStart[s.id]}"><span class="mb-toc-n">${esc(s.name)}</span><i class="mb-ld"></i><span class="mb-pn">${secStart[s.id] + 1}</span></button></li>`)).join('')}</ol><p class="mb-pf"><span>${i + 1}</span></p></div>`;
-    }
-    if (pg.kind === 'bar') {
-      const g = barSecs();
-      return `<div class="mb-pg mb-barp"><header class="mb-sh"><h2>${esc(barTitle())}</h2><p>${g.reduce((n, x) => n + x.items.length, 0)} drinks</p></header>${CAFE ? '' : '<p class="mb-bar-n">Alcohol is served only to guests aged 21 or older, with valid ID on request. Please drink responsibly.</p>'}<ol class="mb-toc">${g.map((s) => `<li><button type="button" class="mb-toc-b" data-mb-go="${secStart[s.id]}"><span class="mb-toc-n">${esc(s.name)}</span><i class="mb-ld"></i><span class="mb-pn">${secStart[s.id] + 1}</span></button></li>`).join('')}</ol><p class="mb-pf"><span>${i + 1}</span></p></div>`;
-    }
-    const s = pg.sec!;
-    return `<div class="mb-pg"><header class="mb-sh"><h2>${esc(s.name)}</h2><p>${pg.first ? s.items.length + (s.id.startsWith('d-') ? ' drinks' : ' dishes') : 'continued'}</p></header>${pg.plate ? plateHtml(pg.plate) : ''}<ul class="mb-rows">${pg.items!.map((d) => row(d, !!d.ph && d !== pg.plate)).join('')}</ul><p class="mb-pf"><span>${i + 1}</span></p></div>`;
-  }
-
-  /* ── leaves ────────────────────────────────────────────── */
-  let two = mq.matches;
-  let leaves: HTMLElement[] = [];
-  let turned = 0, busy = false, opened = false, maxTurned = 1;
-  // The turn in the air (if any): calling it lands it at once (every turn ends in exactly one of these, run once). A new tap, key, close, resize or
-  // swipe lands the old turn first instead of being ignored, so `busy` can never outlive its animations.
-  let inflight: (() => void) | null = null;
-  const settleNow = () => { if (busy && inflight) inflight(); };
-  // dev only: `window.__mbkDebug = true` logs every goTo start / settle (and which of finished / cancel / watchdog / commit ended it) to `window.__mbkLog`
-  const dbg = (ev: string, d: Record<string, unknown> = {}) => { const w = window as any; if (w.__mbkDebug) (w.__mbkLog ||= []).push({ ev, t: Math.round(performance.now()), turned, busy, ...d }); };
-  const filled = new Set<string>();
-  // Leaves in the air (and the pages they uncover) are drawn whole. Every other leaf draws ONLY the face the reader can see: the right page
-  // (leaf `turned`, front) and, on the laptop spread, the left page (leaf `turned - 1`, back). The rest of the stack is visibility:hidden,
-  // so two pages can never be painted at the same spot and ~70 coplanar 3D layers are no longer composited on every frame.
-  const air = new Set<number>();
-  const cover = () => `<div class="mb-cover"><span class="mb-spine-gl"></span><div class="mb-plaque"><img src="/assets/brand/fursat-elephant.webp" alt="" width="54" height="69"><img src="/assets/brand/fursat-wordmark.svg" alt="FURSAT" width="170" height="34"><span class="mb-plaque-s">Kitchen &amp; Bar</span></div><p class="mb-cover-t">Menu</p></div>`;
-  const shade = '<i class="mb-sd"></i>';
-  const leafPages = (k: number): [number, number] => (two ? [2 * k, 2 * k + 1] : [k, -1]);
-
-  function buildLeaves() {
-    bookEl.classList.toggle('mb-two', two);
-    root.classList.toggle('mb-two', two);
-    root.classList.toggle('mb-one', !two);
-    buildPages();
-    bookEl.innerHTML = '';
-    filled.clear(); air.clear();
-    const nContent = two ? Math.ceil(pages.length / 2) : pages.length;
-    maxTurned = two ? Math.floor(pages.length / 2) + 1 : pages.length;
-    leaves = [];
-    const mk = (front: string, back: string, cls = '') => { const l = document.createElement('div'); l.className = 'mb-leaf ' + cls; l.innerHTML = `<div class="mb-face mb-front">${front}${shade}</div><div class="mb-face mb-back">${back}${shade}</div>`; bookEl.appendChild(l); leaves.push(l); };
-    bookEl.insertAdjacentHTML('beforeend', '<div class="mb-bc"></div><i class="mb-cast mb-cast-r"></i><i class="mb-cast mb-cast-l"></i>');
-    mk(cover(), '<div class="mb-endpaper"><div class="mb-ep-pill"><img src="/assets/brand/fursat-wordmark.svg" alt="" width="150" height="30"></div></div>', 'mb-leaf-cover');
-    for (let k = 0; k < nContent; k++) mk('<div class="mb-paper"></div>', '<div class="mb-paper"></div>');
-    leaves.forEach((l, i) => setStatic(i));
-    tabsEl.innerHTML = data.secs.map((s) => `<button type="button" class="mb-tab" data-mb-go="${secStart[s.id]}" data-sec="${s.id}">${esc(s.name)}</button>`).join('')
-      + (barOn() ? `<button type="button" class="mb-tab mb-tab-bar" data-mb-go="${secStart['__bar']}" data-sec="__bar">${esc(barTitle())}</button>` : `<button type="button" class="mb-tab mb-tab-bar" data-mb-bar data-sec="__bar">${esc(barTitle())}</button>`);
-  }
-  function fill(i: number) {
-    if (i < 1 || i >= leaves.length || filled.has('' + i)) return;
-    filled.add('' + i);
-    const [a, b] = leafPages(i - 1);
-    const f = leaves[i].querySelectorAll<HTMLElement>('.mb-paper');
-    if (f[0]) f[0].outerHTML = pageHtml(a);
-    if (f[1]) f[1].outerHTML = two ? pageHtml(b) : '<div class="mb-pg mb-blank"></div>';
-  }
-  const fillAround = (t: number, n = 3) => { for (let i = Math.max(1, t - 1); i <= Math.min(leaves.length - 1, t + n); i++) fill(i); };
-  function place(i: number) {
-    const l = leaves[i];
-    if (!l) return;
-    const live = air.has(i), f = i < turned;
-    const sf = live || (!f && i === turned), sb = live || (f && i === turned - 1);
-    l.style.visibility = sf || sb ? '' : 'hidden';
-    (l.children[0] as HTMLElement).style.visibility = sf ? '' : 'hidden';
-    (l.children[1] as HTMLElement).style.visibility = sb ? '' : 'hidden';
-  }
-  const placeAll = () => leaves.forEach((_, i) => place(i));
-  // after a settle: only the visible spread may be drawn and no leaf at rest may still carry an animation; if not, put it right (and count it)
-  function assertSettled() {
-    if (busy || air.size) return;
-    let bad = 0;
-    leaves.forEach((l, i) => {
-      const f = i < turned, sf = !f && i === turned, sb = f && i === turned - 1;
-      const want = [sf || sb ? '' : 'hidden', sf ? '' : 'hidden', sb ? '' : 'hidden'];
-      const got = [l.style.visibility, (l.children[0] as HTMLElement).style.visibility, (l.children[1] as HTMLElement).style.visibility];
-      const anims = l.getAnimations({ subtree: true });
-      if (want[0] !== got[0] || want[1] !== got[1] || want[2] !== got[2] || anims.length) { bad++; anims.forEach((a) => a.cancel()); setStatic(i); }
-    });
-    if (bad) bookEl.dataset.mbFix = String(+(bookEl.dataset.mbFix || 0) + 1);
-  }
-  function setStatic(i: number) {
-    const f = i < turned;
-    leaves[i].style.transform = f ? 'rotateY(-180deg)' : 'none';
-    leaves[i].style.zIndex = String(f ? i : leaves.length - i);
-    place(i);
-  }
-  function syncInert() {
-    leaves.forEach((l, i) => {
-      const fr = l.querySelector<HTMLElement>('.mb-front')!, bk = l.querySelector<HTMLElement>('.mb-back')!;
-      fr.inert = !(i === turned);
-      bk.inert = !(two && i === turned - 1 && i > 0);
-    });
-  }
-
-  /* ── flipping ──────────────────────────────────────────── */
-  type KF = [number, number][];
-  const kfs = (pts: KF, dir: number, prop = 'opacity') => (dir > 0 ? pts : pts.map(([o, v]) => [1 - o, v] as [number, number]).reverse()).map(([o, v]) => ({ offset: o, [prop]: v }) as Keyframe);
-  // mkFlip builds the animations of one leaf turn and returns them, so a finger can drive them (paused, currentTime) or flipLeaf can just play them out
-  function mkFlip(i: number, dir: 1 | -1, o: { dur: number; delay?: number; cov?: boolean; z?: number; lin?: boolean }) {
-    const l = leaves[i];
-    const list: Animation[] = [];
-    const EIO = o.lin ? 'linear' : EASE_IO;
-    const fr = l.querySelector<HTMLElement>('.mb-front .mb-sd')!, bk = l.querySelector<HTMLElement>('.mb-back .mb-sd')!;
-    l.style.zIndex = String(o.z ?? 999);
-    const f = (a: number, z: number) => `translateZ(${z}px) rotateY(${a}deg)`;
-    let frames: Keyframe[]; let mid = 0.5;
-    if (o.cov) { mid = 0.43; frames = [{ transform: f(0, 0), offset: 0, easing: EASE_IO }, { transform: f(-165, 22), offset: 0.78, easing: EASE_OUT }, { transform: f(-180, 0), offset: 1 }]; }
-    else frames = [{ transform: f(0, 0), offset: 0 }, { transform: f(-90, 26), offset: 0.5 }, { transform: f(-180, 0), offset: 1 }];
-    if (dir < 0) frames = frames.map((k) => ({ ...k, offset: 1 - (k.offset as number), easing: o.cov ? EASE_IO : undefined })).reverse();
-    const opt: KeyframeAnimationOptions = { duration: o.dur, delay: o.delay || 0, fill: 'both', easing: o.cov ? 'linear' : EIO };
-    const a = l.animate(frames, opt);
-    list.push(a);
-    list.push(fr.animate(kfs([[0, 0], [mid, 0.55], [mid + 0.001, 0.55], [1, 0.55]], dir), { ...opt, easing: o.cov ? 'linear' : EIO }));
-    list.push(bk.animate(kfs([[0, 0.55], [mid, 0.55], [1, 0]], dir), { ...opt, easing: o.cov ? 'linear' : EIO }));
-    // plain cream paper on the back while the leaf is in the air: the page on it fades in only over the last quarter of the turn, so text is never squashed
-    const bp = l.querySelector<HTMLElement>('.mb-back>.mb-pg');
-    if (bp && !o.cov) list.push(bp.animate(kfs([[0, 0], [0.88, 0], [1, 1]], dir), { ...opt, easing: EIO }));
-    // and the same for the page on the front: its rows are gone within the first stretch of the turn (and come back only at the very end of a turn back),
-    // so the old and the new rows are never on screen together, whichever way the browser draws the 3D leaf
-    const fp = l.querySelector<HTMLElement>('.mb-front>.mb-pg');
-    if (fp && !o.cov) list.push(fp.animate(kfs([[0, 1], [0.14, 0], [1, 0]], dir), { ...opt, easing: EIO }));
-    // the outgoing face is switched off at the edge-on moment (-90°, opacity only) instead of relying on backface-visibility alone,
-    // which GPU engines do not always apply to composited children of a culled face (the old rows then show over the new page)
-    if (!o.cov) {
-      list.push((l.children[0] as HTMLElement).animate(kfs([[0, 1], [mid, 1], [mid + 0.001, 0], [1, 0]], dir), { ...opt, easing: EIO }));
-      list.push((l.children[1] as HTMLElement).animate(kfs([[0, 0], [mid, 0], [mid + 0.001, 1], [1, 1]], dir), { ...opt, easing: EIO }));
-    }
-    if (!o.cov) {
-      const cr = $('.mb-cast-r', bookEl), cl = $('.mb-cast-l', bookEl);
-      list.push(cr.animate(dir > 0 ? [{ transform: 'scaleX(0)', opacity: 0 }, { transform: 'scaleX(1)', opacity: 0.55, offset: 0.5 }, { transform: 'scaleX(1)', opacity: 0 }] : [{ transform: 'scaleX(1)', opacity: 0 }, { transform: 'scaleX(1)', opacity: 0.55, offset: 0.5 }, { transform: 'scaleX(0)', opacity: 0 }], { ...opt, easing: EIO }));
-      if (two) list.push(cl.animate(dir > 0 ? [{ transform: 'scaleX(0)', opacity: 0 }, { transform: 'scaleX(0)', opacity: 0, offset: 0.5 }, { transform: 'scaleX(1)', opacity: 0.5, offset: 0.75 }, { transform: 'scaleX(1)', opacity: 0 }] : [{ transform: 'scaleX(1)', opacity: 0 }, { transform: 'scaleX(1)', opacity: 0.5, offset: 0.25 }, { transform: 'scaleX(0)', opacity: 0, offset: 0.5 }, { transform: 'scaleX(0)', opacity: 0 }], { ...opt, easing: EIO }));
-    }
-    const fin = () => {
-      for (const x of l.getAnimations({ subtree: true })) x.cancel();
-      for (const x of list) x.cancel(); // this leaf's own cast-shadow animations only: the other leaves of a long jump are still flying
-      setStatic(i);
-    };
-    return { list, a, fin };
-  }
-  function flipLeaf(i: number, dir: 1 | -1, o: { dur: number; delay?: number; cov?: boolean; z?: number }) {
-    const f = mkFlip(i, dir, o);
-    return f.a.finished.then(f.fin);
-  }
-  async function goTo(t: number) {
-    t = Math.max(1, Math.min(maxTurned, t));
-    if (!opened) return;
-    if (busy) { if (!inflight) return; inflight(); } // land the turn in the air, then carry on with this tap
-    if (t === turned) return;
-    busy = true; dbg('start', { to: t });
-    fillAround(Math.max(t, turned), 3); fill(Math.min(t, turned) - 2); fill(Math.min(t, turned) - 1); // the page uncovered on the left of a turn back is drawn too
-    const dir: 1 | -1 = t > turned ? 1 : -1;
-    const from = turned, n = Math.abs(t - turned);
-    const NF = 9; // a long jump shows the last 9 leaves turning; the ones before them are already over (no 36 leaves in the air at once)
-    const dur = n > 1 ? Math.max(440, 700 - Math.min(n, NF) * 30) : 720, gap = n > 1 ? Math.min(80, 700 / Math.min(n, NF)) : 0;
-    const all: number[] = [];
-    for (let i = 0; i < n; i++) all.push(dir > 0 ? from + i : from - 1 - i);
-    const skip = all.slice(0, Math.max(0, n - NF)), ids = all.slice(skip.length);
-    turned = t;
-    air.clear(); for (const id of ids) { air.add(id - 1); air.add(id); air.add(id + 1); } for (const x of [from, from - 1, t, t - 1]) air.add(x);
-    skip.forEach((id) => setStatic(id));
-    placeAll();
-    syncInert(); // inert states reflect the destination; the leaves are mid-air until the promise resolves
-    const flips = ids.map((id, j) => mkFlip(id, dir, { dur, delay: j * gap, z: dir > 0 ? 500 + leaves.length - id : 500 + id }));
-    let over = false, wd = 0, done!: () => void;
-    const turnDone = new Promise<void>((r) => { done = r; });
-    // the ONE ending of this turn: runs once, from whichever comes first: all leaves finished, one was cancelled, or the watchdog
-    const finish = (why: string = 'commit') => {
-      if (over) return; over = true; clearTimeout(wd); dbg('settle', { via: why, to: t });
-      for (const f of flips) f.fin();
-      air.clear(); placeAll();
-      if (inflight === finish) inflight = null;
-      busy = false;
-      setTimeout(assertSettled, 60);
-      done();
-    };
-    inflight = finish;
-    wd = window.setTimeout(() => finish('watchdog'), dur + (ids.length - 1) * gap + 600);
-    flips.forEach((f) => f.a.finished.then(f.fin, () => {})); // each leaf lands as soon as it is over
-    Promise.allSettled(flips.map((f) => f.a.finished)).then((r) => finish(r.some((x) => x.status === 'rejected') ? 'cancel' : 'finished'));
-    await turnDone;
-    if (!busy) update(); // (if a newer turn already took over, it updates the counter itself)
-  }
-  const pageToTurned = (p: number) => (two ? Math.ceil(p / 2) + 1 : p + 1);
-  const visible = () => (two ? [turned > 1 ? 2 * (turned - 1) - 1 : -1, 2 * (turned - 1)] : [turned - 1]).filter((i) => i >= 0 && i < pages.length);
-  function update() {
-    const v = visible();
-    prevBtn.disabled = turned <= 1; nextBtn.disabled = turned >= maxTurned;
-    const nm = sectionOf(v[v.length - 1] ?? 0);
-    const rng = v.length > 1 ? `${v[0] + 1}–${v[1] + 1}` : `${(v[0] ?? 0) + 1}`;
-    where.innerHTML = `<span>${esc(nm)}</span> <b>${rng} / ${pages.length}</b>`;
-    live.textContent = `${nm}, page ${rng} of ${pages.length}`;
-    const cur = pages[v[v.length - 1]];
-    tabsEl.querySelectorAll<HTMLElement>('.mb-tab').forEach((t) => { const on = !!cur && tabOf(cur) === t.dataset.sec; t.classList.toggle('on', on); if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); if (on && !two) t.scrollIntoView({ inline: 'center', block: 'nearest' }); });
-    syncInert();
-    // the pages the next turns need are built now, in idle time, not inside the tap that turns to them
-    (window.requestIdleCallback ? (f: () => void) => window.requestIdleCallback(f, { timeout: 400 }) : (f: () => void) => setTimeout(f, 80))(() => { for (let i = turned - 2; i <= turned + 4; i++) fill(i); });
-  }
-
-  /* ── open / close ──────────────────────────────────────── */
-  const chrome = () => [top, dock, picksBar, tabsEl];
-  async function open() {
-    if (root.open || busy) return;
-    busy = true; opened = false;
-    two = mq.matches;
-    root.showModal(); // opened first so the page size can be measured; nothing paints before the animation below starts
-    buildLeaves(); turned = 0; leaves.forEach((_, i) => setStatic(i)); fill(1); // the rest of the pages are drawn while the cover swings
-    chrome().forEach((e) => (e.style.opacity = '0'));
-    const pl = bookEl.querySelector<HTMLElement>('[data-plate].mb-plate-c');
-    if (pl) pl.style.opacity = '0';
-    const r = opener.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
-    const dx = r.left + r.width / 2 - vw / 2, dy = r.top + r.height / 2 - vh / 2;
-    bd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out', fill: 'both' });
-    // 1. the closed book tilts in from the button
-    await intro.animate([{ transform: `translate(${dx}px,${dy}px) scale(.16) rotateX(12deg)`, opacity: 0 }, { opacity: 1, offset: 0.25 }, { transform: 'translate(0,0) scale(1) rotateX(0deg)', opacity: 1 }], { duration: 640, easing: EASE_OUT, fill: 'both' }).finished;
-    await wait(160); // a beat with the book closed, so it reads before it opens
-    // 2. cover swings open (-165° in ~900 ms, then settles flat) while the book slides to centre
-    const pw = bookEl.getBoundingClientRect().width;
-    setTimeout(() => fill(2), 120); setTimeout(() => fill(3), 420); setTimeout(() => fill(4), 700);
-    if (two) shift.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${pw / 2}px)` }], { duration: 1160, easing: EASE_IO, fill: 'both' });
-    turned = 1; // the cover's final resting state is flipped
-    air.clear(); air.add(0); air.add(1); air.add(2); placeAll();
-    const flip = flipLeaf(0, 1, { dur: 1160, cov: true });
-    // 3. one real dish photo rises out of the page, then settles into it
-    setTimeout(() => {
-      if (!pl) return;
-      pl.style.opacity = '';
-      const sh = pl.querySelector<HTMLElement>('.mb-plate-sh');
-      pl.animate([{ transform: 'translateY(40px) scale(.9)', opacity: 0 }, { transform: 'translateY(-30px) scale(1)', opacity: 1, offset: 0.55 }, { transform: 'translateY(0) scale(1)', opacity: 1 }], { duration: 1150, easing: EASE_OUT, fill: 'backwards' });
-      sh?.animate([{ opacity: 0 }, { opacity: 1, offset: 0.55 }, { opacity: 0.7 }], { duration: 1150, easing: EASE_OUT, fill: 'backwards' });
-    }, 500);
-    await flip;
-    air.clear(); placeAll();
-    busy = false; opened = true;
-    root.classList.add('mb-cover-gone');
-    chrome().forEach((e) => { e.style.opacity = ''; e.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: EASE_OUT }); });
-    root.querySelector<HTMLElement>('.mb-x')!.focus({ preventScroll: true });
-    await wait(60);
-    update();
-    if (closeAsked) { closeAsked = false; close(); }
-  }
-  let closeAsked = false; // Esc or Close pressed while the book is still opening: it closes as soon as it has opened
-  async function close() {
-    if (!root.open) return;
-    settleNow();
-    if (busy) { if (!opened) closeAsked = true; return; }
-    busy = true;
-    closeDrawer(true); $('#mb-waiter').hidden = true; setBg(false); root.classList.remove('mb-cover-gone');
-    chrome().forEach((e) => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: EASE_OUT, fill: 'forwards' }));
-    // 1. the pages fold back to the front, last page first. `turned` is set first, so every leaf lands where it belongs.
-    //    Like a long jump, only the last 8 leaves are seen flying; the ones nearest the open page are already over.
-    const n = turned, NF = 8;
-    turned = 1;
-    air.clear(); air.add(0); air.add(1); air.add(n);
-    if (n > 1) {
-      const all: number[] = []; for (let i = n - 1; i >= 1; i--) all.push(i);
-      const skip = all.slice(0, Math.max(0, all.length - NF)), ids = all.slice(skip.length);
-      for (const id of ids) { air.add(id - 1); air.add(id); air.add(id + 1); }
-      if (skip.length) { const e = skip[skip.length - 1]; air.add(e); air.add(e - 1); }
-      skip.forEach((id) => setStatic(id));
-      placeAll();
-      await Promise.all(ids.map((id, j) => flipLeaf(id, -1, { dur: 360, delay: j * 45, z: 500 + id })));
-    }
-    // 2. the cover closes (the laptop spread slides back to centre with it)
-    if (two) shift.animate([{ transform: `translateX(${bookEl.getBoundingClientRect().width / 2}px)` }, { transform: 'translateX(0)' }], { duration: 760, easing: EASE_IO, fill: 'both' });
-    await flipLeaf(0, -1, { dur: 760, cov: true, z: 999 });
-    turned = 0; air.clear();
-    // 3. the closed book shrinks into the button it came from
-    const r = opener.getBoundingClientRect();
-    const dx = r.left + r.width / 2 - innerWidth / 2, dy = r.top + r.height / 2 - innerHeight / 2;
-    bd.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: EASE_OUT, fill: 'both' });
-    await intro.animate([{ transform: 'translate(0,0) scale(1) rotateX(0deg)', opacity: 1 }, { opacity: 1, offset: 0.55 }, { transform: `translate(${dx}px,${dy}px) scale(.16) rotateX(12deg)`, opacity: 0 }], { duration: 420, easing: EASE_OUT, fill: 'both' }).finished;
-    root.close();
-    for (const a of root.getAnimations({ subtree: true })) a.cancel();
-    shift.style.transform = '';
-    opened = false; busy = false; root.classList.remove('mb-cover-gone');
-    opener.focus();
-  }
-
-  /* ── events ────────────────────────────────────────────── */
-  opener.addEventListener('click', open);
-  $('[data-mb-close]', root).addEventListener('click', close);
-  root.addEventListener('cancel', (e) => { e.preventDefault(); onEsc(); });
-  root.addEventListener('keydown', (e) => {
-    if (ageDlg.open) return; // the 21+ question has the keys while it is up (Esc closes only it)
-    if (e.key === 'Escape') { e.preventDefault(); onEsc(); }
-    else if (!drawerOpen && $('#mb-waiter').hidden && (e.key === 'ArrowRight' || e.key === 'PageDown')) { e.preventDefault(); goTo(turned + 1); }
-    else if (!drawerOpen && $('#mb-waiter').hidden && (e.key === 'ArrowLeft' || e.key === 'PageUp')) { e.preventDefault(); goTo(turned - 1); }
-  });
-  function onEsc() { if (!$('#mb-waiter').hidden) closeWaiter(); else if (drawerOpen) closeDrawer(); else close(); }
-  nextBtn.addEventListener('click', () => goTo(turned + 1));
-  prevBtn.addEventListener('click', () => goTo(turned - 1));
+  // ───────── events
   root.addEventListener('click', (e) => {
-    const t = e.target as HTMLElement;
-    const go = t.closest<HTMLElement>('[data-mb-go]');
-    if (go) { goTo(pageToTurned(+go.dataset.mbGo!)); return; }
-    if (t.closest('[data-mb-bar]')) { openBar(); return; }
-    const add = t.closest<HTMLElement>('[data-add]');
-    if (add) { setQty(add.dataset.add!, (picks[add.dataset.add!] || 0) + 1); add.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 260, easing: EASE_OUT }); }
-  });
-  // rebuild the leaves on the same page: used when the screen changes shape and when the 21+ answer adds the drinks
-  function rebuild(p: number) {
-    two = mq.matches; buildLeaves();
-    root.classList.add('mb-cover-gone'); turned = pageToTurned(p); leaves.forEach((_, i) => setStatic(i)); shift.style.transform = two ? `translateX(${bookEl.getBoundingClientRect().width / 2}px)` : ''; fillAround(turned, 3); update();
-  }
-  mq.addEventListener('change', () => { settleNow(); if (!root.open || busy || !opened) return; rebuild(visible().pop() ?? 0); });
-
-  /* ── The Bar behind the site's 21+ check ──
-     Same question and same storage key as /menu (menu-v2.ts). Before "yes" the drinks are not even built into the book:
-     the contents line and the last tab ask first. "Show me food" goes to the food pages; Esc leaves the book where it is. */
-  const ageDlg = $<HTMLDialogElement>('#mb-age');
-  function askAge(): Promise<'yes' | 'no' | ''> {
-    const live = document.getElementById('mv-age'); // the menu page's own wording, if it is there, so the two never drift apart
-    if (live) {
-      const set = (to: string, from: string) => { const a = document.querySelector(to), b = live.querySelector(from); if (a && b?.textContent) a.textContent = b.textContent; };
-      set('#mb-age-t', 'h2'); set('#mb-age-p', 'p'); set('#mb-age-yes', '#mv-age-yes'); set('#mb-age-no', '#mv-age-no');
+    const t = e.target as HTMLElement, c = (s: string) => t.closest<HTMLElement>(s);
+    if (!c('.fb-search')) res.hidden = true;
+    if (c('[data-mb-close]')) return root.close();
+    const h = c('[data-hit]'); if (h) { const k = h.dataset.hit!; res.hidden = true; return jump(meta[k].pg, k); }
+    const d = c('.fb-d'); if (d?.dataset.k) return dish(d.dataset.k, drawer.classList.contains('on'));
+    const add = c('[data-add]'); if (add) {
+      const r = find(add.dataset.add!), v = r.vs[+add.dataset.i!], id = r.k + '|' + (v[0] ?? '');
+      if (picks.has(id)) picks.delete(id); else { picks.set(id, { n: r.n, l: v[0], p: v[1] }); fly(add); }
+      save(); paint(); return dish(r.k);
     }
-    ageDlg.returnValue = '';
-    return new Promise((res) => {
-      ageDlg.addEventListener('close', () => res((ageDlg.returnValue as 'yes' | 'no' | '') || ''), { once: true });
-      ageDlg.showModal();
-      $('#mb-age-yes').focus({ preventScroll: true });
-    });
-  }
-  async function openBar() {
-    settleNow();
-    if (busy || !opened) return;
-    if (!barOn()) {
-      const a = await askAge();
-      if (a === 'no') { goTo(pageToTurned(secStart[data.secs[0].id])); return; }
-      if (a !== 'yes') return;
-      try { localStorage.setItem(AGE, '1'); } catch { /* ignore */ }
-      rebuild(visible().pop() ?? 0); // the drinks join the book on the page the guest is on
-    }
-    await goTo(pageToTurned(secStart['__bar']));
-    tabsEl.querySelector<HTMLElement>('.mb-tab-bar')?.focus({ preventScroll: true });
-  }
-  // laptop: the open book tilts a little with the pointer (max 6°), smoothed
-  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
-  const loop = () => { cx += (tx - cx) * 0.09; cy += (ty - cy) * 0.09; (tilt as HTMLElement).style.transform = `rotateX(${cy.toFixed(2)}deg) rotateY(${cx.toFixed(2)}deg)`; raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.02 ? requestAnimationFrame(loop) : 0; };
-  // a press freezes the tilt, so a button never slides out from under the finger or cursor mid-click
-  root.addEventListener('pointerdown', () => { tx = cx; ty = cy; if (raf) { cancelAnimationFrame(raf); raf = 0; } });
-  root.addEventListener('pointermove', (e) => { if (e.buttons) return; if (e.pointerType !== 'mouse' || !opened) return; tx = Math.max(-6, Math.min(6, (e.clientX / innerWidth - 0.5) * 12)); ty = Math.max(-6, Math.min(6, -(e.clientY / innerHeight - 0.5) * 12)); if (!raf) raf = requestAnimationFrame(loop); });
-
-  /* ── swipe / drag to turn (touch and pen; the mouse uses arrows, keys and tabs) ──
-     The finger drives the real turn: the same animations are paused and scrubbed with currentTime, so the curl, the fold shadow and the
-     paper that fades in are the ones the buttons play. Let go past 30% or with a flick and it finishes; otherwise it falls back.
-     At the first or last page the book gives a little and springs back (friction, no hard stop). */
-  const stageEl = $('.mb-stage', root);
-  let dragStamp = 0;
-  {
-    const DUR = 360;
-    let pid = -1, x0 = 0, y0 = 0, t0 = 0, mode: 'idle' | 'pending' | 'turn' | 'edge' = 'idle', dir: 1 | -1 = 1, fl: ReturnType<typeof mkFlip> | null = null, span = 300, prog = 0, trail: [number, number][] = [];
-    const reset = () => { pid = -1; mode = 'idle'; fl = null; };
-    stageEl.addEventListener('pointerdown', (e) => {
-      const t = e.target as HTMLElement;
-      if (e.pointerType === 'mouse' || !e.isPrimary || !opened) return;
-      // a new primary touch while a drag is still recorded means the old gesture lost its pointerup: abandon it, never wait for it
-      if (pid !== -1) { settleNow(); reset(); }
-      if (busy) { if (!inflight) return; inflight(); }
-      if (e.pointerType === 'mouse' || !e.isPrimary || !opened || busy || drawerOpen || !$('#mb-waiter').hidden || t.closest('.mb-tabs')) return;
-      pid = e.pointerId; x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); mode = 'pending'; trail = [[t0, e.clientX]];
-    });
-    stageEl.addEventListener('pointermove', (e) => {
-      if (e.pointerId !== pid || mode === 'idle') return;
-      const dx = e.clientX - x0, dy = e.clientY - y0, now = performance.now();
-      trail.push([now, e.clientX]); while (trail.length > 2 && now - trail[0][0] > 90) trail.shift();
-      if (mode === 'pending') {
-        if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { reset(); return; } // a vertical move belongs to the page's own scroll
-        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-        dir = dx < 0 ? 1 : -1;
-        const ok = dir > 0 ? turned < maxTurned : turned > 1; // the cover (leaf 0) is not swiped shut: Close does that
-        span = Math.max(140, bookEl.clientWidth * 0.9);
-        try { stageEl.setPointerCapture(pid); } catch { /* ignore */ }
-        busy = true; dragStamp = now;
-        // while the finger is down this is the turn's inflight: a tap, key, resize or new touch abandons the drag and frees `busy`
-        // even if the pointerup never arrives (browser took the gesture, capture failed, touch id reused)
-        const abortDrag = () => {
-          dbg('drag-abort');
-          bookEl.style.transform = '';
-          if (fl) fl.fin();
-          reset(); air.clear(); placeAll();
-          if (inflight === abortDrag) inflight = null;
-          busy = false; update(); setTimeout(assertSettled, 60);
-        };
-        inflight = abortDrag;
-        if (!ok) mode = 'edge';
-        else {
-          fillAround(Math.max(turned + dir, turned), 3);
-          const id = dir > 0 ? turned : turned - 1;
-          air.clear(); for (const x of [id - 1, id, id + 1, turned, turned - 1, turned + dir]) air.add(x);
-          placeAll();
-          fl = mkFlip(id, dir, { dur: DUR, lin: true, z: dir > 0 ? 500 + leaves.length - id : 500 + id });
-          fl.list.forEach((a) => { a.pause(); a.currentTime = 0; });
-          mode = 'turn'; prog = 0;
-        }
-      }
-      if (mode === 'turn' && fl) {
-        prog = Math.max(0, Math.min(1, (dir > 0 ? -dx : dx) / span));
-        for (const a of fl.list) a.currentTime = prog * DUR;
-      } else if (mode === 'edge') {
-        bookEl.style.transform = `translateX(${Math.sign(dx) * Math.min(44, Math.sqrt(Math.abs(dx)) * 3.4)}px)`;
-      }
-    });
-    const up = async (e: PointerEvent) => {
-      if (e.pointerId !== pid) return;
-      const m = mode, f = fl, p = prog, d = dir;
-      dragStamp = performance.now();
-      const a0 = trail[0], vx = trail.length > 1 ? (e.clientX - a0[1]) / Math.max(16, performance.now() - a0[0]) : 0;
-      reset();
-      if (m === 'edge') {
-        const cur = bookEl.style.transform; bookEl.style.transform = '';
-        const an = bookEl.animate([{ transform: cur }, { transform: 'none' }], { duration: 300, easing: EASE_OUT });
-        let ended = false, w = 0;
-        const endE = () => { if (ended) return; ended = true; clearTimeout(w); an.cancel(); if (inflight === endE) inflight = null; busy = false; };
-        inflight = endE; w = window.setTimeout(endE, 450); an.finished.then(endE, endE);
-        return;
-      }
-      if (m !== 'turn' || !f) return;
-      // a quick flick turns the page even when it is short: 60 px or more within 250 ms of touching down (measured from the press, so it does not
-      // depend on how many move events the browser sent), or a fast release speed
-      const moved = d > 0 ? x0 - e.clientX : e.clientX - x0;
-      const flick = moved >= 60 && performance.now() - t0 <= 250;
-      const fast = (d > 0 ? -vx : vx) > 0.35;
-      if (e.type !== 'pointercancel' && (p > 0.3 || flick || (fast && p > 0.02))) {
-        turned += d; syncInert();
-        f.list.forEach((a) => { a.playbackRate = 1; a.play(); });
-      } else f.list.forEach((a) => a.reverse());
-      let ended = false, w = 0;
-      const end = () => { if (ended) return; ended = true; clearTimeout(w); f.fin(); air.clear(); placeAll(); if (inflight === end) inflight = null; busy = false; update(); setTimeout(assertSettled, 60); };
-      inflight = end; w = window.setTimeout(end, DUR + 250); // (the turn needs at most DUR more ms from here)
-      f.a.finished.then(end, end);
-    };
-    stageEl.addEventListener('pointerup', up);
-    stageEl.addEventListener('pointercancel', up);
-    // the tap that ends a swipe must not press a dish's + or a contents line under the finger
-    root.addEventListener('click', (e) => { if (performance.now() - dragStamp < 380) { e.preventDefault(); e.stopPropagation(); } }, true);
-  }
-
-  /* ── My picks ────────────────────────────────────────────
-     Numbers the guest drives (quantity, line price, total, the bar's count and sum) roll like an odometer; words are never rolled.
-     The drawer is an iOS-style sheet: 500 ms in, 280 ms out on the drawer curve, the scrim fades with the same timing,
-     a drag down past 30% (or a fast flick) closes it, and a drag up past the top edge meets friction. */
-  const drawer = $('#mb-drawer'), waiter = $('#mb-waiter'), scrim = $('#mb-dr-bd'), drList = $('#mb-dr-l'), waBtn = $<HTMLAnchorElement>('#mb-wa');
-  let drawerOpen = false, dTok = 0, dAnim: Animation[] = [];
-  const bgEls = () => [top, dock, tabsEl, stageEl, picksBar];
-  const setBg = (v: boolean) => bgEls().forEach((e) => (e.inert = v)); // while the drawer or the waiter screen is up, nothing behind it can be tabbed to
-
-  const digits = (s: string) => +s.replace(/\D/g, '');
-  function roll(el: HTMLElement, text: string) {
-    const prev = el.dataset.v;
-    if (prev === text) return;
-    el.dataset.v = text;
-    const nw = [...text], old = prev === undefined ? null : [...prev], up = old ? digits(text) >= digits(prev!) : true;
-    // the real text stays for screen readers; the rolling digits are decoration
-    el.innerHTML = `<span class="mb-sr">${esc(text)}</span><span class="mb-od" aria-hidden="true">${nw.map((c, i) => {
-      const o = old ? old[i + old.length - nw.length] : c; // aligned from the right, so ₹999 → ₹1,598 rolls the digits that share a place
-      if (o === c) return `<i class="mb-oc"><u class="mb-oc-c"><b>${esc(c)}</b></u></i>`;
-      return `<i class="mb-oc"><u class="mb-oc-c" data-c="${esc(c)}" data-r="${up ? 1 : -1}">${up ? `<b>${esc(o ?? '')}</b><b>${esc(c)}</b>` : `<b>${esc(c)}</b><b>${esc(o ?? '')}</b>`}</u></i>`;
-    }).join('')}</span>`;
-    // a rolling column is exactly as wide as the digit it lands on (measured in the same font), so the number never shows a gap while it rolls and does not jump when it lands
-    const cols = [...el.querySelectorAll<HTMLElement>('.mb-oc-c[data-r]')];
-    if (cols.length) {
-      const m = document.createElement('span'); m.className = 'mb-meas'; m.setAttribute('aria-hidden', 'true');
-      m.innerHTML = cols.map((c) => `<i>${esc(c.dataset.c || '')}</i>`).join('');
-      el.appendChild(m);
-      const ws = [...m.children].map((i) => i.getBoundingClientRect().width);
-      m.remove();
-      cols.forEach((c, i) => { (c.parentElement as HTMLElement).style.width = `${ws[i]}px`; });
-    }
-    const run = cols.map((col) => {
-      const u = col.dataset.r === '1';
-      return col.animate([{ transform: `translateY(${u ? '0' : '-50%'})` }, { transform: `translateY(${u ? '-50%' : '0'})` }], { duration: 220, easing: EASE_OUT, fill: 'both' }).finished;
-    });
-    // once the columns have landed the number goes back to plain text
-    if (run.length) Promise.all(run).then(() => { if (el.dataset.v === text) { const od = el.querySelector('.mb-od'); if (od) od.textContent = text; } }, () => {});
-  }
-
-  function setQty(k: string, q: number) {
-    if (q > 0) picks[k] = Math.min(q, 99); else delete picks[k];
-    save(); renderPicks();
-  }
-  function dropRow(li: HTMLElement) {
-    li.dataset.gone = '1'; li.inert = true;
-    li.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-16px)' }], { duration: 180, easing: EASE_OUT, fill: 'forwards' }).finished.then(() => {
-      const rest = [...drList.children].filter((x) => x !== li) as HTMLElement[];
-      const before = rest.map((x) => x.getBoundingClientRect().top);
-      li.remove();
-      rest.forEach((x, i) => { const d = before[i] - x.getBoundingClientRect().top; if (d) x.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 240, easing: EASE_OUT }); });
-    }).catch(() => li.remove());
-  }
-  function renderPicks() {
-    const L = list();
-    roll($('#mb-pb-n'), String(count())); roll($('#mb-pb-s'), money(total()));
-    picksBar.classList.toggle('has', L.length > 0);
-    picksBar.setAttribute('aria-label', `My picks, ${count()} ${count() === 1 ? 'item' : 'items'}, ${money(total())}`);
-    roll($('#mb-dr-total'), money(total())); $('#mb-w-total').textContent = money(total());
-    $('#mb-dr-empty').hidden = L.length > 0;
-    for (const id of ['#mb-show', '#mb-wa']) $(id).toggleAttribute('aria-disabled', L.length === 0);
-    // the drawer list is updated in place, so a quantity can roll and a new line can rise instead of the whole list flashing
-    const have = new Map<string, HTMLElement>();
-    drList.querySelectorAll<HTMLElement>('li[data-k]').forEach((li) => { if (!li.dataset.gone) have.set(li.dataset.k!, li); });
-    for (const { o, q } of L) {
-      let li = have.get(o.k);
-      if (li) have.delete(o.k);
-      else {
-        li = document.createElement('li'); li.dataset.k = o.k;
-        li.innerHTML = `<span class="mb-dr-n">${vm(o.v)}<span>${esc(o.label)}</span></span><span class="mb-step"><button type="button" data-dec="${esc(o.k)}" aria-label="One less ${esc(o.label)}">−</button><output aria-label="Quantity"></output><button type="button" data-inc="${esc(o.k)}" aria-label="One more ${esc(o.label)}">+</button></span><b class="mb-dr-p"></b>`;
-        drList.appendChild(li);
-        if (drawerOpen) li.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.19,1,.22,1)' });
-      }
-      roll(li.querySelector<HTMLElement>('output')!, String(q)); roll(li.querySelector<HTMLElement>('.mb-dr-p')!, money(q * o.p));
-    }
-    have.forEach((li) => dropRow(li));
-    $('#mb-w-l').innerHTML = L.map(({ o, q }) => `<li><span class="mb-w-q">${q}×</span><span class="mb-w-n">${esc(o.label)}</span><b>${money(q * o.p)}</b></li>`).join('');
-    const lines = L.map(({ o, q }) => `${q} × ${o.label} — ${money(q * o.p)}`);
-    waBtn.href = `https://wa.me/${data.wa}?text=${encodeURIComponent(`Hi FURSAT, my picks:\n${lines.join('\n')}\nTotal: ${money(total())}`)}`;
-    bookEl.querySelectorAll<HTMLElement>('[data-q]').forEach((el) => { const q = picks[el.dataset.q!] || 0; el.textContent = String(q); el.hidden = !q; });
-  }
-  drawer.addEventListener('click', (e) => {
-    const t = e.target as HTMLElement;
-    const inc = t.closest<HTMLElement>('[data-inc]'), dec = t.closest<HTMLElement>('[data-dec]');
-    if (inc) setQty(inc.dataset.inc!, (picks[inc.dataset.inc!] || 0) + 1);
-    if (dec) setQty(dec.dataset.dec!, (picks[dec.dataset.dec!] || 0) - 1);
+    const rm = c('[data-rm]'); if (rm) { picks.delete(rm.dataset.rm!); save(); paint(); return pickList(); }
+    const sh = c('[data-share]'); if (sh) { const txt = sh.dataset.t!; return void (navigator.share ? navigator.share({ title: 'Fursat', text: txt, url: location.origin + '/menu' }).catch(() => {}) : window.open(waLink(txt + ' ' + location.origin + '/menu'), '_blank', 'noopener')); }
+    const pgb = c('[data-pg]'); if (pgb) return jump(+pgb.dataset.pg!);
+    const hi = c('[data-hi]'); if (hi) { closeDrawer(); scrollList(lv.querySelector<HTMLElement>(`[data-hi="${hi.dataset.hi}"]`)); return; }
+    if (c('#fb-view')) return setView(!listView);
+    if (c('#fb-zp') || c('#fb-zm')) return setZoom(c('#fb-zp') ? 1 : -1);
+    if (c('[data-dx]')) return closeDrawer();
+    if (c('#fb-picks') || c('[data-picks]')) return pickList();
+    if (c('[data-waiter]')) return pickList(true);
+    if (c('#fb-toc')) return contents();
+    if (c('#fb-prev')) return pf?.flipPrev();
+    if (c('#fb-next')) return pf?.flipNext();
+    const tb = c('[data-tab]'); if (tb) return jump(starts[tb.dataset.tab as 'food' | 'drinks']);
+    const fl = c('[data-flt]'); if (fl) { const on = fl.getAttribute('aria-pressed') !== 'true'; fl.setAttribute('aria-pressed', String(on)); root.classList.toggle('flt-' + fl.dataset.flt, on); return; }
+    if (!c('.fb-drawer') && drawer.classList.contains('on') && !c('.fb-picks') && !c('.fb-top')) closeDrawer();
   });
-
-  // drawer and scrim always move together, same duration and curve (paired elements)
-  function runDrawer(fromY: string, toY: string, fromO: number, toO: number, dur: number) {
-    dAnim.forEach((a) => a.cancel());
-    const o: KeyframeAnimationOptions = { duration: dur, easing: EASE_DRAWER, fill: 'both' };
-    dAnim = [drawer.animate([{ transform: `translateY(${fromY})` }, { transform: `translateY(${toY})` }], o), scrim.animate([{ opacity: fromO }, { opacity: toO }], o)];
-    drawer.style.transform = ''; scrim.style.opacity = '';
-    return dAnim[0].finished.then(() => true, () => false);
-  }
-  function openDrawer() {
-    if (drawerOpen) return;
-    drawerOpen = true; dTok++;
-    drawer.hidden = false; scrim.hidden = false; drawer.inert = false; scrim.inert = false;
-    picksBar.setAttribute('aria-expanded', 'true');
-    setBg(true);
-    runDrawer('100%', '0px', 0, 1, 500);
-    picksBar.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
-    $('#mb-dr-x').focus({ preventScroll: true });
-  }
-  function closeDrawer(instant = false, from = '0px', fromO = 1) {
-    if (!drawerOpen) return;
-    drawerOpen = false; const my = ++dTok;
-    picksBar.setAttribute('aria-expanded', 'false');
-    const fin = () => { dAnim.forEach((a) => a.cancel()); dAnim = []; drawer.hidden = true; scrim.hidden = true; drawer.style.transform = ''; scrim.style.opacity = ''; };
-    setBg(false);
-    for (const a of picksBar.getAnimations()) a.cancel();
-    if (instant) { fin(); return; }
-    drawer.inert = true; scrim.inert = true; // closing: it takes no more taps
-    picksBar.focus({ preventScroll: true });
-    picksBar.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 120, easing: EASE_OUT, fill: 'backwards' });
-    runDrawer(from, '100%', fromO, 0, 280).then((done) => { if (done && my === dTok) fin(); });
-  }
-  picksBar.addEventListener('click', openDrawer);
-  $('#mb-dr-x').addEventListener('click', () => closeDrawer());
-  scrim.addEventListener('click', () => closeDrawer());
-  {
-    // drag the sheet down by its top edge: follows the finger, past 30% or a fast flick closes, upwards it meets friction
-    const hdr = $('.mb-dr-h', drawer);
-    let pid = -1, y0 = 0, t0 = 0, off = 0, hh = 1;
-    hdr.addEventListener('pointerdown', (e) => {
-      if (!drawerOpen || pid >= 0 || (e.target as HTMLElement).closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      if (dAnim.some((a) => a.playState === 'running')) return; // not while it is still sliding in
-      pid = e.pointerId; y0 = e.clientY; t0 = performance.now(); off = 0; hh = drawer.offsetHeight || 1;
-      dTok++; dAnim.forEach((a) => a.cancel()); dAnim = [];
-      try { hdr.setPointerCapture(pid); } catch { /* ignore */ }
-    });
-    hdr.addEventListener('pointermove', (e) => {
-      if (e.pointerId !== pid) return;
-      const dy = e.clientY - y0;
-      off = dy >= 0 ? dy : -Math.min(28, Math.sqrt(-dy) * 3.2);
-      drawer.style.transform = `translateY(${off}px)`;
-      scrim.style.opacity = String(1 - Math.min(1, Math.max(0, off) / hh));
-    });
-    const up = (e: PointerEvent) => {
-      if (e.pointerId !== pid) return;
-      pid = -1;
-      const v = off / Math.max(1, performance.now() - t0), o = 1 - Math.min(1, Math.max(0, off) / hh);
-      if (e.type !== 'pointercancel' && (off > hh * 0.3 || (v > 0.5 && off > 24))) { dTok++; closeDrawer(false, `${off}px`, o); return; }
-      drawer.animate([{ transform: `translateY(${off}px)` }, { transform: 'translateY(0px)' }], { duration: 300, easing: EASE_OUT });
-      scrim.animate([{ opacity: o }, { opacity: 1 }], { duration: 300, easing: EASE_OUT });
-      drawer.style.transform = ''; scrim.style.opacity = '';
-    };
-    hdr.addEventListener('pointerup', up);
-    hdr.addEventListener('pointercancel', up);
-  }
-  $('#mb-show').addEventListener('click', () => {
-    if (!list().length) return;
-    waiter.hidden = false; setBg(true); drawer.inert = true; scrim.inert = true;
-    waiter.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: EASE_OUT });
-    $('#mb-w-x').focus({ preventScroll: true });
+  ageDlg.addEventListener('close', () => { if (ageDlg.returnValue === 'yes') { try { localStorage.setItem(AGE, '1'); } catch { /* private mode */ } lv.querySelector('#lv-drinks')?.classList.remove('gated'); if (pendingPg >= 0) { const p = pendingPg; pendingPg = -1; jump(p); } } else pendingPg = -1; });
+  root.addEventListener('cancel', (e) => { if (drawer.classList.contains('on')) { e.preventDefault(); closeDrawer(); } });
+  root.addEventListener('keydown', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT') return; if (e.key === 'ArrowRight') pf?.flipNext(); if (e.key === 'ArrowLeft') pf?.flipPrev(); });
+  root.addEventListener('close', () => { closeDrawer(); pf?.destroy(); pf = null; document.documentElement.classList.remove('mb-lock'); opener?.focus(); });
+  let rt = 0; window.addEventListener('resize', () => { if (!root.open || listView) return; clearTimeout(rt); rt = window.setTimeout(() => build(pf?.getCurrentPageIndex?.() ?? 0), 200); });
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-mb-open]'); if (!b) return;
+    opener = b; if (!root.open) root.showModal(); document.documentElement.classList.add('mb-lock'); paintZoom();
+    setView(window.innerWidth < 860);
   });
-  function closeWaiter() {
-    setBg(drawerOpen); drawer.inert = false; scrim.inert = false;
-    waiter.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(16px)' }], { duration: 180, easing: EASE_OUT }).finished.then(() => { waiter.hidden = true; });
-    $('#mb-show').focus({ preventScroll: true });
-  }
-  $('#mb-w-x').addEventListener('click', closeWaiter);
-  // Send on WhatsApp: the ✓ draws in a green circle, then WhatsApp opens. A double tap does not send twice.
-  let sending = false;
-  waBtn.addEventListener('click', (e) => {
-    if (!list().length || sending) { e.preventDefault(); return; }
-    if (waBtn.dataset.go) { delete waBtn.dataset.go; return; } // the browser blocked the first open: this tap opens it directly
-    e.preventDefault(); sending = true; waBtn.classList.add('mb-sent'); live.textContent = 'Opening WhatsApp';
-    setTimeout(() => {
-      const w = window.open(waBtn.href, '_blank');
-      if (w) { try { w.opener = null; } catch { /* ignore */ } } else { waBtn.dataset.go = '1'; live.textContent = 'Tap Send on WhatsApp again to open it'; }
-      setTimeout(() => { waBtn.classList.remove('mb-sent'); sending = false; }, w ? 1200 : 0);
-    }, 520);
-  });
-  renderPicks();
+  root.addEventListener('scroll', () => { if (root.scrollTop) root.scrollTop = 0; }, { passive: true });
+  drawer.inert = true; paint();
 }
