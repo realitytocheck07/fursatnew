@@ -124,59 +124,6 @@ const FE_T = feHas('public' + FE_M + 'thumbs-480.webp');
       })();
       </script>
     </section>
-    <!-- 38c: kitchen strip goes here -->
-
-    <!-- 38c step 9: "From our kitchen" (4 posts from @fursat_bitesandbuffet). The 38c comment wasn't in this code, so it sits right after the .ct-hero closing tag. -->
-    <section class="bwk" aria-labelledby="bwk-h">
-      <div class="ct-container">
-        <h2 class="fk-ty-h2 bwk-h" id="bwk-h">From our kitchen</h2>
-        <p class="bwk-sub">Dishes from our Instagram, @fursat_bitesandbuffet.</p>
-        <ul class="bwk-grid">
-          {(['12', '14', '15', '19'] as const).map((n) => <InstaPostTile n={n} sizes="(max-width: 767px) 46vw, 260px" />)}
-        </ul>
-      </div>
-    </section>
-
-    <!-- TODO(client): 4 live-counter cards (tandoor, biryani handis, mixology bar, chaat & dessert) removed until the client confirms them; restore from git history (v5.17) if confirmed. -->
-    <!-- Service Scale Section -->
-    <section class="ct-scale">
-      <div class="ct-container">
-        <div class="ct-sec-head text-center">
-          <span class="fk-ty-label ct-kicker">OUR CATERING SCALE</span>
-          <h2 class="fk-ty-h2 ct-sec-title">From Intimate Dinners to Grand Weddings</h2>
-        </div>
-        <div class="ct-scale-grid fk-rail fk-rail--cards fk-rail--m" data-dots>
-          <div class="fk-card fk-card--glass ct-stat-card">
-            <div class="fk-card__b">
-              <p class="fk-ty-h2 ct-stat-number">30–80</p>
-              <p class="fk-ty-label ct-stat-unit">Guests</p>
-              <p class="fk-ty-body ct-stat-label">Intimate Gatherings</p>
-            </div>
-          </div>
-          <div class="fk-card fk-card--glass ct-stat-card">
-            <div class="fk-card__b">
-              <p class="fk-ty-h2 ct-stat-number">80–300</p>
-              <p class="fk-ty-label ct-stat-unit">Guests</p>
-              <p class="fk-ty-body ct-stat-label">Corporate &amp; Social Events</p>
-            </div>
-          </div>
-          <div class="fk-card fk-card--glass ct-stat-card">
-            <div class="fk-card__b">
-              <p class="fk-ty-h2 ct-stat-number">300–1500</p>
-              <p class="fk-ty-label ct-stat-unit">Guests</p>
-              <p class="fk-ty-body ct-stat-label">Grand Weddings &amp; Conventions</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Gallery strip: dishes from our kitchen (real photos; no outdoor catering photos exist yet: TODO(client)) -->
-    <section class="ct-gallery-strip" aria-label="From our kitchen at Capital Park">
-      <StoryRail label="Dishes from our kitchen, swipe or drag sideways" items={railItems} railClass="ct-gallery-scroll" itemClass="ct-gallery-item" />
-      <p class="ct-gallery-cap">From our kitchen at Capital Park</p>
-    </section>
-
     <!-- Catering quote: 3-step flow (F2), same look as Banquet "Lock your date" -->
     <section class="ct-quote fe-sec" id="quote" aria-labelledby="ct-q-h" data-ask-hint="Ask me about menus for your event|Which menu suits my catering event">
       <div class="fe-wrap">
@@ -341,6 +288,60 @@ const FE_T = feHas('public' + FE_M + 'thumbs-480.webp');
         </div>
       </div>
     </section>
+
+    <!-- 38c: kitchen strip goes here -->
+
+    <!-- 38c step 9: "From our kitchen" (4 posts from @fursat_bitesandbuffet). The 38c comment wasn't in this code, so it sits right after the .ct-hero closing tag. -->
+    <section class="bwk" aria-labelledby="bwk-h">
+      <div class="ct-container">
+        <h2 class="fk-ty-h2 bwk-h" id="bwk-h">From our kitchen</h2>
+        <p class="bwk-sub">Dishes from our Instagram, @fursat_bitesandbuffet.</p>
+        <ul class="bwk-grid">
+          {(['12', '14', '15', '19'] as const).map((n) => <InstaPostTile n={n} sizes="(max-width: 767px) 46vw, 260px" />)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- TODO(client): 4 live-counter cards (tandoor, biryani handis, mixology bar, chaat & dessert) removed until the client confirms them; restore from git history (v5.17) if confirmed. -->
+    <!-- Service Scale Section -->
+    <section class="ct-scale">
+      <div class="ct-container">
+        <div class="ct-sec-head text-center">
+          <span class="fk-ty-label ct-kicker">OUR CATERING SCALE</span>
+          <h2 class="fk-ty-h2 ct-sec-title">From Intimate Dinners to Grand Weddings</h2>
+        </div>
+        <div class="ct-scale-grid fk-rail fk-rail--cards fk-rail--m" data-dots>
+          <div class="fk-card fk-card--glass ct-stat-card">
+            <div class="fk-card__b">
+              <p class="fk-ty-h2 ct-stat-number">30–80</p>
+              <p class="fk-ty-label ct-stat-unit">Guests</p>
+              <p class="fk-ty-body ct-stat-label">Intimate Gatherings</p>
+            </div>
+          </div>
+          <div class="fk-card fk-card--glass ct-stat-card">
+            <div class="fk-card__b">
+              <p class="fk-ty-h2 ct-stat-number">80–300</p>
+              <p class="fk-ty-label ct-stat-unit">Guests</p>
+              <p class="fk-ty-body ct-stat-label">Corporate &amp; Social Events</p>
+            </div>
+          </div>
+          <div class="fk-card fk-card--glass ct-stat-card">
+            <div class="fk-card__b">
+              <p class="fk-ty-h2 ct-stat-number">300–1500</p>
+              <p class="fk-ty-label ct-stat-unit">Guests</p>
+              <p class="fk-ty-body ct-stat-label">Grand Weddings &amp; Conventions</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery strip: dishes from our kitchen (real photos; no outdoor catering photos exist yet: TODO(client)) -->
+    <section class="ct-gallery-strip" aria-label="From our kitchen at Capital Park">
+      <StoryRail label="Dishes from our kitchen, swipe or drag sideways" items={railItems} railClass="ct-gallery-scroll" itemClass="ct-gallery-item" />
+      <p class="ct-gallery-cap">From our kitchen at Capital Park</p>
+    </section>
+
   </main>
 
 <InstagramFeed account="bites" layout="page" title="Latest from Bites & Buffet" />

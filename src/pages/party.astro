@@ -154,10 +154,12 @@ html[data-daypart="evening"] .pa-panel--plan::before{opacity:1;background:radial
 .pa-feast{margin:clamp(20px,3vw,44px) auto;max-width:1100px;padding:0 clamp(12px,4vw,24px)}
 .pa-feast img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 0 0 1px rgba(214,170,90,.55),0 16px 34px rgba(60,40,10,.25)}
 .pa-feast figcaption{margin-top:12px;text-align:center;font:italic 500 clamp(18px,2.2vw,26px)/1.25 var(--fk-serif);color:#1b3a26}
-.pa-quote{z-index:3;margin:0;left:calc(70 * var(--u));bottom:calc(270 * var(--u));width:calc(340 * var(--u));color:#fbf3e6;display:grid;gap:calc(14 * var(--u))}
-.pa-qm{width:calc(34 * var(--u));min-width:22px;height:auto;fill:#e8a85a}
-.pa-quote blockquote{margin:0;font:italic 500 calc(31 * var(--u))/1.25 var(--fk-serif);color:#fbf3e6;text-wrap:balance}
-.pa-q-orn{width:calc(220 * var(--u))}
+.pa-quote{z-index:3;margin:0;left:calc(66 * var(--u));bottom:calc(276 * var(--u));width:calc(360 * var(--u));color:#fbf3e6;display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:calc(22 * var(--u))}
+.pa-qm{display:none}
+.pa-quote blockquote{margin:0;font:italic 500 calc(29 * var(--u))/1.25 var(--fk-serif);color:#fbf3e6;text-wrap:balance;text-align:left}
+.pa-quote .pa-q-orn{width:auto;flex:none}
+.pa-q-orn i{display:none}
+.pa-quote .pa-q-orn img{display:block;width:clamp(28px,calc(36 * var(--u)),44px);height:auto}
 .pa-why{z-index:3;left:calc(520 * var(--u));bottom:calc(270 * var(--u));width:calc(460 * var(--u));height:calc(200 * var(--u))}
 
 .pa-plates{list-style:none;margin:0;padding:0;position:absolute;inset:0}
@@ -171,17 +173,17 @@ html[data-daypart="evening"] .pa-panel--plan::before{opacity:1;background:radial
 @media(max-width:767px){
   .pa-hy{--mid:url(/assets/bg/party-phone-1.webp);--bot:url(/assets/bg/party-phone-2.webp);--th:2;--bh:878.7}
   .pa-flow{padding:0 0 calc(900 * var(--u))}
-  .pa-quote{left:calc(90 * var(--u));right:calc(90 * var(--u));width:auto;bottom:calc(612 * var(--u));justify-items:center;text-align:center;gap:2px}
-  .pa-qm{display:none}
-  .pa-quote blockquote{font-size:calc(43 * var(--u))}
-  .pa-q-orn{width:calc(360 * var(--u))}
+  .pa-quote{left:calc(140 * var(--u));right:calc(140 * var(--u));width:auto;height:calc(172 * var(--u));bottom:calc(604 * var(--u));gap:calc(26 * var(--u))}
+  .pa-quote blockquote{font-size:calc(46 * var(--u))}
+  .pa-quote .pa-q-orn img{width:clamp(26px,calc(80 * var(--u)),38px)}
   .pa-why{left:0;width:100%;bottom:calc(318 * var(--u));height:calc(222 * var(--u))}
   
   .pa-plate{top:calc(22 * var(--u));width:calc(220 * var(--u));height:calc(190 * var(--u));gap:3px}
   .pa-plate--1{left:calc(157 * var(--u))}.pa-plate--2{left:calc(388 * var(--u))}.pa-plate--3{left:calc(613 * var(--u))}.pa-plate--4{left:calc(840 * var(--u))}
   .pa-plate span{font-size:clamp(10.5px,3.05vw,12px);line-height:1.1;max-width:calc(200 * var(--u))}
   .pa-plate svg{min-width:15px}
-  .pa-close{left:0;width:100%;bottom:calc(4 * var(--u));justify-items:center;text-align:center;gap:6px}
+  .pa-close{left:0;width:100%;bottom:calc(2 * var(--u));justify-items:center;text-align:center;gap:2px}
+  .pa-close .fk-ty-h2{font-size:clamp(.9rem,4.4vw,1.25rem);line-height:1.1}
   
   .pa-close p{display:none}
 }
@@ -192,7 +194,9 @@ html[data-daypart="evening"] .pa-panel--plan::before{opacity:1;background:radial
 .pa-fursat{color:#2a5019}
 .pa-close .fk-ty-h2{color:#fbf3e6}
 .pa-close .fk-ty-h2 em{font-style:normal;color:#eda05a}
-@media(max-width:767px){.pa-why-h{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pa-close .fk-ty-h2{font-size:var(--fk-fs-4)}}
+@media(max-width:767px){.pa-why-h{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:380px){.pa-close .fk-ty-h2{font-size:.84rem;line-height:1.05}}
+@media(min-width:768px) and (max-width:1023px){.pa-close{width:calc(580 * var(--u));bottom:calc(12 * var(--u));gap:8px}.pa-close .fk-ty-h2{font-size:calc(36 * var(--u));line-height:1.15}.pa-close p{font-size:12.5px;line-height:1.45}}
 /* hero: second button = cream with a gold rim */
 .pa .ch-btns .fk-btn--secondary{border-color:#c99a43;background:#fcf7f0}
 /* phone: leave room for the summary bar so it never covers the footer links */
