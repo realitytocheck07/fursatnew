@@ -393,10 +393,10 @@ picture.ah-sl img{display:block;object-position:34% 55%}
   .ah-hero,.ah-ans{order:2;flex:1 1 0;min-height:0;max-height:none;aspect-ratio:auto;contain:none}
   .ah-hero{border-radius:28px}
   .ah-in.has-ans .ah-hero{display:none}
-  html,body{height:var(--vvh,100svh);overflow:hidden}
+  /* ASK-2b: the page scrolls below the first screen; it is locked again only while the answer panel is open or the field has focus (rules at the end of this block set) */
   .ah{height:calc(var(--vvh,100svh) - var(--ah-top,118px))}
   .ah-in{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
-  .sf-footer,#plan,.eh,.ah-btn[href="#plan"]{display:none!important}
+  .sf-footer,.ah-btn[href="#plan"]{display:none!important}
   .ah-desk{order:4;display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;gap:4px;margin:4px -14px 0;padding:0 14px;scrollbar-width:none}
   .ah-desk::-webkit-scrollbar{display:none}
   .ah-desk .ah-desk-l{display:none!important}
@@ -450,6 +450,29 @@ picture.ah-sl img{display:block;object-position:34% 55%}
 /* 8. "More picks" pages through the rest: a next chevron (drawn here, so page() can keep rewriting the label) */
 .ah-ans .rs-more::after{content:"";flex:none;width:18px;height:18px;margin-left:6px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 
+/* ASK-2b 10. phone lower part. .ah stays one screen high (its own height rule); the page is locked only while the answer is open or the field has focus (keyboard up). */
+@media(max-width:900px){
+  html:has(.ah-in.has-ans),html:has(.ah-in.has-ans) body,html:has(#af-q:focus),html:has(#af-q:focus) body{height:var(--vvh,100svh);overflow:hidden}
+}
+/* events cards: no wavy cut top edge (fk-tokens .fk-card mask), same 44px filled gold icon tile on every width */
+.eh .eh-tiles .eh-tile{-webkit-mask:none;mask:none}
+.eh .eh-tiles .eh-tile .eh-ic{width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(145deg,#fbeab9,#f0d28a);box-shadow:inset 0 0 0 1px rgba(201,154,67,.6)}
+.eh .eh-tiles .eh-tile .eh-ic svg{width:22px;height:22px;stroke:#1f3d22;stroke-width:1.6}
+@media(max-width:560px){
+  .eh{padding-top:28px}
+  .eh .eh-kick{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 6px;text-align:center}
+  .eh .eh-kick::before,.eh .eh-kick::after{content:"";flex:1;height:1px;background:rgba(201,154,67,.75)}
+  .eh .eh-h,.eh .eh-lead{text-align:center}
+  .eh .eh-lead{margin-left:auto;margin-right:auto;font-size:.95rem}
+  .eh .eh-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .eh .eh-tiles .eh-tile{display:grid;grid-template-columns:44px minmax(0,1fr) 36px;grid-template-areas:"i n n" "f f g";align-items:center;column-gap:6px;row-gap:4px;min-height:76px;padding:10px 8px;border-radius:20px;text-align:left}
+  .eh .eh-tiles .eh-tile .eh-ic{position:static;grid-area:i;transform:none}
+  .eh .eh-tiles .eh-tile .eh-tn{grid-area:n;padding:0;font-size:1rem;line-height:1.2}
+  .eh .eh-tiles .eh-tile .eh-tf{grid-area:f;padding:0;font-size:.8125rem;line-height:1.25}
+  .eh .eh-tiles .eh-tile .eh-tf--none{display:none}
+  .eh .eh-tiles .eh-tile .fk-card__go{position:static;grid-area:g;justify-self:end;width:36px;height:36px}
+  .eh .eh-tiles .eh-tile .fk-card__go svg{width:16px;height:16px}
+}
 /* 9. desktop only (1280-1760, where the gold wave leaves free space under the chips): "Popular" photo tiles. A zero-height anchor, so nothing else moves. */
 .ah-pop{display:none}
 @media(min-width:1280px) and (max-width:1760px){
