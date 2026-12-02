@@ -3,8 +3,16 @@
 @font-face{font-family:Montserrat;font-weight:600;font-style:normal;font-display:swap;src:url(/assets/menu-book/fonts/montserrat-600.woff2) format("woff2")}
 @font-face{font-family:Marcellus;font-weight:400;font-style:normal;font-display:swap;src:url(/assets/menu-book/fonts/marcellus-400.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:700;font-style:normal;font-display:swap;src:url(/assets/menu-book/fonts/poppins-700.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-style:normal;font-display:swap;src:url(/assets/menu-book/fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-style:normal;font-display:swap;src:url(/assets/menu-book/fonts/poppins-500.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-style:normal;font-display:swap;src:url(/assets/menu-book/fonts/poppins-600.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:500;font-style:normal;font-display:swap;src:url(/assets/menu-book/fonts/montserrat-500.woff2) format("woff2")}
+@font-face{font-family:FKRupee;font-weight:400;font-style:normal;font-display:swap;unicode-range:U+20B9;src:url(/assets/menu-book/fonts/rupee-400.woff2) format("woff2")}
+@font-face{font-family:FKRupee;font-weight:500;font-style:normal;font-display:swap;unicode-range:U+20B9;src:url(/assets/menu-book/fonts/rupee-500.woff2) format("woff2")}
+@font-face{font-family:FKRupee;font-weight:600;font-style:normal;font-display:swap;unicode-range:U+20B9;src:url(/assets/menu-book/fonts/rupee-600.woff2) format("woff2")}
+@font-face{font-family:FKRupee;font-weight:700;font-style:normal;font-display:swap;unicode-range:U+20B9;src:url(/assets/menu-book/fonts/rupee-700.woff2) format("woff2")}
 .mb-root{--red:#d1352f;--redt:#ca3638;--cream:#ecdec3;--paper:#e4d5ba;--tan:#bc8858;--green:#253c16;--beige:#e4dcd8;--ink:#1b1000;--dink:#241515;
-  --sans:Poppins,Rupee,system-ui,sans-serif;--mont:Montserrat,Poppins,system-ui,sans-serif;--disp:Marcellus,"Playfair Display",Georgia,serif;
+  --sans:Poppins,FKRupee,Rupee,system-ui,sans-serif;--mont:Montserrat,Poppins,FKRupee,Rupee,system-ui,sans-serif;--disp:Marcellus,"Playfair Display",Georgia,serif;
   position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--cream);background:radial-gradient(120% 90% at 50% 30%,#2c4a1c,#152210 70%);
   font:400 16px/1.4 var(--sans);overflow:hidden;text-align:left;text-transform:none;letter-spacing:normal;word-spacing:normal;white-space:normal;font-style:normal;text-shadow:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 .mb-root:not([open]){display:none}
@@ -45,17 +53,17 @@
 .fb-sl{margin:.1em 0 .1em;font:500 1.12em var(--sans);color:var(--redt)}
 .fb-mk{width:1.05em;height:1.05em;flex:none}
 .fb-l{list-style:none;margin:0;padding:0}
-.fb-d{display:grid;grid-template-columns:1fr auto;column-gap:.9em;align-items:baseline;width:100%;padding:.1em 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.fb-d{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.9em;align-items:baseline;width:100%;padding:.1em 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
 .fb-n{font-weight:500;font-size:1em}
 .fb-p{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}.fb-p small{font-size:.7em}
-.fb-ds{grid-column:1;font-size:.74em;line-height:1.3;margin-top:.08em;max-width:30em;color:#2b1d08}
-.fb-ic{height:.95em;margin-left:.3em;vertical-align:-.1em}
-.fb-i{display:inline-grid;place-items:center;width:1.15em;height:1.15em;margin-left:.4em;border:1px solid var(--tan);border-radius:50%;color:#9a6a3a;font:italic 600 .62em Georgia,serif;vertical-align:.12em;opacity:.8;transition:transform .15s}
+.fb-ds{overflow-wrap:anywhere;grid-column:1;font-size:.74em;line-height:1.3;margin-top:.08em;max-width:30em;color:#2b1d08}
+.mb-root .fb-ic{display:inline-block;height:.95em;margin-left:.3em;vertical-align:-.1em}
+.fb-i{display:inline-grid;place-items:center;width:1.15em;height:1.15em;margin-left:.4em;border:1px solid var(--tan);border-radius:50%;color:#9a6a3a;font:italic 600 .62em "Playfair Display",Georgia,serif;vertical-align:.12em;opacity:.8;transition:transform .15s}
 @media (hover:hover){.fb-d:hover .fb-i{transform:scale(1.2);opacity:1;background:var(--tan);color:#fff}.fb-d:hover .fb-n{color:var(--redt)}}
 .vo .fb-d.nv{opacity:.16;pointer-events:none}
 .fb-tc{margin-top:1.4em}.fb-tc h3{margin:0 0 .4em;font:500 1.05em var(--sans);color:var(--redt)}.fb-tc p{margin:0;font-size:.82em;line-height:1.5}
 /* ── cafe pages (red sidebar, green label headings) ── */
-.cafe .fb-side{position:absolute;inset:0 auto 0 0;width:31.5%;background:var(--red);color:#fff;text-align:center;padding-top:9%}.fb-side img{width:34%;display:block;margin:0 auto .6em}.fb-side b{display:block;font:800 1.7em/1 "Playfair Display",Georgia,serif;letter-spacing:.04em}.fb-side span{font:300 .85em var(--sans);letter-spacing:.2em}
+.cafe .fb-side{position:absolute;inset:0 auto 0 0;width:31.5%;background:var(--red);color:#fff;text-align:center;padding-top:9%}.fb-side img{width:34%;display:block;margin:0 auto .6em}.fb-side b{display:block;font:800 1.7em/1 "Playfair Display",Georgia,serif;letter-spacing:.04em}.fb-side span{font:400 .85em var(--sans);letter-spacing:.2em}
 .cafe .fb-in{left:36%;right:6%;top:8%}
 .fb-lab{display:flex;align-items:center;margin:0 0 .75em;font:600 1.1em var(--sans);color:#fff}.fb-lab span{background:var(--green);padding:.38em .8em;text-transform:uppercase}.fb-lab:after{content:"";flex:1;height:1px;background:var(--green)}
 .cafe .fb-b{margin-bottom:1.5em}.cafe .fb-ot{left:36%;width:60%;top:2.4%}.cafe .fb-ft{left:36%}.cafe .fb-ft>img:not(.fb-rd){width:34%}
@@ -77,8 +85,8 @@
 .d .fb-in{inset:20% 11% 5% 11%}
 .fb-dh{margin:1.05em 0 .5em;font:400 1.95em/1.1 var(--disp);color:var(--green);letter-spacing:.01em}.d.r .fb-dh{color:#f3e9d6}.fb-b:first-child .fb-dh{margin-top:0}
 .d .fb-b{margin:0}
-.fb-ch{margin-top:.6em!important;display:grid;grid-template-columns:1fr repeat(var(--nc,1),minmax(3.6em,auto));gap:0 1.3em;margin:-.2em 0 .25em;font:700 .85em var(--mont);color:var(--green);text-align:right}.d.r .fb-ch{color:#f3e9d6}
-.d .fb-d{grid-template-columns:1fr auto;padding:.22em 0}.d .fb-n{font-weight:500;text-transform:none}.d .fb-ds{font-size:.76em;margin-top:0;color:inherit;opacity:.92}.d .fb-i{border-color:currentColor;color:inherit;opacity:.45}
+.fb-ch{margin-top:.6em!important;display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--nc,1),minmax(3.6em,auto));gap:0 1.3em;margin:-.2em 0 .25em;font:600 .85em var(--mont);color:var(--green);text-align:right}.fb-ch b{font-weight:600}.d.r .fb-ch{color:#f3e9d6}
+.d .fb-d{grid-template-columns:minmax(0,1fr) auto;padding:.22em 0}.d .fb-n{font-weight:500;text-transform:none}.d .fb-ds{font-size:.76em;margin-top:0;color:inherit;opacity:.92}.d .fb-i{border-color:currentColor;color:inherit;opacity:.45}
 .fb-pc{display:grid;grid-template-columns:repeat(var(--nc,1),minmax(3.6em,auto));gap:0 1.3em;text-align:right;font-variant-numeric:tabular-nums}
 .d.r .fb-n{color:#f3e9d6}
 /* ── drawer ── */
@@ -156,3 +164,6 @@
 .mb-open:active{transform:scale(.97)}
 @media (hover:hover){.mb-open:hover{transform:translateY(-1px)}}
 .mb-open:focus-visible{outline:3px solid #e6c27a;outline-offset:3px}
+/* list view: price columns must fit a phone */
+.fb-lvs .fb-ch{grid-template-columns:minmax(0,1fr) repeat(var(--nc,1),minmax(2.7em,auto));gap:0 .45em}.fb-lvs .fb-pc{grid-template-columns:repeat(var(--nc,1),minmax(2.7em,auto));gap:0 .45em}
+@media (max-width:520px){.fb-lvs .fb-ch{font-size:.7em}.fb-lvs .fb-pc{font-size:.88em}}

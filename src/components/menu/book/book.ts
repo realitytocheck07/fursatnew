@@ -86,10 +86,16 @@ export function initMenuBook() {
     });
     m.remove(); return out;
   }
+  // fitAll() must measure with the real faces: ask for every one the book uses (document.fonts.ready ignores faces nobody has requested yet)
+  const FACES = ['400 16px Poppins', '500 16px Poppins', '600 16px Poppins', '700 16px Poppins', '400 16px Montserrat', '500 16px Montserrat', '600 16px Montserrat', '400 16px Marcellus', '800 16px "Playfair Display"', 'italic 400 16px "Playfair Display"', '400 16px FKRupee', '500 16px FKRupee', '600 16px FKRupee', '700 16px FKRupee'];
+  async function loadFaces() {
+    const f = (document as any).fonts; if (!f?.load) return;
+    try { await Promise.all(FACES.map((x) => f.load(x, '₹Aa0'))); await f.ready; } catch { /* a failed font keeps the fallback */ }
+  }
   async function build(at = 0) {
     if (listView) return;
     const { single, pw, ph } = size();
-    await ((document as any).fonts?.ready ?? Promise.resolve());
+    await loadFaces();
     const rs = fitAll(pw, ph);
     pf?.destroy(); pf = null; stage.querySelectorAll('#fb-book').forEach((x) => x.remove()); bookEl = document.createElement('div'); bookEl.id = 'fb-book'; stage.appendChild(bookEl);
     bookEl.innerHTML = pages.map((p, i) => `<div class="fb-leaf">${p.replace('class="fb-pg', `style="--r:${rs[i]}" class="fb-pg`)}</div>`).join('');
