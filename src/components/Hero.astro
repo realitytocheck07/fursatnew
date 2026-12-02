@@ -6,6 +6,7 @@ import MarqueeStrip from './MarqueeStrip.astro';
 ---
 <link rel="preload" as="image" href="/assets/home/hero-reel-poster.jpg" fetchpriority="low" />
 <section class="fxhero" id="top" aria-label="Fursat Kitchen | Bar">
+<script is:inline>/* CLS: phone sequence class set before first paint (same test as the split script below), so the plate never jumps from the card box to the full-bleed stage */if(matchMedia("(max-width:767px)").matches)document.currentScript.parentNode.classList.add("fxm")</script>
  <!-- ambient background, anchored to the viewport edges -->
  <div class="fx-bg" aria-hidden="true">
   <svg class="fx-leaf" viewBox="0 0 1536 1024" preserveAspectRatio="xMinYMin slice"><g filter="url(#fxLeafBlur)" fill="#6a6a34" opacity=".22">

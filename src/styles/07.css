@@ -147,10 +147,7 @@ html,body,.fxhero,.fx-card,.fx-below{transition:background-color .6s}.fx-fly{pos
 @media(max-width:899px){
  .fx-rv-f{inset:0;left:0;width:100%;height:100%;aspect-ratio:auto;transform:none;object-position:50% 38%}
 }
-@media(max-width:899px) and (prefers-reduced-motion:no-preference){
- .fx-pl{transition:aspect-ratio .6s cubic-bezier(.23,1,.32,1)}
- .fxhero.reel-on .fx-pl{aspect-ratio:4/5}
-}
+/* CLS: the phone/tablet plate box is set by Hero.astro (flex / .fxm), never by aspect-ratio; the old reel-on aspect-ratio transition was overridden by aspect-ratio:auto!important and is removed */
 @media(prefers-reduced-motion:reduce){.fx-rv{transition:opacity .3s}.fx-rv.out{transform:none}.fx-pl-rv.zin{animation:none}}
 /* v5.59 REEL ENTRANCE: the reel "comes toward us": it starts small and far (perspective, tilted back) and flies up to full frame, a warm light burst opens behind it and a
    light sweep glides across once it lands. transform + opacity only, one-shot, off under reduced motion. */
