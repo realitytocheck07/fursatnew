@@ -52,5 +52,10 @@
     "workerd@1.20261103.1": true,
     "sharp@0.34.5": true,
     "esbuild@0.25.12": true
+  },
+  "overrides": {
+    "astro": {
+      "sharp": "0.35.5"
+    }
   }
 }
