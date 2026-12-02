@@ -20,7 +20,7 @@ const { reels } = Astro.props as Props;
     {reels.map((r, i) => (
       <section class="rv-item" data-key={r.key} aria-roledescription="reel" aria-label={`Reel ${i + 1} of ${reels.length}: ${r.name}`}>
         <div class="rv-frame">
-          <video class="rv-vid" playsinline loop preload="none" poster={`${r.base}.webp`} data-webm={`${r.base}.webm`} data-mp4={`${r.base}.mp4`} width="576" height="1024" aria-label={r.label}></video>
+          <video class="rv-vid" playsinline loop preload="none" data-poster={`${r.base}.webp`} data-webm={`${r.base}.webm`} data-mp4={`${r.base}.mp4`} width="576" height="1024" aria-label={r.label}></video>
           <div class="rv-info">
             <p class="rv-name">{r.name}</p>
             <a class="rv-link" href={r.href} data-href-default={r.href} aria-label={r.hrefLabel}>See on the menu</a>
@@ -115,6 +115,7 @@ const { reels } = Astro.props as Props;
 
   function open(key, drink, from, start) {
     var idx = 0; items.forEach(function (it, k) { if (it.key === key) idx = k; });
+    items.forEach(function (it) { var p = it.v.getAttribute('data-poster'); if (p && !it.v.getAttribute('poster')) it.v.setAttribute('poster', p); });   // posters load when the viewer opens, not at page load
     opener = from || null;
     var was; try { was = sessionStorage.getItem('fk-sound'); sessionStorage.setItem('fk-sound', '1'); } catch (e) {}
     if (was !== '1') emit('fk:sound', { on: true });

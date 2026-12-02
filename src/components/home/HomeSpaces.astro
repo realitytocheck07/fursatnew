@@ -28,7 +28,7 @@ const IG = { 'kitchen-bar': 'fursatind.in', 'social-club': 'fursatsocialclub', '
   <div class="hw-panels">
     {SPACES.map((s, i) => (
       <article class="hw-panel fk-card fk-card--glass" id={`hw-p-${s.id}`} role="tabpanel" aria-labelledby={`hw-t-${s.id}`} data-hw={s.id} hidden={i !== 0}>
-        <span class="hw-phw fk-dna-sh"><span class="hw-ph fk-dna"><img src={`${s.base}-720.webp`} srcset={`${s.base}-480.webp 480w, ${s.base}-720.webp 720w`} sizes="(min-width: 900px) 56vw, 92vw" alt={s.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" width="720" height="540" /></span></span>
+        <span class="hw-phw fk-dna-sh"><span class="hw-ph fk-dna"><img src={`${s.base}-720.webp`} srcset={`${s.base}-480.webp 480w, ${s.base}-720.webp 720w`} sizes="(min-width: 900px) 56vw, 92vw" alt={s.alt} loading="lazy" decoding="async" width="720" height="540" /></span></span>
         <div class="hw-info">
           <h3 class="hw-name">{s.label}</h3>
           <p class="hw-line">{s.line}</p>
