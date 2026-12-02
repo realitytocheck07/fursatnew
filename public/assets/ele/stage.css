@@ -1,0 +1,14 @@
+.fkst{position:fixed;inset:0;z-index:9200;display:flex;flex-direction:column;background:linear-gradient(180deg,#1f4129 0%,#13301d 70%);color:#f6ecd8;font:600 15px/1.2 Rupee,Poppins,system-ui,sans-serif;touch-action:manipulation;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity .2s ease-out}
+.fkst.on{opacity:1}
+.fkst-top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;position:relative;z-index:2}
+.fkst-top button{min-width:44px;height:44px;padding:0 14px;border-radius:999px;border:0;background:#f3c56b;color:#13301d;font:700 14px/1 Rupee,Poppins,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 0 1.5px #13301d}
+.fkst-top button:focus-visible,.fkst-ele:focus-visible{outline:3px solid #f6ecd8;outline-offset:3px}
+.fkst-n{margin-left:auto;font-size:14px;color:#f3c56b}
+.fkst-w{position:relative;flex:1;min-height:0;overflow:hidden}
+.fkst-g{position:absolute;left:0;right:0;bottom:0;height:calc(72px + env(safe-area-inset-bottom,0px));background:repeating-linear-gradient(90deg,#b8742f 0 38px,#9c5f24 38px 40px),#b8742f;border-top:6px solid #4c8a3a;box-shadow:inset 0 -8px 0 rgb(0 0 0 / .12)}
+.fkst-e{position:absolute;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:0;height:0}
+.fkst-ele{position:absolute;left:-80px;bottom:0;width:160px;height:170px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 100%;will-change:transform}
+.fkst-ele img{display:block;max-width:100%;max-height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.fkst-say{position:absolute;left:-60px;width:120px;bottom:178px;text-align:center;padding:6px 10px;border-radius:14px;background:#fff8e8;color:#13301d;font:700 13px/1.2 Rupee,Poppins,system-ui,sans-serif;box-shadow:inset 0 0 0 1px rgb(243 197 107 / .7);opacity:0;pointer-events:none;transition:opacity .16s ease-out;will-change:transform}
+.fkst-say.on{opacity:1}
+.fkst-s{position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:#f3c56b;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;pointer-events:none}

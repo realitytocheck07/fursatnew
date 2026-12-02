@@ -2,13 +2,13 @@
 /* FabGuard: ONE place that keeps the floating buttons (Ask Fursat pill + the WhatsApp concierge) off the content.
    Zones: anything marked data-fab-avoid, the Home hero ribbon (.mq-strip), menu prices (.mv-item-price), book / add controls
    (.mv-open, .mb-add, .mb-plus, .mb-picks-bar, .mb-dock) and booking forms (form, fields). One IntersectionObserver, no per-scroll work.
-   - <html data-fab-clear> (below 1024px): Ask Fursat steps aside while any zone is in the bottom band (unchanged behaviour).
+   - <html data-fab-clear> (below 1024px): still set; the elephant (AskFab) no longer hides on it, it docks or peeks by itself (ELE-B).
    - <html data-wac-hide> (all widths): the concierge button fades out while a zone is in ITS corner (bottom-right band; on wider screens
      only zones that reach the right edge). It stays while its own panel is open. The footer is never observed (curtain footer). */
 ---
 <style is:global>
 @media (max-width: 1023px) {
-  html[data-fab-clear] :is(.afab, .afab-ear) {
+  html[data-fab-clear] .afab-ear {
     opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
     transition: opacity .18s ease, visibility 0s .18s !important;
   }

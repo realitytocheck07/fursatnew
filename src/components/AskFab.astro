@@ -16,24 +16,28 @@ const HINTS: Record<string, string> = {
 const q = HINTS[path];
 const href = q ? `/ask?q=${encodeURIComponent(q)}` : '/ask';
 const show = path !== '/ask' && path !== '/404';
+const track = '';   // the Play stage music: the owner's file (<= 400 KB), e.g. '/assets/ele/stage-music.mp3'. Empty = no music, no control.
 const tip = q ? `Ask Fursat: ${q}` : 'Ask Fursat what to eat or drink';
 ---
 {show && (
-  <a class="afab" href={href} data-fk-ask data-home={path === '/' ? '' : undefined}>
-    <img class="afab-img" src="/assets/ask-mascot-sm.webp" alt="" width="56" height="56" decoding="async" loading="lazy" />
-    <span class="afab-eq" aria-hidden="true"><i style="--a:-72deg;--b:var(--fk-b3,0)"></i><i style="--a:-60deg;--b:var(--fk-b1,0)"></i><i style="--a:-48deg;--b:var(--fk-b0,0)"></i><i style="--a:-36deg;--b:var(--fk-b2,0)"></i><i style="--a:-24deg;--b:var(--fk-b4,0)"></i><i style="--a:24deg;--b:var(--fk-b4,0)"></i><i style="--a:36deg;--b:var(--fk-b2,0)"></i><i style="--a:48deg;--b:var(--fk-b0,0)"></i><i style="--a:60deg;--b:var(--fk-b1,0)"></i><i style="--a:72deg;--b:var(--fk-b3,0)"></i></span>
-    <span class="afab-t"><b>Ask</b><span style="font-size:0">{' '}</span><span translate="no">Fursat</span></span>
-    {q && <span class="afab-q">{q}</span>}
-    <span class="afab-spk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <span class="afab-bub" aria-hidden="true"></span>
-  </a>
+  <div class="afab" data-home={path === '/' ? '' : undefined} data-track={track || undefined} data-href={href}>
+    <button type="button" class="afab-btn" data-fk-ask aria-label={`Ask Fursat. ${tip}`}>
+      <img class="afab-img" src="/assets/ele/idle-64.webp" srcset="/assets/ele/idle-64.webp 1x, /assets/ele/idle-128.webp 2x" alt="" width="64" height="69" decoding="async" />
+      <span class="afab-eq" aria-hidden="true"><i style="--a:-72deg;--b:var(--fk-b3,0)"></i><i style="--a:-60deg;--b:var(--fk-b1,0)"></i><i style="--a:-48deg;--b:var(--fk-b0,0)"></i><i style="--a:-36deg;--b:var(--fk-b2,0)"></i><i style="--a:-24deg;--b:var(--fk-b4,0)"></i><i style="--a:24deg;--b:var(--fk-b4,0)"></i><i style="--a:36deg;--b:var(--fk-b2,0)"></i><i style="--a:48deg;--b:var(--fk-b0,0)"></i><i style="--a:60deg;--b:var(--fk-b1,0)"></i><i style="--a:72deg;--b:var(--fk-b3,0)"></i></span>
+      <span class="afab-t"><b>Ask</b><span style="font-size:0">{' '}</span><span translate="no">Fursat</span></span>
+      <span class="afab-spk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <a class="afab-bub" href={href} aria-hidden="true" tabindex="-1"></a>
+    <button type="button" class="afab-play" data-play aria-label="Play with Fursat">Play</button>
+  </div>
   <script is:inline>
   (() => {
-    const a = document.querySelector('[data-fk-ask]');
+    const a = document.querySelector('.afab');
     if (!a) return;
-    const R = document.documentElement, img = a.querySelector('.afab-img'), bub = a.querySelector('.afab-bub'), spk = [...a.querySelectorAll('.afab-spk i')];
-    const base = a.getAttribute('href'), home = a.hasAttribute('data-home'), ph = () => R.clientWidth < 768, now = () => performance.now();
-    const SP = 'cubic-bezier(.34,1.56,.64,1)', OUT = 'cubic-bezier(.19,1,.22,1)', AW = 64, AH = 61;
+    const btn = a.querySelector('.afab-btn'), chip = a.querySelector('.afab-play');
+    const R = document.documentElement, img = a.querySelector('.afab-img'), bub = a.querySelector('.afab-bub'), spk = [...a.querySelectorAll('.afab-spk i')];   // `bub` is the hint link
+    const base = a.dataset.href, home = a.hasAttribute('data-home'), ph = () => R.clientWidth < 768, now = () => performance.now();
+    const SP = 'cubic-bezier(.34,1.56,.64,1)', OUT = 'cubic-bezier(.19,1,.22,1)', AW = 64, AH = 69;
     const store = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} };
     const typing = () => { const e = document.activeElement; return !!e && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || e.isContentEditable); };
     let live = !home, dock = 0, cur = null, pt = 0, lastPlace = 0, lastHop = -1e9, lastAct = now(), sleep = null, bt = 0, st = 0, tilt = 0, moved = 0, lastScr = -1e9, th = 0, natW = 0, natH = 0, lastSec = '', peek = 0, tapped = 0, cp = 'idle', pre = 0, tk = 0, pkt = 0, rtm = 0, ct = 0, wt = 0, tio = null, box = '', br = null;
@@ -51,7 +55,7 @@ const tip = q ? `Ask Fursat: ${q}` : 'Ask Fursat what to eat or drink';
       }
       return n;
     };
-    const scan = (list) => { let best = null, bs = 1e9; for (const [x, y] of list) { const s = score(x, y, AW, AH, bs); if (s < bs) { bs = s; best = { x, y }; if (!s) break; } } return best; };
+    const scan = (list) => { let best = null, bs = 1e9; for (const [x, y] of list) { if (y < 8 || x < 0 || x + AW > R.clientWidth || y + AH > R.clientHeight) continue; const s = score(x, y, AW, AH, bs); if (s < bs) { bs = s; best = { x, y }; if (!s) break; } } return best; };
     // a dialog is open (it traps focus): the only time Ask steps away completely
     let modals = null, modalsAt = -1e9;   // [aria-modal] list cached for 1 s (it was queried on every place())
     const hidden = () => {
@@ -87,13 +91,14 @@ const tip = q ? `Ask Fursat: ${q}` : 'Ask Fursat what to eat or drink';
       }
       if (!t) { if (dock) { dock = 0; cur = null; a.removeAttribute('data-dock'); a.style.setProperty('--wx', '0px'); a.style.setProperty('--wy', '0px'); } }
       else { if (!dock) { dock = 1; a.setAttribute('data-dock', ''); } cur = t; a.style.setProperty('--wx', t.x - a.offsetLeft + 'px'); a.style.setProperty('--wy', t.y - a.offsetTop + 'px'); }
+      a.toggleAttribute('data-hide', !!t && score(t.x, t.y, AW, AH, 1) > 0);   // no clear spot anywhere along the edge (full-width CTAs): step aside until one opens, never sit on a control
       mkio(); if (peek) setPeek(1);
     };
     const req = (gap = 140) => { if (!pt) pt = setTimeout(() => { lastPlace = now(); place(); }, Math.max(0, gap - (now() - lastPlace))); };   // while the page scrolls the caller asks for a 320 ms gap
 
     const tryHints = () => { if (now() - lastScr < 250) { clearTimeout(th); th = setTimeout(tryHints, 260 - (now() - lastScr)); return; } for (const [el, t0] of pend) { const [t, q] = el.dataset.askHint.split('|'); if (seen.has(t)) pend.delete(el); else if (say(t, q, now() - t0 > 1400)) { pend.delete(el); break; } } };
     // ---- hint bubble: once per section per visit, 3 s, never while typing; the tap opens Ask with that question ----
-    const unsay = () => { clearTimeout(bt); a.classList.remove('m-say'); a.setAttribute('href', base); pose('idle'); };
+    const unsay = () => { clearTimeout(bt); a.classList.remove('m-say'); bub.setAttribute('href', base); pose('idle'); };
     const say = (txt, q, force) => {
       if (seen.has(txt) || typing() || peek || a.hasAttribute('data-hide')) return false;
       const r = a.getBoundingClientRect(), n = Math.ceil((txt.length * 6.8 + 24) / 168), w = n > 1 ? 168 : 24 + txt.length * 6.8, h = 14 + n * 15, P = ph(), W = R.clientWidth;
@@ -114,7 +119,7 @@ const tip = q ? `Ask Fursat: ${q}` : 'Ask Fursat what to eat or drink';
       let s = c.find(([x, y]) => !txtHit(x, y) && !score(x, y, w, h, 1)), soft = 0;
       if (!s && force) { s = c.find(([x, y]) => !txtHit(x, y)); soft = 1; }    // no free strip after ~1.4 s: show it click-through, but only where it covers no heading, text or mascot
       if (!s) return false;
-      seen.add(txt); bub.textContent = txt; a.classList.toggle('m-up', s[2] > 0); a.classList.toggle('m-flip', s[2] === 2); a.classList.toggle('m-soft', !!soft); a.setAttribute('href', '/ask?q=' + encodeURIComponent(q || txt));
+      seen.add(txt); bub.textContent = txt; a.classList.toggle('m-up', s[2] > 0); a.classList.toggle('m-flip', s[2] === 2); a.classList.toggle('m-soft', !!soft); bub.setAttribute('href', '/ask?q=' + encodeURIComponent(q || txt));
       a.classList.add('m-say'); clearTimeout(bt); bt = setTimeout(unsay, 3000); pose('reach'); return true;
     };
 
@@ -149,9 +154,10 @@ const tip = q ? `Ask Fursat: ${q}` : 'Ask Fursat what to eat or drink';
     const wave = () => { wake(); img.animate([{ rotate: '0deg' }, { rotate: '-5deg', offset: .3 }, { rotate: '5deg', offset: .65 }, { rotate: '0deg' }], { duration: 600, easing: SP }); };   // wiggle on a new section
     const hop = () => { lastHop = now(); a.animate([{ transform: 'translateY(0) scale(1,1)' }, { transform: 'translateY(-8px) scale(.96,1.06)', offset: .35 }, { transform: 'translateY(0) scale(1.06,.94)', offset: .7 }, { transform: 'translateY(0) scale(1,1)' }], { duration: 420, easing: SP }); };
     // poses: idle (in the page), win (press), reach (hint bubble). Others load on first need; swap only after the file is ready.
-    const S0 = img.getAttribute('srcset'), U0 = img.getAttribute('src'), PS = {}, url = (n) => `/assets/ele/${n}.webp`;
+    const S0 = img.getAttribute('srcset'), U0 = img.getAttribute('src'), PS = {}, url = (n) => `/assets/ele/${n}-200.webp`;
     const load = (n) => PS[n] || (PS[n] = new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = url(n); }));
-    const pose = () => {};
+    const pose = (n) => { if (n === 'idle' && pose.cur !== 'idle') { img.src = U0; img.srcset = S0; pose.cur = 'idle'; return; } if (n === 'idle' || !PS[n] || pose.cur === n) return; PS[n].then(() => { img.src = url(n); img.removeAttribute('srcset'); pose.cur = n; }); };   // swaps only to a pose that is ALREADY loaded (Play loads them); never a request of its own
+    pose.cur = 'idle';
     const SK = [[-30, -34], [0, -46], [30, -34], [-42, -8], [42, -8], [0, -24]];
     const spark = () => spk.forEach((i, k) => i.animate([{ opacity: 1, transform: 'translate(0,0) scale(.4)' }, { opacity: 0, transform: `translate(${SK[k][0]}px,${SK[k][1]}px) scale(1.2) rotate(90deg)` }], { duration: 700, delay: k * 20, easing: OUT }));
     const live2 = () => live && !document.hidden && !a.hasAttribute('data-hide');
@@ -194,8 +200,37 @@ const tip = q ? `Ask Fursat: ${q}` : 'Ask Fursat what to eat or drink';
 
     // ---- tap: win pose on press; the link opens /ask at once (never delayed). While peeking, the first tap only brings it back ----
     a.addEventListener('pointerdown', () => { pose('win'); clearTimeout(wt); wt = setTimeout(() => pose(a.classList.contains('m-say') ? 'reach' : 'idle'), 900); }, { passive: true });
-    a.addEventListener('click', (e) => { if (peek && !e.defaultPrevented) { e.preventDefault(); tapped = 1; setPeek(0); return; } spark(); });
-    a.addEventListener('focus', () => { if (peek) { tapped = 1; setPeek(0); } });
+    // ONE tap on the floater opens Ask (as the old link did). While peeking, the first tap only brings it back.
+    // Play is the secondary path: a long-press (or keyboard focus) reveals a small "Play" chip beside the floater.
+    let lpT = 0, lpF = 0, lpX = 0, lpY = 0, hideT = 0, pac = null;
+    const hidePlay = () => { clearTimeout(hideT); a.classList.remove('m-play'); if (pac) { pac.abort(); pac = null; } };
+    const showPlay = () => {
+      unsay(); a.classList.add('m-play'); spark(); if (pac) pac.abort(); pac = new AbortController();
+      document.addEventListener('pointerdown', (e) => { if (!a.contains(e.target)) hidePlay(); }, { signal: pac.signal });
+      document.addEventListener('scroll', hidePlay, { passive: true, capture: true, signal: pac.signal });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const inside = a.contains(document.activeElement); hidePlay(); if (inside) btn.focus(); } }, { signal: pac.signal });
+      clearTimeout(hideT); hideT = setTimeout(hidePlay, 5000);
+    };
+    const lpStop = () => { clearTimeout(lpT); lpT = 0; };
+    btn.addEventListener('pointerdown', (e) => { lpF = 0; lpX = e.clientX; lpY = e.clientY; lpStop(); lpT = setTimeout(() => { lpT = 0; lpF = 1; showPlay(); }, 550); });
+    btn.addEventListener('pointermove', (e) => { if (lpT && Math.hypot(e.clientX - lpX, e.clientY - lpY) > 10) lpStop(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => btn.addEventListener(t, lpStop));
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+    btn.addEventListener('click', () => {
+      if (lpF) { lpF = 0; return; }                                   // the press that revealed the chip is not a tap
+      if (peek) { tapped = 1; setPeek(0); return; }
+      location.assign(base === a.dataset.href ? a.dataset.href : base);
+    });
+    btn.addEventListener('focus', () => { if (peek) { tapped = 1; setPeek(0); } });
+    a.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (a.classList.contains('m-play') || a.contains(document.activeElement) && document.activeElement === chip)) { e.preventDefault(); hidePlay(); btn.focus(); } });
+    // Play: the audio element is made HERE (inside the tap) so the browser lets it start; nothing loads before this tap
+    chip.addEventListener('click', () => {
+      const track = a.dataset.track; let au = null;
+      if (track && !R.classList.contains('fk-music')) { au = new Audio(track); au.loop = true; au.volume = .6; au.play().catch(() => {}); }
+      hidePlay(); a.setAttribute('data-hide', '');
+      ['reach', 'eat', 'sip', 'win'].forEach((n) => load(n));
+      import('/assets/ele/stage.js').then((m) => m.open({ au, back: btn, done: () => { a.removeAttribute('data-hide'); req(0); } })).catch(() => { if (au) au.pause(); a.removeAttribute('data-hide'); });
+    });
 
     // ---- Home: the pill is red at the left during the intro; when the intro ends it hops to its place (FLIP, transform only) ----
     const introOn = () => R.classList.contains('lock') || ['heli', 'intro', 'gate', 'lcap'].some((i) => document.getElementById(i));
@@ -226,7 +261,6 @@ const tip = q ? `Ask Fursat: ${q}` : 'Ask Fursat what to eat or drink';
 .afab[data-dock] { padding: 0; gap: 0; box-shadow: 0 10px 22px -10px rgb(10 30 18 / .7), 0 0 0 1.5px rgb(243 197 107 / .6); transition-duration: 360ms, 120ms, 200ms, 200ms, 0s; transition-timing-function: var(--spring), ease-out, ease-out, ease-out, linear; }
 .afab[data-hide] { opacity: 0; visibility: hidden; pointer-events: none; transition-delay: 0s, 0s, 0s, 0s, 200ms; }
 .afab:active { scale: .94; }
-.afab:focus-visible { outline: 3px solid #f3c56b; outline-offset: 3px; }
 .afab-img { width: 44px; height: 44px; border-radius: 50%; background: #f6e4c9; object-fit: contain; flex: none; transform-origin: 50% 100%; rotate: var(--tl, 0deg); transition: rotate 320ms var(--ease); }
 .afab.is-paused .afab-img { animation-play-state: paused; }
 .afab-t b { color: #f3c56b; font-weight: 600; }
@@ -268,8 +302,8 @@ const tip = q ? `Ask Fursat: ${q}` : 'Ask Fursat what to eat or drink';
 @media (min-width: 768px) { .afab.m-up.m-flip .afab-bub { left: auto; right: 0; transform-origin: 100% 100%; } }
 @media (min-width: 768px) { .afab.m-up .afab-bub { right: auto; left: 0; transform-origin: 0 100%; } }
 /* ELE-A: the elephant stands free (64x61), no pill; the gold name tag overlaps its lower third. Docked or peeking: avatar only. The intro pill is unchanged. */
-.afab:not(.is-intro), .afab[data-dock]:not(.is-intro), .afab:not(.is-intro):hover { display: block; width: 64px; height: 61px; padding: 0; gap: 0; background: none; box-shadow: none; border-radius: 14px; }
-.afab:not(.is-intro) .afab-img { display: block; width: 62px; height: 62px; border-radius: 0; background: none; object-fit: contain; }
+.afab:not(.is-intro), .afab[data-dock]:not(.is-intro), .afab:not(.is-intro):hover { display: block; width: 64px; height: 69px; padding: 0; gap: 0; background: none; box-shadow: none; border-radius: 14px; }
+.afab:not(.is-intro) .afab-img { display: block; width: 64px; height: 69px; border-radius: 0; background: none; object-fit: contain; }
 .afab:not(.is-intro) .afab-t { position: absolute; left: 50%; bottom: 3px; translate: -50% 0; width: auto; height: auto; max-width: none; overflow: visible; clip-path: none; padding: 2px 8px; border-radius: 999px; background: #f3c56b; color: #13301d; font: 700 11px/1.25 Rupee,Poppins, system-ui, sans-serif; box-shadow: 0 0 0 1.5px #13301d; pointer-events: none; transition: opacity 200ms ease-out; }
 .afab:not(.is-intro) .afab-t b { color: inherit; font-weight: 700; margin-right: .3em; }   /* the markup hides the space (font-size 0), so the tag needs its own */
 .afab.afab--under:not(.is-intro) .afab-t { bottom: auto; top: calc(100% + 2px); }   /* fallback: tag just under the avatar (class switch, not enabled) */
@@ -278,6 +312,16 @@ const tip = q ? `Ask Fursat: ${q}` : 'Ask Fursat what to eat or drink';
 .afab:not(.is-intro) .afab-eq { left: calc(50% - 22px); }
 .afab.is-intro .afab-img { object-fit: contain; }
 .afab.pk { transition-duration: 250ms, 120ms, 200ms, 200ms, 0s; transition-timing-function: cubic-bezier(.16,1,.3,1), ease-out, ease-out, ease-out, linear; }
+.afab-btn { position: relative; display: block; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: 14px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.afab-btn { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+/* Play chip: beside the floater, revealed by a long-press or keyboard focus; invisible and click-through otherwise (still in the tab order / reading order) */
+.afab-play { position: absolute; top: 50%; right: calc(100% + 8px); translate: 0 -50%; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: #f3c56b; color: #13301d; font: 700 14px/1 Rupee,Poppins, system-ui, sans-serif; box-shadow: 0 0 0 1.5px #13301d; cursor: pointer; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateX(6px) scale(.9); transform-origin: 100% 50%; transition: opacity 160ms var(--out), transform 200ms var(--out); }
+@media (min-width: 768px) { .afab-play { right: auto; left: calc(100% + 8px); transform: translateX(-6px) scale(.9); transform-origin: 0 50%; } }
+.afab.m-play .afab-play, .afab:has(:focus-visible) .afab-play { opacity: 1; pointer-events: auto; transform: none; }
+.afab-play:focus-visible { outline: 3px solid #f6ecd8; outline-offset: 2px; }
+.afab-btn:focus-visible { outline: 3px solid #f3c56b; outline-offset: 3px; }
+.afab.is-intro .afab-btn { display: inline-flex; align-items: center; gap: 8px; width: auto; height: auto; border-radius: 999px; }
+.afab-bub { text-decoration: none; }
 @media print { .afab { display: none !important; } }
 /* ---- Dance (v5.60): the mood music vibrates Ask Fursat like a music visualizer. html.fk-music is set by 06.js while sound is on; --fk-beat (kick, 0..1) and
    --fk-b0..--fk-b4 (live level of five frequency bands, bass first) come from the song's own audio. She shakes on the bass, glows on the kick, and pixel bars fan out

@@ -145,7 +145,7 @@ const host = {
       <div class="ah-dots" role="group" aria-label="Choose a photo"><button type="button" aria-label="Photo 1" aria-current="true"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button><button type="button" aria-label="Photo 4"></button><button type="button" aria-label="Photo 5"></button><button type="button" aria-label="Photo 6"></button><button type="button" aria-label="Photo 7"></button></div>
       <button class="ah-bubble" id="ah-bubble" type="button" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-mark"/></svg><span></span></button>
     </div>
-    <div class="ah-ans" id="ah-ans" hidden><img class="ah-ans-av" src="/assets/ask-mascot-md-240.webp" width="240" height="240" alt="" aria-hidden="true" loading="lazy" decoding="async"><button type="button" class="ah-ans-x" id="ah-ans-x" aria-label="Close the answers and show the photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="ah-ans" id="ah-ans" hidden><img class="ah-ans-av" src="/assets/ele/idle-240.webp" srcset="/assets/ele/idle-240.webp 1x, /assets/ele/idle-480.webp 2x" width="240" height="257" alt="" aria-hidden="true" loading="lazy" decoding="async"><button type="button" class="ah-ans-x" id="ah-ans-x" aria-label="Close the answers and show the photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <section class="rs" id="as-results" aria-labelledby="as-rh" hidden></section>
     </div>
   </div>
@@ -276,7 +276,7 @@ picture.ah-sl img{display:block;object-position:34% 55%}
 @media(hover:hover){.ah-ans-x:hover{background:var(--as-rim);color:#1b3a26}}
 .ah-ans :is(a,button):focus-visible,.ah-ans-x:focus-visible{outline:2px solid var(--as-gold-hi);outline-offset:3px}
 /* the elephant host presents the answers */
-.ah-ans-av{position:absolute;z-index:4;left:16px;top:14px;width:72px;height:72px;border-radius:50%;object-fit:cover;background:#f3e3c4;box-shadow:0 0 0 2px var(--as-rim),0 8px 18px -8px rgba(0,0,0,.6);animation:ah-av-in .5s cubic-bezier(.34,1.56,.64,1) both}
+.ah-ans-av{position:absolute;z-index:4;left:16px;top:14px;width:72px;height:72px;border-radius:0;object-fit:contain;background:none;animation:ah-av-in .5s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes ah-av-in{from{opacity:0;transform:translateY(8px) scale(.85) rotate(-8deg)}}
 .ah-ans .rs{flex:1;min-height:0;max-width:none;margin:0;padding:14px 18px 16px;overflow:hidden;display:flex;flex-direction:column}
 .ah-ans .rs-h{display:flex;align-items:center;min-height:72px;margin:0 58px 12px 88px;padding:0;background:none;box-shadow:none;border-radius:0;font:500 clamp(1.3rem,1rem + 1vw,1.95rem)/1.15 var(--fk-serif);letter-spacing:-.005em;color:#fbf1dc;text-wrap:balance;scroll-margin-top:0;outline:0}
