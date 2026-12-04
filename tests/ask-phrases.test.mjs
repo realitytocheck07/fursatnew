@@ -101,6 +101,7 @@ test('combinations (' + TH.length * DI.length * BU.length + ')', () => {
   }
   console.log('   combinations with no dish (genuinely empty):', fb, 'of', n);
 });
+test('chef special and todays special show specials, not the Story page', () => { for (const q of ['chef special', "chef's special", 'chefs special', 'todays special', "today's special", 'special']) { const r = ask(q); assert.equal(r.type, 'dishes', q); assert.ok(!href(r).includes('/story/'), q + ' went to story'); } for (const q of ['who is the chef', 'chef', 'our story']) assert.ok(href(ask(q)).includes('/story/'), q + ' should still go to story'); });
 /* 5. routes, facts we do not have, small talk */
 const ROUTE = [
   ['menu', '/menu/'], ['full menu', '/menu/'], ['show me the menu', '/menu/'], ['menu card', '/menu/'], ['see menu', '/menu/'], ['whats on the menu', '/menu/'], ['what do you serve', '/menu/'], ['price list', '/menu/'],

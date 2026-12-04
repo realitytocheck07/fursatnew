@@ -215,7 +215,7 @@ function answer0(text,items,opt){
   if(S.menu&&!restTok&&!S.suggest&&!S.latest)return res({type:"route",icon:"cal",title:"The menu",lead:"The full menu, by section, with prices.",ctas:[cta("menu",true),cta("order")],chips:["Veg","Non veg","Under 300","Soft drinks"],mode:mode});
   if(S.cafe&&!restTok)return res({type:"route",icon:"hi",title:"The caf\u00e9",lead:"Coffee, shakes, desserts and light bites.",ctas:[cta("cafe",true),cta("menu")],mode:mode});
   if(S.bar&&!restTok&&!S.liquor)return res({type:"route",icon:"hi",title:"Restaurant & bar",lead:"Dine in at the restaurant and bar.",ctas:[cta("bar",true),cta("reserve")],mode:mode});
-  if(S.story&&!restTok)return res({type:"route",icon:"hi",title:"Our story",lead:"Who we are and why Fursat.",ctas:[cta("story",true),cta("menu")],mode:mode});
+  if(S.story&&!restTok&&!S.latest)return res({type:"route",icon:"hi",title:"Our story",lead:"Who we are and why Fursat.",ctas:[cta("story",true),cta("menu")],mode:mode});
   if(S.offers&&!restTok)return res({type:"info",icon:"gift",title:"Offers and deals",lead:"Offers change, so I won\u2019t guess. See what\u2019s new on the home page, or ask us on WhatsApp.",ctas:[cta("news",true),wa("Hi Fursat! Are there any offers right now?","Ask on WhatsApp")],mode:mode});
   var occOnly=themes.length&&!catHit.length&&!dishTok.length&&themes.every(function(t){return{party:1,romantic:1,family:1,kids:1,vibe:1,rock:1}[t]});
   if(S.venue&&(!restTok||occOnly)&&!S.special_diet)return res({type:"info",icon:"phone",title:"Best asked to the team",lead:"I don\u2019t have that detail confirmed here, and I\u2019d rather not guess. The team will tell you straight away.",ctas:TEAM,mode:mode});
