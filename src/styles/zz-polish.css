@@ -9,7 +9,7 @@ html body .sh-inner::after{background:#fbf1e2!important;-webkit-backdrop-filter:
 html body:has(.sf-footer):not(.zz-a):not(.zz-b){padding-bottom:0!important}
 .sf-legal a,.sf-legal-btn{font-size:.75rem!important;padding-right:8px!important}
 .sf-legal a + a,.sf-legal-btn + a{padding-left:8px!important}
-.sf-legal .sf-by{flex-basis:100%;border-left:0!important;padding-left:0!important;min-height:32px!important}
+.sf-legal .sf-by{flex-basis:100%;border-left:0!important;padding-left:0!important;min-height:44px!important;display:inline-flex!important;align-items:center}
 .sf-actions{grid-template-columns:1.7fr 1.3fr .8fr!important;gap:8px!important}
 .sf-btn{white-space:nowrap;padding:0 8px!important;font-size:.875rem!important}
 }

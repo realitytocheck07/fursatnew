@@ -139,6 +139,8 @@ const hoursData = JSON.stringify(site.hours.schedule.map((s) => ({ d: s.dayOfWee
   .sh-strip { height: 36px; display: flex; align-items: center; justify-content: center; gap: 20px; padding: 0 16px; overflow: hidden; white-space: nowrap;
     background: #2a5019; color: #f6ecd6; font: 400 .8125rem/1 var(--fk-sans, Rupee,Poppins, system-ui, sans-serif); letter-spacing: .02em; }
   .sh-st { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; min-height: 36px; }
+  .sh-st--call { position: relative; }
+  .sh-st--call::after { content: ""; position: absolute; inset: -4px -8px; }
   a.sh-st:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
   .sh-st-sep { width: 1px; height: 14px; background: rgba(230,194,122,.5); }
   .sh-sic { width: 15px; height: 15px; fill: none; stroke: #e6c27a; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
