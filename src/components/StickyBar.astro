@@ -1,18 +1,19 @@
 ---
-import slots from '../data/slots.json';
+import { getOfferOnce } from '../lib/cms/offer.ts';
+import { offerLine, istToday } from '../scripts/offer.ts';
 // StickyBar.astro — floating Book pill (phones/tablets). Opens the same booking flow as before (data-open="book").
 // Home toggles `.on` from 10.js (slides in); other pages pass `always`: it slides in once the guest scrolls past half a screen.
-// The "10% off when you book online" line shows only while slots.json has a discount above 0. (Offer applies to all web bookings.)
+// The offer line ("N% off when you book online", or "Up to N% ..." when it varies) comes from the table offer (Sanity, else slots.json) and is hidden when nothing is on offer in the next 30 days. Base.astro refreshes it in the browser.
 interface Props {
   always?: boolean;
 }
 const { always = false } = Astro.props;
-const hasOffer = slots.some((s) => Number(s.discount) > 0);
+const line = offerLine((await getOfferOnce()).offer, istToday());
 ---
 <div class="fx-sticky fk-bookbar" id="fxsticky" data-always={always ? '' : undefined}>
   <span class="fkb-txt">
     <strong>Book a table</strong>
-    {hasOffer && <small>10% off when you book online</small>}
+    <small data-offer-line style={line ? undefined : 'display:none'}>{line}</small>
   </span>
   <button type="button" class="fk-btn fk-btn--book fkb-btn" data-open="book">Book</button>
 </div>

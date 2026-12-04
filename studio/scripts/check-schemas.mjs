@@ -70,6 +70,20 @@ const wish = { ...news, _id: 'w1', type: 'wish', endAt: iso(3) }
 
 // [name, type, document, expected error text (string) or null for "no error", other pinned docs]
 const cases = [
+  ['Good: table offer with defaults', 'tableOffer', { enabled: true, defaultDiscount: 10 }, null],
+  ['Good: table offer with a time and a special date', 'tableOffer', { defaultDiscount: 10, slotOverrides: [{ time: '8 PM', discount: 15 }], dateRules: [{ fromDate: '2026-12-24', toDate: '2026-12-26', slots: ['8 PM', '9 PM'], discount: 20 }] }, null],
+  ['Good: special date of one day, every time, 0 = no offer', 'tableOffer', { defaultDiscount: 10, dateRules: [{ fromDate: '2026-12-31', toDate: '2026-12-31', discount: 0 }] }, null],
+  ['Bad: usual discount missing', 'tableOffer', { enabled: true }, 'whole number from 0 to 100'],
+  ['Bad: usual discount 101', 'tableOffer', { defaultDiscount: 101 }, 'whole number from 0 to 100'],
+  ['Bad: usual discount -1', 'tableOffer', { defaultDiscount: -1 }, 'whole number from 0 to 100'],
+  ['Bad: usual discount 12.5', 'tableOffer', { defaultDiscount: 12.5 }, 'whole number from 0 to 100'],
+  ['Bad: time discount 150', 'tableOffer', { defaultDiscount: 10, slotOverrides: [{ time: '8 PM', discount: 150 }] }, 'whole number from 0 to 100'],
+  ['Bad: time not on the list', 'tableOffer', { defaultDiscount: 10, slotOverrides: [{ time: '3 AM', discount: 10 }] }, 'not a table time'],
+  ['Bad: same time twice', 'tableOffer', { defaultDiscount: 10, slotOverrides: [{ time: '8 PM', discount: 10 }, { time: '8 PM', discount: 20 }] }, 'appears twice'],
+  ['Bad: last day before first day', 'tableOffer', { defaultDiscount: 10, dateRules: [{ fromDate: '2026-12-26', toDate: '2026-12-24', discount: 20 }] }, 'same day as First day, or later'],
+  ['Bad: special date without a first day', 'tableOffer', { defaultDiscount: 10, dateRules: [{ toDate: '2026-12-24', discount: 20 }] }, 'Choose the first day'],
+  ['Bad: special date time not on the list', 'tableOffer', { defaultDiscount: 10, dateRules: [{ fromDate: '2026-12-24', toDate: '2026-12-24', slots: ['2 AM'], discount: 20 }] }, 'not a table time'],
+  ['Bad: special date discount 101', 'tableOffer', { defaultDiscount: 10, dateRules: [{ fromDate: '2026-12-24', toDate: '2026-12-24', discount: 101 }] }, 'whole number from 0 to 100'],
   ['Good: minimal News card', 'announcement', news, null],
   ['Good: Ask Fursat card with question and dishes', 'announcement', { ...news, type: 'ask', askQuestion: 'Something spicy', askChips: ['Dynamite prawns'] }, null],
   ['Bad: Ask Fursat card without a question', 'announcement', { ...news, type: 'ask' }, 'sample question'],
@@ -141,9 +155,9 @@ for (const t of schemaTypes) {
     for (const n of f.fields || []) structure.push([`Help text on ${t.name}.${f.name}.${n.name}`, Boolean(n.description)])
   }
 }
-structure.push(['Schemas are announcement + homeNews', schemaTypes.map((t) => t.name).join(',') === 'announcement,homeNews'])
+structure.push(['Schemas are announcement + homeNews + tableOffer', schemaTypes.map((t) => t.name).join(',') === 'announcement,homeNews,tableOffer'])
 
-// --- desk structure: settings on top, then Active, Scheduled, Ended ---
+// --- desk structure: table offer and settings on top, then Active, Scheduled, Ended ---
 const { deskStructure, FILTERS } = await import('../structure/index.js')
 const chain = () => new Proxy(function () {}, { get: (_, k) => (k === 'then' ? undefined : chain()), apply: () => chain() })
 const fakeS = new Proxy({}, {
@@ -156,7 +170,7 @@ const fakeS = new Proxy({}, {
 })
 const deskItems = deskStructure(fakeS).items
 const deskOrder = deskItems.map((i) => (i.divider ? '---' : i.t)).join(' | ')
-structure.push([`Desk order is: ${deskOrder}`, deskOrder === "What's new settings | --- | Active now | Scheduled | Ended | --- | All cards"])
+structure.push([`Desk order is: ${deskOrder}`, deskOrder === "Table offer | --- | What's new settings | --- | Active now | Scheduled | Ended | --- | All cards"])
 structure.push(['Desk filters use start/end dates', FILTERS.active.includes('startAt <= now()') && FILTERS.scheduled.includes('startAt > now()') && FILTERS.ended.includes('endAt <= now()')])
 
 let pass = 0, fail = 0

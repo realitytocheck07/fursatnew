@@ -5,11 +5,12 @@
 // Chat: typing dots, "Namaste! Welcome to FURSAT" types out, then the tagline fades in, then the option rows stagger in. Plays once per visit (sessionStorage fz_wac).
 // Motion is transform / opacity only. Owner rule: no reduced-motion fallbacks.
 import site from '../data/site.json';
-import slots from '../data/slots.json';
+import { getOfferOnce } from '../lib/cms/offer.ts';
+import { offerLine, istToday } from '../scripts/offer.ts';
 
 // TODO(client): the FURSAT15 offer stays hidden until confirmed (same switch as Mascot / MascotOfferModal / index).
 const OFFER_ENABLED = false;
-const hasOffer = OFFER_ENABLED || slots.some((s: { discount?: number }) => Number(s.discount) > 0);
+const line = offerLine((await getOfferOnce()).offer, istToday()); // hidden when nothing is on offer; Base.astro refreshes it in the browser
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const wa = site.whatsapp;
@@ -74,7 +75,7 @@ const IC: Record<string, string> = {
         {path !== '/ask' && <li><a class="wac-opt" href="/ask" data-wac-ask><span class="wac-oi wac-oi--ask"><svg viewBox="0 0 24 24" set:html={IC.ask}></svg></span><span class="wac-ot">Ask Fursat</span><svg class="wac-oa" viewBox="0 0 24 24" set:html={IC.arrow}></svg></a></li>}
         <li><button class="wac-opt wac-opt--wa" type="button" data-wac-wa><span class="wac-oi"><svg viewBox="0 0 24 24"><path fill="currentColor" d={WA_PATH}/></svg></span><span class="wac-ot">WhatsApp us</span><svg class="wac-oa" viewBox="0 0 24 24" set:html={IC.arrow}></svg></button></li>
         <li class={loneIg ? 'wac-lone' : undefined}><a class="wac-opt" href={igHref} target="_blank" rel="noopener"><span class="wac-oi wac-oi--insta"><svg viewBox="0 0 24 24" set:html={IC.insta}></svg></span><span class="wac-ot">Instagram<small class="wac-vh"> (opens in a new tab)</small></span><svg class="wac-oa" viewBox="0 0 24 24" set:html={IC.arrow}></svg></a></li>
-        {hasOffer && <li><a class="wac-opt wac-opt--offer" href="/reserve" data-wac-offer><span class="wac-oi wac-oi--offer"><svg viewBox="0 0 24 24" set:html={IC.offer}></svg></span><span class="wac-ot">Today's offers<small>10% off when you book online</small></span><svg class="wac-oa" viewBox="0 0 24 24" set:html={IC.arrow}></svg></a></li>}
+        <li data-offer-wrap style={line ? undefined : 'display:none'}><a class="wac-opt wac-opt--offer" href="/reserve" data-wac-offer><span class="wac-oi wac-oi--offer"><svg viewBox="0 0 24 24" set:html={IC.offer}></svg></span><span class="wac-ot">Today's offers<small data-offer-line>{line}</small></span><svg class="wac-oa" viewBox="0 0 24 24" set:html={IC.arrow}></svg></a></li>
       </ul>
     </div>
   </section>

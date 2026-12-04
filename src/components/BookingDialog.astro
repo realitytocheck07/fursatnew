@@ -485,7 +485,7 @@ import '../scripts/fe-swipe.js';
     S.busy = true; send.setAttribute('aria-busy', 'true'); send.style.width = send.offsetWidth + 'px'; send.classList.add('is-busy');
     ls('fz_n', nm); ls('fz_m', x); ls('fz_e', ev); ls('fk-me', JSON.stringify({ name: nm, phone: x, email: ev }));
     var dt = new Date(S.day + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
-    var msg = window.fkWa.format({ kind: 'table', name: nm, phone: x, date: S.day, time: S.time, guests: S.guests, lines: [['Email', ev]], offer: true });
+    var msg = window.fkWa.format({ kind: 'table', name: nm, phone: x, date: S.day, time: S.time, guests: S.guests, lines: [['Email', ev]], offer: (function () { var d = window.fkOffer ? window.fkOffer.discountFor(S.day, S.time) : 0; return d > 0 ? d + '% off when you book online' : ''; })() });
     var ff = { name: nm, phone: x, date: dt, time: S.time, guests: String(S.guests) };
     if (ev) ff.email = ev;
     if (window.fkForm && window.fkForm.send) window.fkForm.send('restaurant', 'Table request (home)', ff, document.querySelector('#bk-f [name=botcheck]'));

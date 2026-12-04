@@ -12,7 +12,8 @@ const { projectId, dataset } = readEnv({
   dataset: process.env.SANITY_STUDIO_DATASET,
 })
 
-// The settings document exists once: it can be edited and published, never created again, duplicated or deleted.
+// The settings documents exist once: it can be edited and published, never created again, duplicated or deleted.
+const SINGLETONS = ['homeNews', 'tableOffer']
 const SETTINGS_ACTIONS = ['publish', 'discardChanges', 'restore']
 
 export default defineConfig({
@@ -25,7 +26,7 @@ export default defineConfig({
   plugins: [structureTool({ structure: deskStructure }), visionTool({ defaultApiVersion: '2024-01-01' })],
   schema: { types: schemaTypes },
   document: {
-    actions: (prev, { schemaType }) => (schemaType === 'homeNews' ? prev.filter((a) => SETTINGS_ACTIONS.includes(a.action)) : prev),
-    newDocumentOptions: (prev) => prev.filter((o) => o.templateId !== 'homeNews'),
+    actions: (prev, { schemaType }) => (SINGLETONS.includes(schemaType) ? prev.filter((a) => SETTINGS_ACTIONS.includes(a.action)) : prev),
+    newDocumentOptions: (prev) => prev.filter((o) => !SINGLETONS.includes(o.templateId)),
   },
 })
