@@ -1,1 +1,2806 @@
-{"Peri Peri Cottage Cheese Sandwich": {"x": ["Paneer in peri peri spice, toasted", "Hot, tangy, crisp bread", "Fries"], "ab": "Paneer (cottage cheese) in a peri peri spice mix, toasted between slices of bread. Crisp outside, soft and tangy inside. Have it with fries."}, "Chicken & Cheese Sandwich": {"x": ["Chicken and melted cheese, toasted", "Savoury, gooey, mild", "Fries"], "ab": "A toasted sandwich of chicken and melted cheese. Simple, gooey and mild, the kind of comfort bite everyone likes."}, "B.B.Q Chicken Grilled Sandwich": {"x": ["Chicken in barbecue sauce, grilled", "Smoky, sweet, tangy", "Fries"], "ab": "Chicken in sweet, smoky barbecue sauce, grilled until the bread is crisp. Tangy, smoky and very easy to eat with fries."}, "Mexican Grilled Veggie Fried Burger": {"x": ["Crisp veggie patty with Mexican flavours", "Crunchy, zesty, spiced", "Fries"], "ab": "A crisp-fried vegetable patty with Mexican-style seasoning in a grilled bun. Crunchy, zesty and a little spicy. Pair with fries."}, "Grilled Sriracha Paneer Tikka Burger": {"x": ["Grilled paneer tikka with sriracha", "Smoky, hot, tangy", "Fries"], "ab": "Paneer tikka meets sriracha, the Thai-style garlic chilli sauce, in a grilled burger. Smoky, hot and tangy, a vegetarian burger with attitude."}, "Fried Chicken Patty Burger": {"x": ["Crisp fried chicken patty in a bun", "Crunchy, juicy, savoury", "Fries and a cold drink"], "ab": "A crunchy fried chicken patty in a soft bun. Juicy inside, crisp outside, and best with fries and a cold drink."}, "Pulled Tandoori Chicken Sandwich Burger": {"x": ["Pulled tandoori chicken in a bun", "Smoky, tender, spiced", "Fries"], "ab": "Tandoori chicken is pulled into tender shreds and piled in a bun. Smoky, spiced and soft, a nice meeting of tandoor and burger."}, "Diet Salad": {"x": ["Veggies, broccoli, kale, nuts and dates", "Fresh, crunchy, light", "Light lunch"], "ab": "Fresh veggies, broccoli, kale, walnuts, almonds and dates. Crunchy, fresh and filling, a good choice for a light, balanced meal."}, "Healthy Soup": {"x": ["A light, warm vegetable soup", "Mild, clean, comforting", "Start of a meal"], "ab": "A light, warm vegetable soup. Mild and soothing, a gentle start to the meal or a light meal on its own. Ask your server what is in today's pot."}, "Favorite Mushroom": {"x": ["Mushrooms cooked in house spices", "Earthy, savoury, juicy", "Rotis"], "ab": "Mushrooms cooked in house spices until juicy and savoury. Earthy and satisfying, they go well with rotis."}, "Pataas Nethi Mamsam Vepudu": {"x": ["Meat fry in the Telugu vepudu style", "Dry, spicy, deeply savoury", "Rice and rasam"], "ab": "A Telugu-style vepudu: meat pan-fried dry with spices. Deeply savoury and spicy, best with rice and rasam. Ask your server for the exact preparation."}, "Adhurs Vellulli Karam Royyalu": {"x": ["Prawns with garlic and chilli", "Garlicky, hot, juicy", "Cold drink"], "ab": "Royyalu are prawns, vellulli garlic and karam chilli. Prawns are tossed in a garlicky chilli masala, hot, juicy and very Andhra."}, "Signature Makka Jonna Vada": {"x": ["Crisp corn and jowar vada", "Crunchy, hearty, earthy", "Chutney and chai"], "ab": "Crisp vada of corn (makka) and sorghum (jonna). Crunchy, hearty and earthy, the house signature take on a Telangana favourite."}, "Ramulamma Cosmopolitan": {"x": ["Vodka, cranberry, lime, triple sec", "Tart, fruity, crisp", "Starters"], "ab": "A Fursat twist on the Cosmopolitan: vodka, cranberry, lime and triple sec. Tart, fruity and crisp, easy to start the evening with.", "a": 1}, "Sundari": {"x": ["Rum, hibiscus syrup, egg white", "Floral, tart, silky", "Evening sip"], "ab": "Rum with hibiscus syrup and a sweet-and-sour mix, shaken with egg white for a silky foam. Floral, tart and smooth.", "a": 1}, "B52": {"x": ["A layered shot", "Sweet, smooth, strong", "One quick shot"], "ab": "A layered shot, served short and strong. Sip it in one go and enjoy the sweet, smooth finish.", "a": 1}, "One Anchor": {"x": ["Strawberry, blueberry and pineapple juice", "Fruity, sweet, bright", "Light bites"], "ab": "Strawberry, blueberry and pineapple juice, a fruity, bright mocktail. An easy pick for berry lovers."}, "Pandu Mirchi Paneer Vepudu": {"x": ["Paneer fried with red chillies", "Hot, tangy, bold", "Plain rice or rotis"], "ab": "Pandu mirchi means ripe red chillies. Vepudu is the Andhra and Telangana way of dry frying with spices. Expect paneer with a tangy, fiery coating and no gravy."}, "Gongura Mushroom Vepudu": {"x": ["Mushrooms with gongura (sorrel leaves)", "Sour, earthy, spicy", "Hot rice with ghee"], "ab": "Gongura (sorrel leaves) is the signature sour of Andhra cooking. It meets mushrooms in a dry fry, giving an earthy, tangy bite. Best with hot rice and a spoon of ghee."}, "Makka Jonna Vada": {"x": ["Crisp vada of corn and jowar", "Crunchy outside, soft inside", "Chutney, evening chai"], "ab": "A crisp vada made from corn (makka) and sorghum (jonna), grains with deep roots in Telangana kitchens. Crunchy outside, soft inside, and lovely with a hot chai."}, "Babycorn Velluli Karam": {"x": ["Baby corn tossed with garlic and chilli", "Crisp, garlicky, hot", "Cold drink"], "ab": "Velluli means garlic and karam means chilli. Crisp baby corn is tossed in garlic and red chilli heat, a bold bar snack that goes well with a cold drink."}, "Guntur Karam Wings": {"x": ["Chicken wings in Guntur chilli heat", "Fiery, crisp, tangy", "Cold beer or lime soda"], "ab": "Guntur in Andhra Pradesh is famous for its chillies, among the hottest in India. These wings carry that heat with a tangy finish. Have a cold drink ready."}, "Nalla Karam Kodi Vepudu": {"x": ["Chicken fry in dark, spicy masala", "Deep, peppery, dry", "Rice and rasam"], "ab": "Nalla karam is a dark, peppery spice mix, and kodi vepudu is chicken fry. Expect a dry, deeply spiced chicken dish that tastes best with rice and rasam."}, "Fursat Spl Coriander Chicken": {"x": ["Chicken in a fresh coriander masala", "Herby, green, lightly hot", "Rumali roti"], "ab": "Chicken cooked in a fresh coriander masala, green, herby and only lightly hot. A house special for those who like flavour more than fire."}, "Jeedi Pappu Kodi Pakodi": {"x": ["Chicken pakodi with cashew", "Crunchy, nutty, hot", "Mint chutney"], "ab": "Jeedi pappu is cashew and pakodi is a crisp fritter. Chicken pieces are fried with cashew for a crunchy, nutty bite, a perfect snack with a drink."}, "Malai Cheese Broccoli": {"x": ["Broccoli in a cream and cheese marinade", "Mild, creamy, lightly charred", "Mint chutney"], "ab": "Broccoli florets are coated in a malai (cream) and cheese marinade, then grilled until the edges brown. A gentle, creamy starter for anyone who wants flavour without heat."}, "Veg Boti Kebab": {"x": ["Spiced vegetable chunks, grilled", "Smoky, soft inside, crisp edge", "Onion rings and lime"], "ab": "Boti means bite-sized pieces. Vegetables are marinated in tandoor-style spices and grilled, so you get a smoky outside and a soft centre. A good light starter to share."}, "Classic Paneer Tikka": {"x": ["Paneer cubes marinated and tandoor-grilled", "Smoky, tangy, soft", "Green chutney"], "ab": "One of North India's best-loved starters: paneer cubes in a spiced yoghurt marinade, grilled with peppers and onion. Soft inside, charred outside, and perfect with a squeeze of lime."}, "Nawabi Chicken Tangdi Kabab": {"x": ["Chicken drumsticks in a rich marinade", "Juicy, mildly spiced, tender", "Mint chutney, naan"], "ab": "Tangdi is the chicken drumstick. It is marinated in a rich, mild masala in the royal Nawabi style and cooked until the meat comes off the bone easily."}, "Chicken Tikka (Angara/ Malai/ Hariyali)": {"x": ["Boneless chicken, grilled in a tandoor", "Pick fiery, creamy or herby", "Lime and onion"], "ab": "The same grilled chicken in three moods: Angara is fiery and smoky, Malai is creamy and mild, Hariyali is green with mint and coriander. Choose by how adventurous you feel."}, "Haleem Bomb": {"x": ["Slow-cooked haleem, crisp-coated and fried", "Rich, meaty, crunchy shell", "Squeeze of lime"], "ab": "Haleem is Hyderabad's slow-cooked meat and wheat dish, famous in Ramzan. Here it is shaped into a ball and fried crisp, so the rich filling comes inside a crunchy shell."}, "Mutton Ghee Roast with Kerala Paratha": {"x": ["Mutton roasted in ghee and spices", "Deep, buttery, boldly spiced", "Flaky Kerala paratha"], "ab": "Ghee roast comes from the coastal Karnataka and Kerala kitchens: meat roasted slowly in ghee with red chillies. Tear the layered Kerala paratha and mop up every drop."}, "Sarso Vali Prawns Tikka": {"x": ["Prawns in a mustard marinade", "Sharp, tangy, smoky", "Lime and mint chutney"], "ab": "Sarso is mustard, the sharp-sweet flavour of Bengal and Punjab. Prawns are marinated in it and grilled, giving a tangy kick that wakes up the palate."}, "Classic Pizza Margherita": {"x": ["Tomato sauce, mozzarella and basil on a thin crust", "Simple, fresh, cheesy", "Share it"], "ab": "The original Neapolitan pizza: tomato, mozzarella and fresh basil on a thin crust. Its three colours echo the Italian flag. Simple and always good."}, "Peri Peri Chicken Pizza": {"x": ["Peri peri chicken on a spicy tomato base", "Hot, tangy, cheesy", "Cold drink"], "ab": "Peri peri is a hot chilli sauce from Africa and Portugal. Marinated chicken sits on a spicy tomato base with melted cheese. Hot, tangy and fun to share."}, "Chicken Pepperoni Pizza": {"x": ["Chicken pepperoni with a spicy glaze", "Savoury, spicy, cheesy", "Cola"], "ab": "A pizza for pepperoni lovers: chicken pepperoni with a spicy glaze over cheese and tomato. Savoury, spicy and satisfying."}, "Minced Lamb Pizza": {"x": ["Minced lamb and herbs on tomato and cheese", "Rich, herby, spicy", "Share it"], "ab": "Minced lamb with spicy herbs on a rich tomato base and cheese. Deeper and heartier than a chicken pizza. Best shared."}, "Alfredo Pasta (Veg)": {"x": ["Pasta in a creamy cheese sauce with vegetables", "Rich, smooth, mild", "Garlic bread"], "ab": "Alfredo is a creamy Italian-American sauce of cream, butter and cheese. With vegetables it turns rich and smooth, a mild comfort dish. Garlic bread goes well."}, "Alfredo Pasta (Chicken)": {"x": ["Pasta in a creamy cheese sauce with chicken", "Rich, smooth, hearty", "Garlic bread"], "ab": "Pasta in a creamy cheese Alfredo sauce with tender chicken. Rich, smooth and filling without being spicy."}, "Alfredo Pasta (Prawns)": {"x": ["Pasta in a creamy cheese sauce with prawns", "Rich, smooth, light sweetness", "Garlic bread"], "ab": "Pasta in a creamy cheese Alfredo sauce with prawns, whose light sweetness suits the cream. Smooth, rich and satisfying."}, "Creamy Pesto Pasta (Veg)": {"x": ["Pasta in basil pesto and cream", "Herby, creamy, fresh", "Garlic bread"], "ab": "Pesto is a basil sauce from Genoa, Italy. Here it is softened with cream, so you get fresh herb flavour with a silky finish."}, "Creamy Pesto Pasta (Chicken)": {"x": ["Pasta in basil pesto and cream with chicken", "Herby, creamy, hearty", "Garlic bread"], "ab": "Pasta tossed in basil pesto and cream, with chicken. Herby, creamy and hearty."}, "Creamy Pesto Pasta (Prawns)": {"x": ["Pasta in basil pesto and cream with prawns", "Herby, creamy, light", "Garlic bread"], "ab": "Pasta in basil pesto and cream with prawns. Fresh, herby and a little lighter than the chicken version."}, "Arrabiata Pasta (Veg)": {"x": ["Pasta in a spicy tomato and garlic sauce", "Tangy, hot, bright", "Cold drink"], "ab": "Arrabbiata means 'angry' in Italian, for its heat. A tomato, garlic and chilli sauce, tangy and lively, with no cream. For people who like their pasta spicy."}, "Schezwan Paneer Wet": {"x": ["Paneer in a hot schezwan sauce", "Fiery, garlicky, saucy", "Fried rice or noodles"], "ab": "Indo-Chinese: paneer in a hot, garlicky schezwan sauce. 'Wet' means it comes with plenty of gravy, so order it with fried rice or noodles."}, "Veg Dumpling and Manchurian": {"x": ["Veg dumplings in manchurian sauce", "Soft, savoury, tangy", "Fried rice"], "ab": "Soft vegetable dumplings served in manchurian sauce, the savoury, tangy, garlicky Indo-Chinese favourite. Comforting and great with fried rice."}, "Tofu and Exotic Vegetables Chow": {"x": ["Tofu and vegetables stir-fried in a wok", "Light, crisp, savoury", "Steamed rice"], "ab": "Tofu and colourful vegetables stir-fried quickly in a wok so they stay crisp. A light, clean-tasting dish for those who like it less oily."}, "Chilli Chicken": {"x": ["Chicken wok-tossed with chilli and capsicum", "Hot, tangy, glossy", "Fried rice or noodles"], "ab": "A street-style Indo-Chinese classic. Chicken is tossed in a wok with green chillies, capsicum and soy for a hot, tangy, glossy finish."}, "Chilli Fish": {"x": ["Crisp fish tossed with chilli and capsicum", "Crunchy, hot, tangy", "Fried rice"], "ab": "Crisp fish pieces tossed in a hot and tangy chilli sauce with capsicum. Crunchy outside, juicy inside, delicious with fried rice."}, "Chilli Prawns": {"x": ["Prawns wok-tossed with chilli and capsicum", "Hot, juicy, tangy", "Noodles"], "ab": "Juicy prawns wok-tossed with chilli, garlic and capsicum. Quick to cook and bold in taste. Pair with noodles."}, "Schezwan Chicken": {"x": ["Chicken in a hot schezwan sauce", "Fiery, garlicky, bold", "Fried rice"], "ab": "Chicken in schezwan sauce, a fiery blend of red chilli and garlic that Indian kitchens adapted from Sichuan cooking. Best with fried rice."}, "Schezwan Fish": {"x": ["Fish in a hot schezwan sauce", "Spicy, savoury, tender", "Fried rice"], "ab": "Tender fish in a hot, garlicky schezwan sauce. Spicy and savoury, it goes well with simple steamed or fried rice."}, "Schezwan Prawns": {"x": ["Prawns in a hot schezwan sauce", "Spicy, garlicky, juicy", "Noodles"], "ab": "Prawns coated in a fiery, garlicky schezwan sauce. Juicy and punchy, a good match for noodles."}, "Teriyaki Shitake Mushroom": {"x": ["Shiitake mushrooms in a teriyaki glaze", "Sweet, savoury, umami", "Steamed rice"], "ab": "Shiitake mushrooms glazed in teriyaki, a Japanese sauce of soy, sugar and mirin. Sweet, savoury and full of umami. Lovely over steamed rice."}, "Rice / Noodles (Veg)": {"x": ["Wok-fried rice or noodles with vegetables", "Smoky, savoury, your choice of flavour", "Any Asian main"], "ab": "Wok-fried rice or noodles with vegetables, in the flavour you choose: Schezwan, Burnt Garlic or Spicy Coriander. The perfect partner for any Asian main."}, "Rice / Noodles (Egg)": {"x": ["Wok-fried rice or noodles with egg", "Smoky, savoury, your choice of flavour", "Any Asian main"], "ab": "Wok-fried rice or noodles with egg, in the flavour you choose: Schezwan, Burnt Garlic or Spicy Coriander. Smoky, savoury and filling."}, "Paneer Butter Masala": {"x": ["Paneer in a creamy tomato gravy", "Rich, mildly sweet, buttery", "Butter naan"], "ab": "Paneer in a velvety tomato gravy finished with butter and cream. Mildly sweet and rich, a favourite across India. Scoop it up with naan."}, "Kadai Paneer": {"x": ["Paneer with capsicum in kadai masala", "Bold, peppery, fresh", "Roti or naan"], "ab": "Named after the kadai, the iron wok. Paneer is cooked with capsicum, onion and freshly ground spices for a bolder, peppery taste than butter masala."}, "Kaju Paneer": {"x": ["Paneer in a cashew-cream gravy", "Silky, mild, rich", "Naan or pulao"], "ab": "Paneer in a gravy thickened with cashews, which makes it silky and gently sweet. A rich, mild choice that suits both rotis and rice."}, "Nizam Wali Handi": {"x": ["Vegetables slow-cooked in a handi", "Royal, creamy, mildly spiced", "Rumali roti"], "ab": "A handi is a round clay or metal pot used for slow cooking. Vegetables simmer together in it, Hyderabadi royal style, into a creamy, mellow curry."}, "Paneer Burji": {"x": ["Scrambled paneer with onion and tomato", "Soft, spiced, hearty", "Pav or paratha"], "ab": "Paneer crumbled and cooked with onion, tomato and spices, like an Indian scramble. Hearty and homely, great with pav or a hot paratha."}, "Dal Makhni": {"x": ["Black lentils simmered slowly with butter", "Creamy, smoky, deep", "Naan or jeera rice"], "ab": "Black lentils and kidney beans simmered for hours with butter and cream. Deep, smoky and creamy, a Punjabi classic that goes with naan or jeera rice."}, "Dal Fry": {"x": ["Yellow lentils tempered with garlic and cumin", "Simple, homely, comforting", "Steamed rice"], "ab": "Yellow lentils cooked soft, then finished with a tempering of garlic, cumin and chilli. Everyday comfort food, best with steamed rice."}, "Telangana Chicken Curry (Homestyle)": {"x": ["Chicken in a home-style Telangana masala", "Spicy, rustic, full of flavour", "Rice or jonna roti"], "ab": "Cooked the way Telangana homes do it: a rustic masala with real heat and no fuss. Best eaten with rice or jonna roti."}, "Chettinadu Chicken": {"x": ["Chicken in roasted Chettinad spices", "Peppery, aromatic, hot", "Parotta or rice"], "ab": "From Chettinad in Tamil Nadu, known for its bold spices. Black pepper, fennel and roasted spices give this chicken a sharp, aromatic heat. Pair with parotta."}, "Butter Chicken/ Kadai Chicken": {"x": ["Chicken in a tomato gravy, buttery or kadai", "Creamy and mild, or bold and peppery", "Naan"], "ab": "Two North Indian favourites. Butter chicken is creamy and mildly sweet; kadai chicken is bolder and peppery with capsicum. Choose by mood."}, "Murg Methi Malaidar": {"x": ["Chicken with fenugreek and cream", "Creamy, slightly bitter, aromatic", "Roti"], "ab": "Murg is chicken and methi is fenugreek, whose leaves bring a pleasant bitter note. Cream (malai) smooths it into a rich, fragrant curry."}, "Telangana Mutton Curry (Homestyle)": {"x": ["Mutton slow-cooked in home-style masala", "Hearty, rich, properly spicy", "Rice or jonna roti"], "ab": "Mutton cooked slowly in a home-style Telangana masala until it turns tender and deeply flavoured. Spicy and hearty, perfect with rice or jonna roti."}, "Kaju Paneer Pulao": {"x": ["Fragrant rice with paneer and cashew", "Mild, buttery, nutty", "Raita"], "ab": "A fragrant pulao with soft paneer and buttery cashews. Milder than a biryani, it is a comforting one-pot meal that pairs nicely with raita."}, "Paneer Biryani": {"x": ["Paneer layered with spiced basmati", "Aromatic, rich, slightly spicy", "Raita and salan"], "ab": "Biryani is rice and spices cooked together on a slow fire (dum). Here the filling is paneer, so vegetarians get the layered, aromatic experience too. Serve with raita."}, "Gongura Mushroom Pulao": {"x": ["Rice cooked with mushroom and gongura", "Tangy, earthy, comforting", "Curd"], "ab": "Rice cooked with mushrooms and gongura, the sour leaf Andhra loves. A tangy, earthy pulao that is different from the usual biryani."}, "Veg Biryani": {"x": ["Vegetables dum-cooked with basmati", "Aromatic, mellow, layered", "Raita"], "ab": "Seasonal vegetables and basmati rice are layered with spices and steamed together on a slow fire. Aromatic and mellow, best with cool raita."}, "Bagara Rice": {"x": ["Hyderabad-style rice, lightly spiced", "Fragrant, mild, soft", "Dalcha or a rich curry"], "ab": "Bagara is the Hyderabadi style of rice tempered with whole spices like cloves, cinnamon and cardamom. The classic partner for rich curries and dalcha."}, "Jeera Rice": {"x": ["Basmati tempered with cumin", "Light, nutty, fragrant", "Dal fry or any curry"], "ab": "Basmati rice tempered with cumin (jeera) in hot ghee or oil. Simple, fragrant and the easy companion to any curry or dal."}, "Sambar Rice": {"x": ["Rice cooked with lentils and vegetables", "Tangy, warm, homely", "Papad and ghee"], "ab": "A South Indian comfort meal: rice cooked with sambar, the tangy lentil and vegetable stew. Warm and homely, usually finished with ghee and crisp papad."}, "Dal Kichidi": {"x": ["Rice and lentils cooked together", "Soft, mild, soothing", "Curd and pickle"], "ab": "Kichidi is rice and lentils cooked together until soft. A light, soothing dish traditionally eaten when you want something gentle. Add curd and pickle."}, "Creme Brulee": {"x": ["Chilled vanilla custard, burnt-sugar top", "Silky with a crackling crust", "Espresso"], "ab": "A French dessert: chilled vanilla custard under a thin sugar crust that is burnt to a crackle. Crack the top with your spoon. Lovely with espresso."}, "Death By Chocolate": {"x": ["Layers of rich chocolate", "Dark, fudgy, indulgent", "Black coffee"], "ab": "Layers of rich chocolate for serious chocolate lovers. Dark, fudgy and indulgent. Better shared, and best with black coffee."}, "Biscoff Cheesecake": {"x": ["Cheesecake on a Biscoff cookie base", "Creamy, caramelised, crumbly", "Cappuccino"], "ab": "Creamy cheesecake on a base of Biscoff, the caramel-spiced Belgian biscuit. Smooth, caramelised and a little crumbly."}, "Blueberry Cheesecake": {"x": ["Creamy cheesecake with blueberry", "Smooth, sweet, a little tart", "Hot coffee"], "ab": "Smooth, creamy cheesecake topped with blueberry. The slight tartness of the fruit balances the sweetness."}, "Strawberry Cheesecake": {"x": ["Creamy cheesecake with strawberry", "Smooth, fruity, light", "Iced tea"], "ab": "Creamy cheesecake with strawberry, light and fruity. A pretty, refreshing dessert to end a meal."}, "Viral Kunafa Cheesecake": {"x": ["Cheesecake with crisp kunafa strands", "Creamy, crunchy, nutty", "Strong coffee"], "ab": "Kunafa is a Middle Eastern pastry of crisp, golden shredded dough. Paired with cheesecake it gives creamy and crunchy in every spoon, hence the buzz."}, "Tiramisu": {"x": ["Coffee-soaked layers with mascarpone", "Light, creamy, cocoa-dusted", "Espresso"], "ab": "Italian for 'pick me up'. Coffee-soaked sponge layered with mascarpone cream and dusted with cocoa. Light, creamy and best with espresso."}, "SAROJA X PRESS": {"x": ["Litchi juice, vanilla ice cream, blue curaçao syrup", "Sweet, creamy, floral", "Dessert time"], "ab": "A mocktail of litchi juice and vanilla ice cream with blue curaçao syrup for the colour. Sweet, creamy and floral, like a dessert in a glass."}, "JYOTHI LAXMI": {"x": ["Watermelon, basil and passionfruit with ginger ale", "Fresh, fizzy, fruity", "Hot afternoons"], "ab": "Fresh watermelon, basil and passionfruit topped with ginger ale. Fruity, fizzy and refreshing, ideal for a hot afternoon."}, "FURSAT RAHASYAM": {"x": ["The barman's special", "A surprise, ask for the story", "Anytime"], "ab": "The barman's special and Fursat's own mystery drink. Rahasyam means secret, so ask for the story at the bar."}, "JAMU RATRI": {"x": ["Kiwi, mint and orange with soda", "Tangy, minty, fizzy", "Starters"], "ab": "Kiwi, mint and orange topped up with soda. Tangy, minty and fizzy, it wakes up the appetite before your starters."}, "ONE MAN ARMY": {"x": ["Strawberry, blueberry and pineapple juice", "Fruity, sweet, bright", "Light bites"], "ab": "Strawberry, blueberry and pineapple juice in one glass. Fruity and sweet, an easy favourite for those who like berry flavours."}, "FASAK": {"x": ["Cucumber juice and coconut water", "Cooling, light, mildly sweet", "Spicy food"], "ab": "Cucumber juice and coconut water with a sweet-and-sour balance. Cooling and light, it works well with spicy food."}, "LIFE FURSAT BHAI": {"x": ["Vodka, elderflower, apple juice", "Crisp, floral, smooth", "Starters"], "ab": "Vodka with elderflower syrup and apple juice, finished with citric. Crisp, floral and smooth, an easy first drink.", "a": 1}, "MAYA LOKAM": {"x": ["Vodka, cinnamon, orange and coffee", "Warm, bittersweet, rich", "After dinner"], "ab": "Vodka with cinnamon, orange juice and coffee. Warm, bittersweet and rich, a good pick after dinner.", "a": 1}, "THAGGEDELE": {"x": ["Rum, passion fruit, coriander, cucumber", "Herby, tropical, bold", "Spicy starters"], "ab": "Rum with passion fruit, coriander and cucumber. Herby, tropical and bold, it holds its own beside spicy starters.", "a": 1}, "SUNDARI": {"x": ["Rum, hibiscus syrup, egg white", "Floral, tart, silky", "Evening sip"], "ab": "Rum with hibiscus syrup and a sweet-and-sour mix, shaken with egg white for a silky foam. Floral, tart and smooth.", "a": 1}, "BULLET": {"x": ["Tequila, grapefruit, olive brine", "Sharp, salty, citrusy", "Fried bites"], "ab": "Tequila with grapefruit and olive brine. Sharp, salty and citrusy, an adventurous drink for those who like a savoury edge.", "a": 1}, "SILK": {"x": ["Gin, house syrup, soda", "Light, crisp, refreshing", "Kebabs"], "ab": "Gin with a house syrup, sweet-and-sour mix and a soda top-up. Light, crisp and refreshing, easy with kebabs.", "a": 1}, "OREO CHEESE SHAKE": {"x": ["Milk shake of Oreo and cheesecake", "Thick, creamy, cookie crunch", "Dessert"], "ab": "A thick milk shake of Oreo with a cheesecake twist. Creamy and sweet with cookie crunch, a dessert you can sip."}, "CHOCOLATE & BANANA SHAKE": {"x": ["Banana and chocolate blended with milk", "Smooth, rich, naturally sweet", "Anytime"], "ab": "Banana gives natural sweetness and body, chocolate gives richness. Smooth, filling and a safe favourite."}, "CREAMY BISCOFF SHAKE": {"x": ["Biscoff cookie blended into a thick shake", "Caramel-spiced, creamy, sweet", "Dessert"], "ab": "Biscoff cookies blended into a thick shake, with caramel-spiced flavour. Creamy, sweet and topped with a cookie."}, "BROWNIE CHOCOLATE SHAKE": {"x": ["Chocolate shake with brownie", "Dense, chocolatey, indulgent", "Dessert"], "ab": "A chocolate shake with brownie blended in. Dense, chocolatey and indulgent, for serious chocolate fans."}, "CREAMY MANGO SMOOTHIE": {"x": ["Ripe mango blended smooth", "Sweet, fruity, creamy", "Light bites"], "ab": "Ripe mango blended smooth. Sweet, fruity and creamy, a cool way to enjoy the king of fruits."}, "AVOCADO & SPANISH SMOOTHIE": {"x": ["Avocado blended into a smoothie", "Smooth, rich, lightly sweet", "Breakfast"], "ab": "Avocado blended into a rich, smooth drink, lightly sweet. Filling enough to work as a quick breakfast."}, "BLUEBERRY & COOKIE SMOOTHIE": {"x": ["Blueberry smoothie with cookie", "Fruity, creamy, sweet", "Dessert"], "ab": "Blueberry smoothie with cookie for a fruity, creamy and sweet drink. A dessert-like treat that is still light."}, "ESPRESSO": {"x": ["A short, concentrated shot", "Bold, intense, bittersweet", "A dessert"], "ab": "The base of all coffee drinks: a short, concentrated shot. Bold, intense and bittersweet. Pair with a dessert."}, "AMERICANO": {"x": ["Espresso topped with hot water", "Smooth, long, clean", "Breakfast"], "ab": "Espresso lengthened with hot water. Smooth and clean, it keeps the coffee flavour without the strength of a straight shot."}, "CAPPUCCINO": {"x": ["Espresso, steamed milk, thick foam", "Balanced, creamy, mellow", "Cheesecake"], "ab": "Equal parts espresso, steamed milk and milk foam. Balanced, creamy and mellow, lovely beside a cheesecake."}, "CAFE LATTE": {"x": ["Espresso with plenty of steamed milk", "Soft, milky, gentle", "Sandwiches"], "ab": "Espresso with plenty of steamed milk. Soft, milky and gentle, the easiest coffee to enjoy any time of day."}, "CAFE MOCHA": {"x": ["Espresso, chocolate and steamed milk", "Rich, sweet, chocolatey", "Brownies"], "ab": "Espresso, chocolate and steamed milk, a coffee that tastes like hot chocolate. Rich and sweet, great with brownies."}, "AFFOGATO": {"x": ["Ice cream drowned in hot espresso", "Cold, hot, bittersweet", "Itself, as dessert"], "ab": "Affogato means 'drowned' in Italian: ice cream drowned in hot espresso. Hot meets cold, bitter meets sweet. Coffee and dessert in one cup."}, "FLAT WHITE": {"x": ["Espresso with velvety milk", "Strong, smooth, coffee-forward", "Cookies"], "ab": "Espresso with silky steamed milk, from Australia and New Zealand. Stronger and smoother than a latte, for coffee lovers."}}
+{
+  "Peri Peri Cottage Cheese Sandwich": {
+    "x": [
+      "Paneer in peri peri spice, toasted",
+      "Hot, tangy, crisp bread",
+      "Fries"
+    ],
+    "ab": "Paneer (cottage cheese) in a peri peri spice mix, toasted between slices of bread. Crisp outside, soft and tangy inside. Have it with fries."
+  },
+  "Chicken & Cheese Sandwich": {
+    "x": [
+      "Chicken and melted cheese, toasted",
+      "Savoury, gooey, mild",
+      "Fries"
+    ],
+    "ab": "A toasted sandwich of chicken and melted cheese. Simple, gooey and mild, the kind of comfort bite everyone likes."
+  },
+  "B.B.Q Chicken Grilled Sandwich": {
+    "x": [
+      "Chicken in barbecue sauce, grilled",
+      "Smoky, sweet, tangy",
+      "Fries"
+    ],
+    "ab": "Chicken in sweet, smoky barbecue sauce, grilled until the bread is crisp. Tangy, smoky and very easy to eat with fries."
+  },
+  "Mexican Grilled Veggie Fried Burger": {
+    "x": [
+      "Crisp veggie patty with Mexican flavours",
+      "Crunchy, zesty, spiced",
+      "Fries"
+    ],
+    "ab": "A crisp-fried vegetable patty with Mexican-style seasoning in a grilled bun. Crunchy, zesty and a little spicy. Pair with fries."
+  },
+  "Grilled Sriracha Paneer Tikka Burger": {
+    "x": [
+      "Grilled paneer tikka with sriracha",
+      "Smoky, hot, tangy",
+      "Fries"
+    ],
+    "ab": "Paneer tikka meets sriracha, the Thai-style garlic chilli sauce, in a grilled burger. Smoky, hot and tangy, a vegetarian burger with attitude."
+  },
+  "Fried Chicken Patty Burger": {
+    "x": [
+      "Crisp fried chicken patty in a bun",
+      "Crunchy, juicy, savoury",
+      "Fries and a cold drink"
+    ],
+    "ab": "A crunchy fried chicken patty in a soft bun. Juicy inside, crisp outside, and best with fries and a cold drink."
+  },
+  "Pulled Tandoori Chicken Sandwich Burger": {
+    "x": [
+      "Pulled tandoori chicken in a bun",
+      "Smoky, tender, spiced",
+      "Fries"
+    ],
+    "ab": "Tandoori chicken is pulled into tender shreds and piled in a bun. Smoky, spiced and soft, a nice meeting of tandoor and burger."
+  },
+  "Diet Salad": {
+    "x": [
+      "Veggies, broccoli, kale, nuts and dates",
+      "Fresh, crunchy, light",
+      "Light lunch"
+    ],
+    "ab": "Fresh veggies, broccoli, kale, walnuts, almonds and dates. Crunchy, fresh and filling, a good choice for a light, balanced meal."
+  },
+  "Healthy Soup": {
+    "x": [
+      "A light, warm vegetable soup",
+      "Mild, clean, comforting",
+      "Start of a meal"
+    ],
+    "ab": "A light, warm vegetable soup. Mild and soothing, a gentle start to the meal or a light meal on its own. Ask your server what is in today's pot."
+  },
+  "Favorite Mushroom": {
+    "x": [
+      "Mushrooms cooked in house spices",
+      "Earthy, savoury, juicy",
+      "Rotis"
+    ],
+    "ab": "Mushrooms cooked in house spices until juicy and savoury. Earthy and satisfying, they go well with rotis."
+  },
+  "Pataas Nethi Mamsam Vepudu": {
+    "x": [
+      "Meat fry in the Telugu vepudu style",
+      "Dry, spicy, deeply savoury",
+      "Rice and rasam"
+    ],
+    "ab": "A Telugu-style vepudu: meat pan-fried dry with spices. Deeply savoury and spicy, best with rice and rasam. Ask your server for the exact preparation."
+  },
+  "Adhurs Vellulli Karam Royyalu": {
+    "x": [
+      "Prawns with garlic and chilli",
+      "Garlicky, hot, juicy",
+      "Cold drink"
+    ],
+    "ab": "Royyalu are prawns, vellulli garlic and karam chilli. Prawns are tossed in a garlicky chilli masala, hot, juicy and very Andhra."
+  },
+  "Signature Makka Jonna Vada": {
+    "x": [
+      "Crisp corn and jowar vada",
+      "Crunchy, hearty, earthy",
+      "Chutney and chai"
+    ],
+    "ab": "Crisp vada of corn (makka) and sorghum (jonna). Crunchy, hearty and earthy, the house signature take on a Telangana favourite."
+  },
+  "Ramulamma Cosmopolitan": {
+    "x": [
+      "Vodka, cranberry, lime, triple sec",
+      "Tart, fruity, crisp",
+      "Starters"
+    ],
+    "ab": "A Fursat twist on the Cosmopolitan: vodka, cranberry, lime and triple sec. Tart, fruity and crisp, easy to start the evening with.",
+    "a": 1
+  },
+  "Sundari": {
+    "x": [
+      "Rum, hibiscus syrup, egg white",
+      "Floral, tart, silky",
+      "Evening sip"
+    ],
+    "ab": "Rum with hibiscus syrup and a sweet-and-sour mix, shaken with egg white for a silky foam. Floral, tart and smooth.",
+    "a": 1
+  },
+  "B52": {
+    "x": [
+      "A layered shot",
+      "Sweet, smooth, strong",
+      "One quick shot"
+    ],
+    "ab": "A layered shot, served short and strong. Sip it in one go and enjoy the sweet, smooth finish.",
+    "a": 1
+  },
+  "One Anchor": {
+    "x": [
+      "Strawberry, blueberry and pineapple juice",
+      "Fruity, sweet, bright",
+      "Light bites"
+    ],
+    "ab": "Strawberry, blueberry and pineapple juice, a fruity, bright mocktail. An easy pick for berry lovers."
+  },
+  "Pandu Mirchi Paneer Vepudu": {
+    "x": [
+      "Paneer fried with red chillies",
+      "Hot, tangy, bold",
+      "Plain rice or rotis"
+    ],
+    "ab": "Pandu mirchi means ripe red chillies. Vepudu is the Andhra and Telangana way of dry frying with spices. Expect paneer with a tangy, fiery coating and no gravy."
+  },
+  "Gongura Mushroom Vepudu": {
+    "x": [
+      "Mushrooms with gongura (sorrel leaves)",
+      "Sour, earthy, spicy",
+      "Hot rice with ghee"
+    ],
+    "ab": "Gongura (sorrel leaves) is the signature sour of Andhra cooking. It meets mushrooms in a dry fry, giving an earthy, tangy bite. Best with hot rice and a spoon of ghee."
+  },
+  "Makka Jonna Vada": {
+    "x": [
+      "Crisp vada of corn and jowar",
+      "Crunchy outside, soft inside",
+      "Chutney, evening chai"
+    ],
+    "ab": "A crisp vada made from corn (makka) and sorghum (jonna), grains with deep roots in Telangana kitchens. Crunchy outside, soft inside, and lovely with a hot chai."
+  },
+  "Babycorn Velluli Karam": {
+    "x": [
+      "Baby corn tossed with garlic and chilli",
+      "Crisp, garlicky, hot",
+      "Cold drink"
+    ],
+    "ab": "Velluli means garlic and karam means chilli. Crisp baby corn is tossed in garlic and red chilli heat, a bold bar snack that goes well with a cold drink."
+  },
+  "Guntur Karam Wings": {
+    "x": [
+      "Chicken wings in Guntur chilli heat",
+      "Fiery, crisp, tangy",
+      "Cold beer or lime soda"
+    ],
+    "ab": "Guntur in Andhra Pradesh is famous for its chillies, among the hottest in India. These wings carry that heat with a tangy finish. Have a cold drink ready."
+  },
+  "Nalla Karam Kodi Vepudu": {
+    "x": [
+      "Chicken fry in dark, spicy masala",
+      "Deep, peppery, dry",
+      "Rice and rasam"
+    ],
+    "ab": "Nalla karam is a dark, peppery spice mix, and kodi vepudu is chicken fry. Expect a dry, deeply spiced chicken dish that tastes best with rice and rasam."
+  },
+  "Fursat Spl Coriander Chicken": {
+    "x": [
+      "Chicken in a fresh coriander masala",
+      "Herby, green, lightly hot",
+      "Rumali roti"
+    ],
+    "ab": "Chicken cooked in a fresh coriander masala, green, herby and only lightly hot. A house special for those who like flavour more than fire."
+  },
+  "Jeedi Pappu Kodi Pakodi": {
+    "x": [
+      "Chicken pakodi with cashew",
+      "Crunchy, nutty, hot",
+      "Mint chutney"
+    ],
+    "ab": "Jeedi pappu is cashew and pakodi is a crisp fritter. Chicken pieces are fried with cashew for a crunchy, nutty bite, a perfect snack with a drink."
+  },
+  "Malai Cheese Broccoli": {
+    "x": [
+      "Broccoli in a cream and cheese marinade",
+      "Mild, creamy, lightly charred",
+      "Mint chutney"
+    ],
+    "ab": "Broccoli florets are coated in a malai (cream) and cheese marinade, then grilled until the edges brown. A gentle, creamy starter for anyone who wants flavour without heat."
+  },
+  "Veg Boti Kebab": {
+    "x": [
+      "Spiced vegetable chunks, grilled",
+      "Smoky, soft inside, crisp edge",
+      "Onion rings and lime"
+    ],
+    "ab": "Boti means bite-sized pieces. Vegetables are marinated in tandoor-style spices and grilled, so you get a smoky outside and a soft centre. A good light starter to share."
+  },
+  "Classic Paneer Tikka": {
+    "x": [
+      "Paneer cubes marinated and tandoor-grilled",
+      "Smoky, tangy, soft",
+      "Green chutney"
+    ],
+    "ab": "One of North India's best-loved starters: paneer cubes in a spiced yoghurt marinade, grilled with peppers and onion. Soft inside, charred outside, and perfect with a squeeze of lime."
+  },
+  "Nawabi Chicken Tangdi Kabab": {
+    "x": [
+      "Chicken drumsticks in a rich marinade",
+      "Juicy, mildly spiced, tender",
+      "Mint chutney, naan"
+    ],
+    "ab": "Tangdi is the chicken drumstick. It is marinated in a rich, mild masala in the royal Nawabi style and cooked until the meat comes off the bone easily."
+  },
+  "Chicken Tikka (Angara/ Malai/ Hariyali)": {
+    "x": [
+      "Boneless chicken, grilled in a tandoor",
+      "Pick fiery, creamy or herby",
+      "Lime and onion"
+    ],
+    "ab": "The same grilled chicken in three moods: Angara is fiery and smoky, Malai is creamy and mild, Hariyali is green with mint and coriander. Choose by how adventurous you feel."
+  },
+  "Haleem Bomb": {
+    "x": [
+      "Slow-cooked haleem, crisp-coated and fried",
+      "Rich, meaty, crunchy shell",
+      "Squeeze of lime"
+    ],
+    "ab": "Haleem is Hyderabad's slow-cooked meat and wheat dish, famous in Ramzan. Here it is shaped into a ball and fried crisp, so the rich filling comes inside a crunchy shell."
+  },
+  "Mutton Ghee Roast with Kerala Paratha": {
+    "x": [
+      "Mutton roasted in ghee and spices",
+      "Deep, buttery, boldly spiced",
+      "Flaky Kerala paratha"
+    ],
+    "ab": "Ghee roast comes from the coastal Karnataka and Kerala kitchens: meat roasted slowly in ghee with red chillies. Tear the layered Kerala paratha and mop up every drop."
+  },
+  "Sarso Vali Prawns Tikka": {
+    "x": [
+      "Prawns in a mustard marinade",
+      "Sharp, tangy, smoky",
+      "Lime and mint chutney"
+    ],
+    "ab": "Sarso is mustard, the sharp-sweet flavour of Bengal and Punjab. Prawns are marinated in it and grilled, giving a tangy kick that wakes up the palate."
+  },
+  "Classic Pizza Margherita": {
+    "x": [
+      "Tomato sauce, mozzarella and basil on a thin crust",
+      "Simple, fresh, cheesy",
+      "Share it"
+    ],
+    "ab": "The original Neapolitan pizza: tomato, mozzarella and fresh basil on a thin crust. Its three colours echo the Italian flag. Simple and always good."
+  },
+  "Peri Peri Chicken Pizza": {
+    "x": [
+      "Peri peri chicken on a spicy tomato base",
+      "Hot, tangy, cheesy",
+      "Cold drink"
+    ],
+    "ab": "Peri peri is a hot chilli sauce from Africa and Portugal. Marinated chicken sits on a spicy tomato base with melted cheese. Hot, tangy and fun to share."
+  },
+  "Chicken Pepperoni Pizza": {
+    "x": [
+      "Chicken pepperoni with a spicy glaze",
+      "Savoury, spicy, cheesy",
+      "Cola"
+    ],
+    "ab": "A pizza for pepperoni lovers: chicken pepperoni with a spicy glaze over cheese and tomato. Savoury, spicy and satisfying."
+  },
+  "Minced Lamb Pizza": {
+    "x": [
+      "Minced lamb and herbs on tomato and cheese",
+      "Rich, herby, spicy",
+      "Share it"
+    ],
+    "ab": "Minced lamb with spicy herbs on a rich tomato base and cheese. Deeper and heartier than a chicken pizza. Best shared."
+  },
+  "Alfredo Pasta (Veg)": {
+    "x": [
+      "Pasta in a creamy cheese sauce with vegetables",
+      "Rich, smooth, mild",
+      "Garlic bread"
+    ],
+    "ab": "Alfredo is a creamy Italian-American sauce of cream, butter and cheese. With vegetables it turns rich and smooth, a mild comfort dish. Garlic bread goes well."
+  },
+  "Alfredo Pasta (Chicken)": {
+    "x": [
+      "Pasta in a creamy cheese sauce with chicken",
+      "Rich, smooth, hearty",
+      "Garlic bread"
+    ],
+    "ab": "Pasta in a creamy cheese Alfredo sauce with tender chicken. Rich, smooth and filling without being spicy."
+  },
+  "Alfredo Pasta (Prawns)": {
+    "x": [
+      "Pasta in a creamy cheese sauce with prawns",
+      "Rich, smooth, light sweetness",
+      "Garlic bread"
+    ],
+    "ab": "Pasta in a creamy cheese Alfredo sauce with prawns, whose light sweetness suits the cream. Smooth, rich and satisfying."
+  },
+  "Creamy Pesto Pasta (Veg)": {
+    "x": [
+      "Pasta in basil pesto and cream",
+      "Herby, creamy, fresh",
+      "Garlic bread"
+    ],
+    "ab": "Pesto is a basil sauce from Genoa, Italy. Here it is softened with cream, so you get fresh herb flavour with a silky finish."
+  },
+  "Creamy Pesto Pasta (Chicken)": {
+    "x": [
+      "Pasta in basil pesto and cream with chicken",
+      "Herby, creamy, hearty",
+      "Garlic bread"
+    ],
+    "ab": "Pasta tossed in basil pesto and cream, with chicken. Herby, creamy and hearty."
+  },
+  "Creamy Pesto Pasta (Prawns)": {
+    "x": [
+      "Pasta in basil pesto and cream with prawns",
+      "Herby, creamy, light",
+      "Garlic bread"
+    ],
+    "ab": "Pasta in basil pesto and cream with prawns. Fresh, herby and a little lighter than the chicken version."
+  },
+  "Arrabiata Pasta (Veg)": {
+    "x": [
+      "Pasta in a spicy tomato and garlic sauce",
+      "Tangy, hot, bright",
+      "Cold drink"
+    ],
+    "ab": "Arrabbiata means 'angry' in Italian, for its heat. A tomato, garlic and chilli sauce, tangy and lively, with no cream. For people who like their pasta spicy."
+  },
+  "Schezwan Paneer Wet": {
+    "x": [
+      "Paneer in a hot schezwan sauce",
+      "Fiery, garlicky, saucy",
+      "Fried rice or noodles"
+    ],
+    "ab": "Indo-Chinese: paneer in a hot, garlicky schezwan sauce. 'Wet' means it comes with plenty of gravy, so order it with fried rice or noodles."
+  },
+  "Veg Dumpling and Manchurian": {
+    "x": [
+      "Veg dumplings in manchurian sauce",
+      "Soft, savoury, tangy",
+      "Fried rice"
+    ],
+    "ab": "Soft vegetable dumplings served in manchurian sauce, the savoury, tangy, garlicky Indo-Chinese favourite. Comforting and great with fried rice."
+  },
+  "Tofu and Exotic Vegetables Chow": {
+    "x": [
+      "Tofu and vegetables stir-fried in a wok",
+      "Light, crisp, savoury",
+      "Steamed rice"
+    ],
+    "ab": "Tofu and colourful vegetables stir-fried quickly in a wok so they stay crisp. A light, clean-tasting dish for those who like it less oily."
+  },
+  "Chilli Chicken": {
+    "x": [
+      "Chicken wok-tossed with chilli and capsicum",
+      "Hot, tangy, glossy",
+      "Fried rice or noodles"
+    ],
+    "ab": "A street-style Indo-Chinese classic. Chicken is tossed in a wok with green chillies, capsicum and soy for a hot, tangy, glossy finish."
+  },
+  "Chilli Fish": {
+    "x": [
+      "Crisp fish tossed with chilli and capsicum",
+      "Crunchy, hot, tangy",
+      "Fried rice"
+    ],
+    "ab": "Crisp fish pieces tossed in a hot and tangy chilli sauce with capsicum. Crunchy outside, juicy inside, delicious with fried rice."
+  },
+  "Chilli Prawns": {
+    "x": [
+      "Prawns wok-tossed with chilli and capsicum",
+      "Hot, juicy, tangy",
+      "Noodles"
+    ],
+    "ab": "Juicy prawns wok-tossed with chilli, garlic and capsicum. Quick to cook and bold in taste. Pair with noodles."
+  },
+  "Schezwan Chicken": {
+    "x": [
+      "Chicken in a hot schezwan sauce",
+      "Fiery, garlicky, bold",
+      "Fried rice"
+    ],
+    "ab": "Chicken in schezwan sauce, a fiery blend of red chilli and garlic that Indian kitchens adapted from Sichuan cooking. Best with fried rice."
+  },
+  "Schezwan Fish": {
+    "x": [
+      "Fish in a hot schezwan sauce",
+      "Spicy, savoury, tender",
+      "Fried rice"
+    ],
+    "ab": "Tender fish in a hot, garlicky schezwan sauce. Spicy and savoury, it goes well with simple steamed or fried rice."
+  },
+  "Schezwan Prawns": {
+    "x": [
+      "Prawns in a hot schezwan sauce",
+      "Spicy, garlicky, juicy",
+      "Noodles"
+    ],
+    "ab": "Prawns coated in a fiery, garlicky schezwan sauce. Juicy and punchy, a good match for noodles."
+  },
+  "Teriyaki Shitake Mushroom": {
+    "x": [
+      "Shiitake mushrooms in a teriyaki glaze",
+      "Sweet, savoury, umami",
+      "Steamed rice"
+    ],
+    "ab": "Shiitake mushrooms glazed in teriyaki, a Japanese sauce of soy, sugar and mirin. Sweet, savoury and full of umami. Lovely over steamed rice."
+  },
+  "Rice / Noodles (Veg)": {
+    "x": [
+      "Wok-fried rice or noodles with vegetables",
+      "Smoky, savoury, your choice of flavour",
+      "Any Asian main"
+    ],
+    "ab": "Wok-fried rice or noodles with vegetables, in the flavour you choose: Schezwan, Burnt Garlic or Spicy Coriander. The perfect partner for any Asian main."
+  },
+  "Rice / Noodles (Egg)": {
+    "x": [
+      "Wok-fried rice or noodles with egg",
+      "Smoky, savoury, your choice of flavour",
+      "Any Asian main"
+    ],
+    "ab": "Wok-fried rice or noodles with egg, in the flavour you choose: Schezwan, Burnt Garlic or Spicy Coriander. Smoky, savoury and filling."
+  },
+  "Paneer Butter Masala": {
+    "x": [
+      "Paneer in a creamy tomato gravy",
+      "Rich, mildly sweet, buttery",
+      "Butter naan"
+    ],
+    "ab": "Paneer in a velvety tomato gravy finished with butter and cream. Mildly sweet and rich, a favourite across India. Scoop it up with naan."
+  },
+  "Kadai Paneer": {
+    "x": [
+      "Paneer with capsicum in kadai masala",
+      "Bold, peppery, fresh",
+      "Roti or naan"
+    ],
+    "ab": "Named after the kadai, the iron wok. Paneer is cooked with capsicum, onion and freshly ground spices for a bolder, peppery taste than butter masala."
+  },
+  "Kaju Paneer": {
+    "x": [
+      "Paneer in a cashew-cream gravy",
+      "Silky, mild, rich",
+      "Naan or pulao"
+    ],
+    "ab": "Paneer in a gravy thickened with cashews, which makes it silky and gently sweet. A rich, mild choice that suits both rotis and rice."
+  },
+  "Nizam Wali Handi": {
+    "x": [
+      "Vegetables slow-cooked in a handi",
+      "Royal, creamy, mildly spiced",
+      "Rumali roti"
+    ],
+    "ab": "A handi is a round clay or metal pot used for slow cooking. Vegetables simmer together in it, Hyderabadi royal style, into a creamy, mellow curry."
+  },
+  "Paneer Burji": {
+    "x": [
+      "Scrambled paneer with onion and tomato",
+      "Soft, spiced, hearty",
+      "Pav or paratha"
+    ],
+    "ab": "Paneer crumbled and cooked with onion, tomato and spices, like an Indian scramble. Hearty and homely, great with pav or a hot paratha."
+  },
+  "Dal Makhni": {
+    "x": [
+      "Black lentils simmered slowly with butter",
+      "Creamy, smoky, deep",
+      "Naan or jeera rice"
+    ],
+    "ab": "Black lentils and kidney beans simmered for hours with butter and cream. Deep, smoky and creamy, a Punjabi classic that goes with naan or jeera rice."
+  },
+  "Dal Fry": {
+    "x": [
+      "Yellow lentils tempered with garlic and cumin",
+      "Simple, homely, comforting",
+      "Steamed rice"
+    ],
+    "ab": "Yellow lentils cooked soft, then finished with a tempering of garlic, cumin and chilli. Everyday comfort food, best with steamed rice."
+  },
+  "Telangana Chicken Curry (Homestyle)": {
+    "x": [
+      "Chicken in a home-style Telangana masala",
+      "Spicy, rustic, full of flavour",
+      "Rice or jonna roti"
+    ],
+    "ab": "Cooked the way Telangana homes do it: a rustic masala with real heat and no fuss. Best eaten with rice or jonna roti."
+  },
+  "Chettinadu Chicken": {
+    "x": [
+      "Chicken in roasted Chettinad spices",
+      "Peppery, aromatic, hot",
+      "Parotta or rice"
+    ],
+    "ab": "From Chettinad in Tamil Nadu, known for its bold spices. Black pepper, fennel and roasted spices give this chicken a sharp, aromatic heat. Pair with parotta."
+  },
+  "Butter Chicken/ Kadai Chicken": {
+    "x": [
+      "Chicken in a tomato gravy, buttery or kadai",
+      "Creamy and mild, or bold and peppery",
+      "Naan"
+    ],
+    "ab": "Two North Indian favourites. Butter chicken is creamy and mildly sweet; kadai chicken is bolder and peppery with capsicum. Choose by mood."
+  },
+  "Murg Methi Malaidar": {
+    "x": [
+      "Chicken with fenugreek and cream",
+      "Creamy, slightly bitter, aromatic",
+      "Roti"
+    ],
+    "ab": "Murg is chicken and methi is fenugreek, whose leaves bring a pleasant bitter note. Cream (malai) smooths it into a rich, fragrant curry."
+  },
+  "Telangana Mutton Curry (Homestyle)": {
+    "x": [
+      "Mutton slow-cooked in home-style masala",
+      "Hearty, rich, properly spicy",
+      "Rice or jonna roti"
+    ],
+    "ab": "Mutton cooked slowly in a home-style Telangana masala until it turns tender and deeply flavoured. Spicy and hearty, perfect with rice or jonna roti."
+  },
+  "Kaju Paneer Pulao": {
+    "x": [
+      "Fragrant rice with paneer and cashew",
+      "Mild, buttery, nutty",
+      "Raita"
+    ],
+    "ab": "A fragrant pulao with soft paneer and buttery cashews. Milder than a biryani, it is a comforting one-pot meal that pairs nicely with raita."
+  },
+  "Paneer Biryani": {
+    "x": [
+      "Paneer layered with spiced basmati",
+      "Aromatic, rich, slightly spicy",
+      "Raita and salan"
+    ],
+    "ab": "Biryani is rice and spices cooked together on a slow fire (dum). Here the filling is paneer, so vegetarians get the layered, aromatic experience too. Serve with raita."
+  },
+  "Gongura Mushroom Pulao": {
+    "x": [
+      "Rice cooked with mushroom and gongura",
+      "Tangy, earthy, comforting",
+      "Curd"
+    ],
+    "ab": "Rice cooked with mushrooms and gongura, the sour leaf Andhra loves. A tangy, earthy pulao that is different from the usual biryani."
+  },
+  "Veg Biryani": {
+    "x": [
+      "Vegetables dum-cooked with basmati",
+      "Aromatic, mellow, layered",
+      "Raita"
+    ],
+    "ab": "Seasonal vegetables and basmati rice are layered with spices and steamed together on a slow fire. Aromatic and mellow, best with cool raita."
+  },
+  "Bagara Rice": {
+    "x": [
+      "Hyderabad-style rice, lightly spiced",
+      "Fragrant, mild, soft",
+      "Dalcha or a rich curry"
+    ],
+    "ab": "Bagara is the Hyderabadi style of rice tempered with whole spices like cloves, cinnamon and cardamom. The classic partner for rich curries and dalcha."
+  },
+  "Jeera Rice": {
+    "x": [
+      "Basmati tempered with cumin",
+      "Light, nutty, fragrant",
+      "Dal fry or any curry"
+    ],
+    "ab": "Basmati rice tempered with cumin (jeera) in hot ghee or oil. Simple, fragrant and the easy companion to any curry or dal."
+  },
+  "Sambar Rice": {
+    "x": [
+      "Rice cooked with lentils and vegetables",
+      "Tangy, warm, homely",
+      "Papad and ghee"
+    ],
+    "ab": "A South Indian comfort meal: rice cooked with sambar, the tangy lentil and vegetable stew. Warm and homely, usually finished with ghee and crisp papad."
+  },
+  "Dal Kichidi": {
+    "x": [
+      "Rice and lentils cooked together",
+      "Soft, mild, soothing",
+      "Curd and pickle"
+    ],
+    "ab": "Kichidi is rice and lentils cooked together until soft. A light, soothing dish traditionally eaten when you want something gentle. Add curd and pickle."
+  },
+  "Creme Brulee": {
+    "x": [
+      "Chilled vanilla custard, burnt-sugar top",
+      "Silky with a crackling crust",
+      "Espresso"
+    ],
+    "ab": "A French dessert: chilled vanilla custard under a thin sugar crust that is burnt to a crackle. Crack the top with your spoon. Lovely with espresso."
+  },
+  "Death By Chocolate": {
+    "x": [
+      "Layers of rich chocolate",
+      "Dark, fudgy, indulgent",
+      "Black coffee"
+    ],
+    "ab": "Layers of rich chocolate for serious chocolate lovers. Dark, fudgy and indulgent. Better shared, and best with black coffee."
+  },
+  "Biscoff Cheesecake": {
+    "x": [
+      "Cheesecake on a Biscoff cookie base",
+      "Creamy, caramelised, crumbly",
+      "Cappuccino"
+    ],
+    "ab": "Creamy cheesecake on a base of Biscoff, the caramel-spiced Belgian biscuit. Smooth, caramelised and a little crumbly."
+  },
+  "Blueberry Cheesecake": {
+    "x": [
+      "Creamy cheesecake with blueberry",
+      "Smooth, sweet, a little tart",
+      "Hot coffee"
+    ],
+    "ab": "Smooth, creamy cheesecake topped with blueberry. The slight tartness of the fruit balances the sweetness."
+  },
+  "Strawberry Cheesecake": {
+    "x": [
+      "Creamy cheesecake with strawberry",
+      "Smooth, fruity, light",
+      "Iced tea"
+    ],
+    "ab": "Creamy cheesecake with strawberry, light and fruity. A pretty, refreshing dessert to end a meal."
+  },
+  "Viral Kunafa Cheesecake": {
+    "x": [
+      "Cheesecake with crisp kunafa strands",
+      "Creamy, crunchy, nutty",
+      "Strong coffee"
+    ],
+    "ab": "Kunafa is a Middle Eastern pastry of crisp, golden shredded dough. Paired with cheesecake it gives creamy and crunchy in every spoon, hence the buzz."
+  },
+  "Tiramisu": {
+    "x": [
+      "Coffee-soaked layers with mascarpone",
+      "Light, creamy, cocoa-dusted",
+      "Espresso"
+    ],
+    "ab": "Italian for 'pick me up'. Coffee-soaked sponge layered with mascarpone cream and dusted with cocoa. Light, creamy and best with espresso."
+  },
+  "SAROJA X PRESS": {
+    "x": [
+      "Litchi juice, vanilla ice cream, blue curaçao syrup",
+      "Sweet, creamy, floral",
+      "Dessert time"
+    ],
+    "ab": "A mocktail of litchi juice and vanilla ice cream with blue curaçao syrup for the colour. Sweet, creamy and floral, like a dessert in a glass."
+  },
+  "JYOTHI LAXMI": {
+    "x": [
+      "Watermelon, basil and passionfruit with ginger ale",
+      "Fresh, fizzy, fruity",
+      "Hot afternoons"
+    ],
+    "ab": "Fresh watermelon, basil and passionfruit topped with ginger ale. Fruity, fizzy and refreshing, ideal for a hot afternoon."
+  },
+  "FURSAT RAHASYAM": {
+    "x": [
+      "The barman's special",
+      "A surprise, ask for the story",
+      "Anytime"
+    ],
+    "ab": "The barman's special and Fursat's own mystery drink. Rahasyam means secret, so ask for the story at the bar."
+  },
+  "JAMU RATRI": {
+    "x": [
+      "Kiwi, mint and orange with soda",
+      "Tangy, minty, fizzy",
+      "Starters"
+    ],
+    "ab": "Kiwi, mint and orange topped up with soda. Tangy, minty and fizzy, it wakes up the appetite before your starters."
+  },
+  "ONE MAN ARMY": {
+    "x": [
+      "Strawberry, blueberry and pineapple juice",
+      "Fruity, sweet, bright",
+      "Light bites"
+    ],
+    "ab": "Strawberry, blueberry and pineapple juice in one glass. Fruity and sweet, an easy favourite for those who like berry flavours."
+  },
+  "FASAK": {
+    "x": [
+      "Cucumber juice and coconut water",
+      "Cooling, light, mildly sweet",
+      "Spicy food"
+    ],
+    "ab": "Cucumber juice and coconut water with a sweet-and-sour balance. Cooling and light, it works well with spicy food."
+  },
+  "LIFE FURSAT BHAI": {
+    "x": [
+      "Vodka, elderflower, apple juice",
+      "Crisp, floral, smooth",
+      "Starters"
+    ],
+    "ab": "Vodka with elderflower syrup and apple juice, finished with citric. Crisp, floral and smooth, an easy first drink.",
+    "a": 1
+  },
+  "MAYA LOKAM": {
+    "x": [
+      "Vodka, cinnamon, orange and coffee",
+      "Warm, bittersweet, rich",
+      "After dinner"
+    ],
+    "ab": "Vodka with cinnamon, orange juice and coffee. Warm, bittersweet and rich, a good pick after dinner.",
+    "a": 1
+  },
+  "THAGGEDELE": {
+    "x": [
+      "Rum, passion fruit, coriander, cucumber",
+      "Herby, tropical, bold",
+      "Spicy starters"
+    ],
+    "ab": "Rum with passion fruit, coriander and cucumber. Herby, tropical and bold, it holds its own beside spicy starters.",
+    "a": 1
+  },
+  "SUNDARI": {
+    "x": [
+      "Rum, hibiscus syrup, egg white",
+      "Floral, tart, silky",
+      "Evening sip"
+    ],
+    "ab": "Rum with hibiscus syrup and a sweet-and-sour mix, shaken with egg white for a silky foam. Floral, tart and smooth.",
+    "a": 1
+  },
+  "BULLET": {
+    "x": [
+      "Tequila, grapefruit, olive brine",
+      "Sharp, salty, citrusy",
+      "Fried bites"
+    ],
+    "ab": "Tequila with grapefruit and olive brine. Sharp, salty and citrusy, an adventurous drink for those who like a savoury edge.",
+    "a": 1
+  },
+  "SILK": {
+    "x": [
+      "Gin, house syrup, soda",
+      "Light, crisp, refreshing",
+      "Kebabs"
+    ],
+    "ab": "Gin with a house syrup, sweet-and-sour mix and a soda top-up. Light, crisp and refreshing, easy with kebabs.",
+    "a": 1
+  },
+  "OREO CHEESE SHAKE": {
+    "x": [
+      "Milk shake of Oreo and cheesecake",
+      "Thick, creamy, cookie crunch",
+      "Dessert"
+    ],
+    "ab": "A thick milk shake of Oreo with a cheesecake twist. Creamy and sweet with cookie crunch, a dessert you can sip."
+  },
+  "CHOCOLATE & BANANA SHAKE": {
+    "x": [
+      "Banana and chocolate blended with milk",
+      "Smooth, rich, naturally sweet",
+      "Anytime"
+    ],
+    "ab": "Banana gives natural sweetness and body, chocolate gives richness. Smooth, filling and a safe favourite."
+  },
+  "CREAMY BISCOFF SHAKE": {
+    "x": [
+      "Biscoff cookie blended into a thick shake",
+      "Caramel-spiced, creamy, sweet",
+      "Dessert"
+    ],
+    "ab": "Biscoff cookies blended into a thick shake, with caramel-spiced flavour. Creamy, sweet and topped with a cookie."
+  },
+  "BROWNIE CHOCOLATE SHAKE": {
+    "x": [
+      "Chocolate shake with brownie",
+      "Dense, chocolatey, indulgent",
+      "Dessert"
+    ],
+    "ab": "A chocolate shake with brownie blended in. Dense, chocolatey and indulgent, for serious chocolate fans."
+  },
+  "CREAMY MANGO SMOOTHIE": {
+    "x": [
+      "Ripe mango blended smooth",
+      "Sweet, fruity, creamy",
+      "Light bites"
+    ],
+    "ab": "Ripe mango blended smooth. Sweet, fruity and creamy, a cool way to enjoy the king of fruits."
+  },
+  "AVOCADO & SPANISH SMOOTHIE": {
+    "x": [
+      "Avocado blended into a smoothie",
+      "Smooth, rich, lightly sweet",
+      "Breakfast"
+    ],
+    "ab": "Avocado blended into a rich, smooth drink, lightly sweet. Filling enough to work as a quick breakfast."
+  },
+  "BLUEBERRY & COOKIE SMOOTHIE": {
+    "x": [
+      "Blueberry smoothie with cookie",
+      "Fruity, creamy, sweet",
+      "Dessert"
+    ],
+    "ab": "Blueberry smoothie with cookie for a fruity, creamy and sweet drink. A dessert-like treat that is still light."
+  },
+  "ESPRESSO": {
+    "x": [
+      "A short, concentrated shot",
+      "Bold, intense, bittersweet",
+      "A dessert"
+    ],
+    "ab": "The base of all coffee drinks: a short, concentrated shot. Bold, intense and bittersweet. Pair with a dessert."
+  },
+  "AMERICANO": {
+    "x": [
+      "Espresso topped with hot water",
+      "Smooth, long, clean",
+      "Breakfast"
+    ],
+    "ab": "Espresso lengthened with hot water. Smooth and clean, it keeps the coffee flavour without the strength of a straight shot."
+  },
+  "CAPPUCCINO": {
+    "x": [
+      "Espresso, steamed milk, thick foam",
+      "Balanced, creamy, mellow",
+      "Cheesecake"
+    ],
+    "ab": "Equal parts espresso, steamed milk and milk foam. Balanced, creamy and mellow, lovely beside a cheesecake."
+  },
+  "CAFE LATTE": {
+    "x": [
+      "Espresso with plenty of steamed milk",
+      "Soft, milky, gentle",
+      "Sandwiches"
+    ],
+    "ab": "Espresso with plenty of steamed milk. Soft, milky and gentle, the easiest coffee to enjoy any time of day."
+  },
+  "CAFE MOCHA": {
+    "x": [
+      "Espresso, chocolate and steamed milk",
+      "Rich, sweet, chocolatey",
+      "Brownies"
+    ],
+    "ab": "Espresso, chocolate and steamed milk, a coffee that tastes like hot chocolate. Rich and sweet, great with brownies."
+  },
+  "AFFOGATO": {
+    "x": [
+      "Ice cream drowned in hot espresso",
+      "Cold, hot, bittersweet",
+      "Itself, as dessert"
+    ],
+    "ab": "Affogato means 'drowned' in Italian: ice cream drowned in hot espresso. Hot meets cold, bitter meets sweet. Coffee and dessert in one cup."
+  },
+  "FLAT WHITE": {
+    "x": [
+      "Espresso with velvety milk",
+      "Strong, smooth, coffee-forward",
+      "Cookies"
+    ],
+    "ab": "Espresso with silky steamed milk, from Australia and New Zealand. Stronger and smoother than a latte, for coffee lovers."
+  },
+  "Spinach & Cheese Omelette": {
+    "x": [
+      "Eggs, spinach and cheese",
+      "Soft, cheesy, savoury",
+      "Toast"
+    ],
+    "ab": "An omelette folded around spinach and cheese. Soft and savoury, a good way to start a slow morning."
+  },
+  "Masala Omelette": {
+    "x": [
+      "Eggs with masala seasoning",
+      "Savoury, spiced, soft",
+      "Toast"
+    ],
+    "ab": "Eggs whisked and cooked with masala seasoning, the way many Indian breakfasts go. Savoury and spiced."
+  },
+  "Cheese & Mushroom Omelette": {
+    "x": [
+      "Eggs, cheese and mushrooms",
+      "Earthy, creamy, savoury",
+      "Toast"
+    ],
+    "ab": "Mushrooms and melted cheese folded into a soft omelette. Earthy and creamy, and filling enough for a late breakfast."
+  },
+  "OG French Toast": {
+    "x": [
+      "Bread dipped in egg, cooked golden",
+      "Soft, golden, comforting",
+      "Morning coffee"
+    ],
+    "ab": "The original French toast: bread soaked in egg and cooked until golden. Soft inside and lovely with a cup of coffee."
+  },
+  "Nutella French Toast": {
+    "x": [
+      "French toast with Nutella",
+      "Sweet, chocolatey, nutty",
+      "Hot coffee"
+    ],
+    "ab": "French toast with Nutella, the chocolate-hazelnut spread. Sweet, soft and chocolatey, a treat at any hour."
+  },
+  "Scrambled Egg": {
+    "x": [
+      "Eggs, scrambled soft",
+      "Simple, soft, savoury",
+      "Toast"
+    ],
+    "ab": "Eggs scrambled until soft. A plain, comforting plate that sits happily beside toast or anything else on the table."
+  },
+  "Choco Chip Cookies": {
+    "x": [
+      "Cookies with chocolate chips",
+      "Sweet, chocolatey, buttery",
+      "Coffee or milk"
+    ],
+    "ab": "A classic cookie dotted with chocolate chips. Sweet and chocolatey, and a natural partner for a cup of coffee."
+  },
+  "Walnut Cookies": {
+    "x": [
+      "Cookies with walnuts",
+      "Nutty, sweet, crunchy",
+      "Tea or coffee"
+    ],
+    "ab": "Cookies with walnuts for a nutty bite. Sweet with a gentle crunch, good with tea or coffee."
+  },
+  "Biscoff Cookies": {
+    "x": [
+      "Biscoff-flavoured cookies",
+      "Caramelly, sweet, spiced",
+      "Coffee"
+    ],
+    "ab": "Biscoff, the caramelised spiced biscuit, gives these cookies their flavour. Sweet and cosy next to a hot drink."
+  },
+  "Caffe Toffe": {
+    "x": [
+      "A cookie with coffee and toffee",
+      "Sweet, rounded, coffee notes",
+      "Hot drink"
+    ],
+    "ab": "A cookie with coffee and toffee flavours. Sweet and rounded, a small treat for the end of a meal."
+  },
+  "Lamb Cheese Burger": {
+    "x": [
+      "Lamb and cheese in a burger bun",
+      "Hearty, savoury, cheesy",
+      "Fries"
+    ],
+    "ab": "A burger of lamb with melted cheese. Rich, savoury and filling, and easy to enjoy with a side of fries."
+  },
+  "Cheesy French Fries": {
+    "x": [
+      "Fries finished with cheese",
+      "Hot, salty, cheesy",
+      "Sharing"
+    ],
+    "ab": "Fries topped with cheese. Hot, salty and gooey, an easy pick for small hands and big ones too."
+  },
+  "Cheese Garlic Bread": {
+    "x": [
+      "Garlic bread topped with cheese",
+      "Garlicky, cheesy, toasty",
+      "Soup or pasta"
+    ],
+    "ab": "Garlic bread with a cheesy top, toasted until golden. Garlicky and comforting, good for dipping into soup."
+  },
+  "Jalapeno Poppers": {
+    "x": [
+      "Jalapeno poppers, vegetarian",
+      "Crisp, hot, savoury",
+      "Cold drink"
+    ],
+    "ab": "Crisp bites built around jalapeno. Vegetarian and spicy, so a cold drink alongside is welcome."
+  },
+  "Chicken Nuggets": {
+    "x": [
+      "Bite-sized chicken pieces",
+      "Crisp, juicy, savoury",
+      "Fries"
+    ],
+    "ab": "Bite-sized pieces of chicken in a crisp coating. Golden, juicy and easy to eat, easy for kids to share with fries."
+  },
+  "Mini Pizzas (Veg)": {
+    "x": [
+      "Small pizzas, veg or non-veg",
+      "Cheesy, baked, savoury",
+      "Cold drink"
+    ],
+    "ab": "Small pizzas on the kids menu, with a vegetarian or a non-vegetarian topping. Cheesy, baked and simple."
+  },
+  "Mini Pizzas (Non-veg)": {
+    "x": [
+      "A small pizza, non-veg topping",
+      "Cheesy, savoury, baked",
+      "Cold drink"
+    ],
+    "ab": "The non-vegetarian mini pizza, baked and cheesy. Ask your server which topping it comes with."
+  },
+  "Extra bread": {
+    "x": [
+      "One more serving of bread",
+      "Soft, simple, plain",
+      "Any curry"
+    ],
+    "ab": "More bread for the table. Handy when the gravy is too good to leave behind."
+  },
+  "Extra Rice": {
+    "x": [
+      "One more serving of rice",
+      "Soft, simple, filling",
+      "Curries and gravies"
+    ],
+    "ab": "More rice for your plate, made for soaking up curry and gravy."
+  },
+  "Extra chicken piece": {
+    "x": [
+      "One more piece of chicken",
+      "Savoury, simple",
+      "Biryani or curry"
+    ],
+    "ab": "A single extra piece of chicken for your dish. Useful when you want a little more with your biryani or curry."
+  },
+  "Extra mutton piece": {
+    "x": [
+      "One more piece of mutton",
+      "Rich, savoury, hearty",
+      "Rice or biryani"
+    ],
+    "ab": "An extra piece of mutton to add to your plate. Rich and hearty beside rice or a biryani."
+  },
+  "Extra veggies": {
+    "x": [
+      "An added helping of vegetables",
+      "Simple, savoury",
+      "Any main"
+    ],
+    "ab": "More vegetables on the side, an easy way to add to a main dish or a plate of rice."
+  },
+  "Tomato and Basil Soup": {
+    "x": [
+      "Tomato and basil",
+      "Tangy, herby, warming",
+      "Garlic bread"
+    ],
+    "ab": "A tomato soup with basil. Tangy and warming, and good with a slice of garlic bread."
+  },
+  "Cream of Broccoli Soup": {
+    "x": [
+      "Broccoli in a creamy soup",
+      "Creamy, green, gentle",
+      "Bread rolls"
+    ],
+    "ab": "Broccoli cooked into a creamy soup. Soft and gentle, a comforting bowl to start a meal."
+  },
+  "Cream of Chicken Soup": {
+    "x": [
+      "Chicken in a creamy soup",
+      "Creamy, savoury, comforting",
+      "Garlic bread"
+    ],
+    "ab": "A creamy chicken soup that is savoury and comforting. A simple way to begin a meal."
+  },
+  "Mutton Paya Soup": {
+    "x": [
+      "Mutton trotters (paya) soup",
+      "Hearty, savoury, spicy",
+      "Naan or roti"
+    ],
+    "ab": "Paya means trotters, and this is the soup made from them. A hearty, spicy bowl, deeply savoury."
+  },
+  "Mutton Muskin Marag": {
+    "x": [
+      "Mutton soup (marag means broth)",
+      "Hearty, savoury, warming",
+      "Roti or naan"
+    ],
+    "ab": "Marag is broth, and this one is mutton. Savoury and warming. Ask your server what goes into it."
+  },
+  "French Fries (Plain)": {
+    "x": [
+      "Plain, peri peri or truffle fries",
+      "Crisp, golden, salty",
+      "Any cold drink"
+    ],
+    "ab": "Golden fries, served plain, with peri peri seasoning or with truffle. Crisp and salty, good for sharing."
+  },
+  "French Fries (Peri Peri)": {
+    "x": [
+      "Fries with peri peri spice",
+      "Crisp, tangy, hot",
+      "Cold drink"
+    ],
+    "ab": "Crisp fries coated in peri peri spice. Tangy and spicy, so a cold drink alongside helps."
+  },
+  "French Fries (Truffle)": {
+    "x": [
+      "Fries with a truffle flavour",
+      "Crisp, earthy, savoury",
+      "Sharing"
+    ],
+    "ab": "Truffle gives these fries an earthy, aromatic taste. Salty and savoury."
+  },
+  "Masala Peanuts": {
+    "x": [
+      "Peanuts with masala seasoning",
+      "Crunchy, spiced, savoury",
+      "Cold drink"
+    ],
+    "ab": "Peanuts tossed in masala spice. Crunchy, savoury and hot, a bowl to nibble while you decide on the rest."
+  },
+  "Naughty Nuts Masala Papad": {
+    "x": [
+      "Masala papad with nuts",
+      "Crisp, spiced, crunchy",
+      "Cold drink"
+    ],
+    "ab": "A crisp papad with masala and a nutty crunch. Spicy and light. Ask your server for the exact toppings."
+  },
+  "Kaju Fry": {
+    "x": [
+      "Cashews (kaju), fried",
+      "Crunchy, rich, savoury",
+      "Cold drink"
+    ],
+    "ab": "Kaju means cashew. Here they are fried until crunchy, rich and savoury, a handy bite for the table."
+  },
+  "Karivepaku Kodi Vepudu": {
+    "x": [
+      "Chicken fried dry with curry leaf",
+      "Aromatic, dry, savoury",
+      "Rice and rasam"
+    ],
+    "ab": "Kodi is chicken, karivepaku is curry leaf and vepudu is a dry fry. Chicken fried dry in the Telugu way, fragrant with curry leaf."
+  },
+  "Telangana Mutton Fry (with bone)": {
+    "x": [
+      "Bone-in mutton, fried dry",
+      "Spicy, dry, hearty",
+      "Rice and rasam"
+    ],
+    "ab": "Bone-in mutton fried dry in the Telangana style. Spicy and hearty, with rice and rasam on the side."
+  },
+  "Nethi Mamsam Vepudu": {
+    "x": [
+      "Meat cooked as a dry fry",
+      "Dry, savoury, rich",
+      "Rice and rasam"
+    ],
+    "ab": "Mamsam means meat and vepudu means dry fry. A Telugu-style plate of meat cooked dry until savoury. Ask your server which meat it is."
+  },
+  "Boti Fry": {
+    "x": [
+      "Boti cooked as a dry fry",
+      "Spicy, savoury, rich",
+      "Cold drink"
+    ],
+    "ab": "Boti cooked as a dry fry with spices. Spicy and deeply savoury. Ask your server about the exact cut."
+  },
+  "Godavari Royyala Vepudu": {
+    "x": [
+      "Prawns fried dry, Godavari style",
+      "Spicy, dry, savoury",
+      "Rice and rasam"
+    ],
+    "ab": "Royyalu are prawns and vepudu is a dry fry. Named for the Godavari region, a spicy plate of prawns, dry and savoury."
+  },
+  "Korameenu Chepa Chips": {
+    "x": [
+      "Korameenu fish as crisp chips",
+      "Crisp, savoury, golden",
+      "Cold drink"
+    ],
+    "ab": "Chepa is fish, and korameenu is a type of fish. Served as crisp chips, crunchy outside and savoury."
+  },
+  "Velluli Karam Kodi Guddulu": {
+    "x": [
+      "Hen's eggs, garlic and chilli",
+      "Garlicky, spicy, savoury",
+      "Plain rice"
+    ],
+    "ab": "Hen's eggs (kodi guddulu) with garlic (velluli) and chilli (karam). Garlicky, spicy and satisfying beside rice."
+  },
+  "Lasooni Fish Tikka": {
+    "x": [
+      "Fish tikka with garlic (lasooni)",
+      "Garlicky, savoury, tender",
+      "Cold drink"
+    ],
+    "ab": "Lasooni means garlic. Fish cooked tikka-style with garlic flavours, savoury and tender."
+  },
+  "Mini Burmese Parcel": {
+    "x": [
+      "A small vegetarian parcel",
+      "Savoury, filled, easy to share",
+      "Cold drink"
+    ],
+    "ab": "A small vegetarian parcel in the Burmese style, served as a starter. Ask your server about the filling."
+  },
+  "Mushroom Salt and Pepper": {
+    "x": [
+      "Mushrooms, salt and pepper",
+      "Peppery, savoury, earthy",
+      "Cold drink"
+    ],
+    "ab": "Mushrooms tossed with salt and pepper seasoning. Peppery and savoury, an easy vegetarian starter."
+  },
+  "Honey Chilli Lotus Stem": {
+    "x": [
+      "Lotus stem, honey and chilli",
+      "Sweet, hot, crunchy",
+      "Cold drink"
+    ],
+    "ab": "Lotus stem in a honey-chilli coating. Sweet, hot and crunchy, a vegetarian starter that is easy to share."
+  },
+  "Crispy Corn Kernel": {
+    "x": [
+      "Corn kernels, crisp-fried",
+      "Crunchy, golden, savoury",
+      "Cold drink"
+    ],
+    "ab": "Corn kernels fried until crisp, then seasoned. Crunchy and golden, easy to keep nibbling."
+  },
+  "Loose Prawns": {
+    "x": [
+      "Prawns as a starter",
+      "Savoury, juicy, seafood",
+      "Cold drink"
+    ],
+    "ab": "A prawn starter from the appetizers list. Ask your server how the prawns are cooked and seasoned."
+  },
+  "Chilli Garlic Fish": {
+    "x": [
+      "Fish with chilli and garlic",
+      "Hot, garlicky, savoury",
+      "Fried rice"
+    ],
+    "ab": "A fish starter with chilli and garlic. Hot and garlicky, so keep a cold drink close."
+  },
+  "Mozzarella Cheese Sticks": {
+    "x": [
+      "Sticks of mozzarella cheese",
+      "Crisp, gooey, cheesy",
+      "Sharing"
+    ],
+    "ab": "Mozzarella sticks, crisp outside and soft and stretchy inside. Simple, cheesy and good to share."
+  },
+  "Loaded Nachos (Avocado and Salsa)": {
+    "x": [
+      "Nachos, avocado and salsa",
+      "Crunchy, tangy, creamy",
+      "Sharing"
+    ],
+    "ab": "Corn chips loaded with avocado and salsa. Crunchy, tangy and creamy, a vegetarian plate to share."
+  },
+  "Chicken Loaded Nachos": {
+    "x": [
+      "Nachos piled with chicken",
+      "Crunchy, savoury, hearty",
+      "Sharing"
+    ],
+    "ab": "Nachos topped generously with chicken. Crunchy and hearty, a starter made for sharing."
+  },
+  "Crispy Chicken with Mayo": {
+    "x": [
+      "Crisp chicken with mayo",
+      "Crunchy, creamy, savoury",
+      "Cold drink"
+    ],
+    "ab": "Crisp chicken paired with a creamy mayo. Crunchy outside and juicy inside, simple and satisfying."
+  },
+  "Peri Peri Chicken Wings": {
+    "x": [
+      "Chicken wings in peri peri spice",
+      "Hot, tangy, juicy",
+      "Cold drink"
+    ],
+    "ab": "Chicken wings coated in peri peri, the hot and tangy chilli seasoning. Spicy enough to want a cold drink and napkins."
+  },
+  "Jamaican Jerk Chicken with Fries": {
+    "x": [
+      "Jerk chicken with fries",
+      "Spiced, smoky, hot",
+      "Cold drink"
+    ],
+    "ab": "Chicken in jerk seasoning, the Jamaican spice style, served with fries. Spiced and hot with a smoky note."
+  },
+  "Butter Garlic Prawns": {
+    "x": [
+      "Prawns with butter and garlic",
+      "Buttery, garlicky, juicy",
+      "Garlic bread"
+    ],
+    "ab": "Prawns cooked with butter and garlic. Rich and savoury, lovely with a slice of garlic bread."
+  },
+  "Arrabiata Pasta (Chicken)": {
+    "x": [
+      "Arrabiata pasta with chicken",
+      "Hot, tangy, tomato-rich",
+      "Garlic bread"
+    ],
+    "ab": "Arrabiata means angry in Italian, for the chilli heat in its tomato sauce. This one comes with chicken."
+  },
+  "Arrabiata Pasta (Prawns)": {
+    "x": [
+      "Arrabiata pasta with prawns",
+      "Hot, tangy, savoury",
+      "Garlic bread"
+    ],
+    "ab": "Pasta in a spicy tomato and chilli sauce with prawns. Tangy and hot, with a seafood bite."
+  },
+  "Spaghetti Aglio (Veg)": {
+    "x": [
+      "Garlic spaghetti, veg or non-veg",
+      "Garlicky, savoury, simple",
+      "Garlic bread"
+    ],
+    "ab": "Aglio is Italian for garlic. Spaghetti with garlic, made as a vegetarian dish or with chicken or prawns."
+  },
+  "Spaghetti Aglio (Chicken)": {
+    "x": [
+      "Garlic spaghetti with chicken",
+      "Garlicky, savoury, hearty",
+      "Garlic bread"
+    ],
+    "ab": "Spaghetti cooked with garlic and topped with chicken. Simple and savoury."
+  },
+  "Spaghetti Aglio (Prawns)": {
+    "x": [
+      "Garlic spaghetti with prawns",
+      "Garlicky, savoury, seafood",
+      "Garlic bread"
+    ],
+    "ab": "Garlic spaghetti with prawns added. Simple, garlicky and savoury."
+  },
+  "Thai Chilli, Basil, Chicken Momos": {
+    "x": [
+      "Chicken momos, Thai chilli, basil",
+      "Spicy, herby, savoury",
+      "Chilli dip"
+    ],
+    "ab": "Chicken momos with Thai chilli and basil flavours. Spicy, herby and savoury."
+  },
+  "Exotic Veg Momos": {
+    "x": [
+      "Vegetable momos",
+      "Soft, savoury, filled",
+      "Chilli dip"
+    ],
+    "ab": "Vegetable momos, the filled dumplings. Soft and savoury. Ask your server for the vegetables inside."
+  },
+  "Gongura Mamsam Kura": {
+    "x": [
+      "Meat curry with gongura (sorrel)",
+      "Tangy, spicy, deep",
+      "Plain rice"
+    ],
+    "ab": "Gongura is sorrel leaves, mamsam is meat and kura is curry. A tangy, spicy Telugu-style curry that suits plain rice."
+  },
+  "Mutton Kheema Curry": {
+    "x": [
+      "Minced mutton curry",
+      "Rich, spicy, savoury",
+      "Roti or naan"
+    ],
+    "ab": "A curry of minced mutton (kheema). Rich and spicy, lovely scooped up with roti or naan."
+  },
+  "Mutton Rogan Josh": {
+    "x": [
+      "Mutton curry, rogan josh style",
+      "Rich, aromatic, savoury",
+      "Naan or rice"
+    ],
+    "ab": "Mutton cooked in the rogan josh style, a rich and aromatic curry. Warming and good with naan or rice."
+  },
+  "Egg Masala": {
+    "x": [
+      "Eggs in a masala gravy",
+      "Spicy, savoury, comforting",
+      "Roti or rice"
+    ],
+    "ab": "Eggs in a spiced masala gravy. Savoury and spicy, a comforting main for roti or rice."
+  },
+  "Tandoori Roti": {
+    "x": [
+      "Roti baked in the tandoor",
+      "Smoky, soft, rustic",
+      "Dal or curry"
+    ],
+    "ab": "Roti baked in a tandoor. Smoky and soft, the everyday partner for dal and curry."
+  },
+  "Butter Roti": {
+    "x": [
+      "Roti finished with butter",
+      "Soft, buttery, warm",
+      "Dal or curry"
+    ],
+    "ab": "Roti brushed with butter. Soft and warm, good for scooping up gravy."
+  },
+  "Plain Naan": {
+    "x": [
+      "Naan, plain",
+      "Soft, fluffy, chewy",
+      "Any curry"
+    ],
+    "ab": "A soft, plain naan that lets the curry take the lead."
+  },
+  "Butter Naan": {
+    "x": [
+      "Naan brushed with butter",
+      "Soft, buttery, rich",
+      "Rich gravies"
+    ],
+    "ab": "Naan with a brush of butter on top. Soft and buttery, lovely with a rich gravy."
+  },
+  "Laccha Paratha": {
+    "x": [
+      "Paratha with many thin layers",
+      "Flaky, crisp-edged, layered",
+      "Curry or dal"
+    ],
+    "ab": "Laccha means layered, and this paratha is rolled into many thin layers. Flaky with crisp edges."
+  },
+  "Aloo Paratha": {
+    "x": [
+      "Paratha stuffed with potato",
+      "Soft, savoury, filling",
+      "Curd or pickle"
+    ],
+    "ab": "Aloo is potato, here stuffed inside a paratha. Soft and savoury, and a good partner for curd or pickle."
+  },
+  "Plain Kulcha": {
+    "x": [
+      "Kulcha, plain",
+      "Soft, fluffy, simple",
+      "Chole or curry"
+    ],
+    "ab": "A soft, plain kulcha. Simple and fluffy, good with chole or a curry."
+  },
+  "Masala Kulcha": {
+    "x": [
+      "Kulcha with masala",
+      "Spiced, soft, savoury",
+      "Curry or raita"
+    ],
+    "ab": "Kulcha with masala. Soft, spiced and savoury, alongside a curry or raita."
+  },
+  "Cheese Kulcha": {
+    "x": [
+      "Kulcha with cheese",
+      "Soft, cheesy, rich",
+      "Curry"
+    ],
+    "ab": "Soft and cheesy, this kulcha is a gentle partner for a curry."
+  },
+  "Phulka (2pcs)": {
+    "x": [
+      "Two phulkas",
+      "Thin, soft, puffed",
+      "Dal or sabzi"
+    ],
+    "ab": "Two thin phulkas, the soft flatbreads that puff up as they cook. Light and warm with dal or sabzi."
+  },
+  "Ragi Sangati": {
+    "x": [
+      "Ragi balls",
+      "Earthy, soft, filling",
+      "Curry or chutney"
+    ],
+    "ab": "Sangati are soft balls of ragi, or finger millet. Earthy and filling, eaten with curry or chutney."
+  },
+  "Plain Rice": {
+    "x": [
+      "Plain rice",
+      "Soft, simple, neutral",
+      "Any curry or dal"
+    ],
+    "ab": "Simple rice to go with dal or any curry. Soft and easy."
+  },
+  "Curd Rice": {
+    "x": [
+      "Rice mixed with curd",
+      "Cool, creamy, tangy",
+      "Pickle"
+    ],
+    "ab": "Rice mixed with curd. Cool, creamy and tangy, a gentle way to end a spicy meal."
+  },
+  "Fursat Spl Chicken Pulao": {
+    "x": [
+      "Chicken pulao",
+      "Savoury, spiced, aromatic",
+      "Raita"
+    ],
+    "ab": "A chicken pulao, with the rice and spices cooked together. Savoury and aromatic, good with raita."
+  },
+  "Chicken Fry Piece Pulao": {
+    "x": [
+      "Pulao with fried chicken pieces",
+      "Spicy, savoury, hearty",
+      "Raita"
+    ],
+    "ab": "Pulao served with fried chicken pieces. Spicy, savoury and hearty, with raita on the side if you like."
+  },
+  "Pachi Mirchi Kodi Pulao": {
+    "x": [
+      "Chicken pulao with green chilli",
+      "Spicy, green, aromatic",
+      "Raita"
+    ],
+    "ab": "Pachi mirchi is green chilli and kodi is chicken. A pulao with a green-chilli kick, spicy and aromatic."
+  },
+  "Ulavacharu Kodi Pulao": {
+    "x": [
+      "Chicken pulao with ulavacharu",
+      "Earthy, savoury, rich",
+      "Raita"
+    ],
+    "ab": "Ulavacharu is a Telugu horse gram preparation. Paired with chicken in a pulao for an earthy, savoury taste."
+  },
+  "Chicken 65 Biryani": {
+    "x": [
+      "Biryani with chicken 65",
+      "Spicy, crisp, aromatic",
+      "Raita"
+    ],
+    "ab": "Biryani with chicken 65, the well-known spiced fried chicken. Spicy and aromatic."
+  },
+  "Chicken Dum Biryani": {
+    "x": [
+      "Chicken biryani, dum style",
+      "Aromatic, savoury, rich",
+      "Raita"
+    ],
+    "ab": "Chicken biryani in the dum style, where the pot is sealed so the steam stays in. Aromatic and savoury."
+  },
+  "Special Boneless Chicken Biryani": {
+    "x": [
+      "Biryani with boneless chicken",
+      "Aromatic, savoury, easy to eat",
+      "Raita"
+    ],
+    "ab": "Biryani with boneless chicken, so there is nothing to pick around. Aromatic and savoury."
+  },
+  "Erra Karam Rambo Biryani": {
+    "x": [
+      "Biryani with red chilli (erra karam)",
+      "Spicy, bold, aromatic",
+      "Raita"
+    ],
+    "ab": "Erra karam means red chilli, and this biryani is spicy to match. Ask your server what makes it Rambo."
+  },
+  "Mutton Fry Piece Biryani": {
+    "x": [
+      "Biryani with fried mutton pieces",
+      "Spicy, rich, hearty",
+      "Raita"
+    ],
+    "ab": "Biryani served with fried mutton pieces. Rich, spicy and hearty."
+  },
+  "Mutton Kheema Kaju Pulao": {
+    "x": [
+      "Mutton kheema and cashew pulao",
+      "Rich, nutty, savoury",
+      "Raita"
+    ],
+    "ab": "A pulao of minced mutton (kheema) with cashews (kaju). Rich and savoury, with a little nuttiness."
+  },
+  "Ulavacharu Mutton Pulao": {
+    "x": [
+      "Mutton pulao with ulavacharu",
+      "Earthy, rich, savoury",
+      "Raita"
+    ],
+    "ab": "A mutton pulao cooked with ulavacharu, horse gram in the Telugu style. Earthy and rich."
+  },
+  "Gongura Mutton Pulao": {
+    "x": [
+      "Mutton pulao with gongura",
+      "Tangy, rich, savoury",
+      "Raita"
+    ],
+    "ab": "Gongura, or sorrel leaves, gives this mutton pulao its tang. Rich and savoury."
+  },
+  "Bheemavaram Royyala Pulao": {
+    "x": [
+      "Prawn pulao, Bheemavaram style",
+      "Spicy, savoury, aromatic",
+      "Raita"
+    ],
+    "ab": "A prawn (royyala) pulao in the Bheemavaram style, named after the Andhra town. Spicy and aromatic."
+  },
+  "Egg Biryani": {
+    "x": [
+      "Biryani with eggs",
+      "Aromatic, savoury, filling",
+      "Raita"
+    ],
+    "ab": "Biryani with eggs. Aromatic and filling, a simple non-vegetarian choice."
+  },
+  "Ragi Sangati Natukodi Pulusu": {
+    "x": [
+      "Ragi balls, country chicken pulusu",
+      "Spicy, tangy, earthy",
+      "Plain rice"
+    ],
+    "ab": "Natukodi is country chicken and pulusu is a tangy Telugu gravy. With ragi sangati balls, a hearty and earthy meal."
+  },
+  "Ghee Rice with Telangana Chicken Curry": {
+    "x": [
+      "Ghee rice, Telangana chicken curry",
+      "Rich, spicy, comforting",
+      "Raita"
+    ],
+    "ab": "Ghee rice served with a Telangana-style chicken curry. Rich, spicy and comforting."
+  },
+  "Coconut Rice with Chettinadu Chicken": {
+    "x": [
+      "Coconut rice, Chettinadu chicken",
+      "Spicy, coconutty, aromatic",
+      "Papad"
+    ],
+    "ab": "Coconut rice with chicken in the Chettinadu style. Spicy and aromatic, with the rice to balance the heat."
+  },
+  "Muddapappu Avakaya Annam with Karimnagar Kodi Vepudu": {
+    "x": [
+      "Dal rice, mango pickle, chicken fry",
+      "Spicy, tangy, comforting",
+      "Papad"
+    ],
+    "ab": "Muddapappu is plain dal, avakaya is mango pickle and annam is rice. Served with a Karimnagar-style chicken fry, a full Telugu plate."
+  },
+  "Sambar Rice with Buhari Chicken 65": {
+    "x": [
+      "Sambar rice, Buhari chicken 65",
+      "Tangy, spicy, hearty",
+      "Papad"
+    ],
+    "ab": "Rice with sambar, served with chicken 65 in the Buhari style. Tangy, spicy and hearty."
+  },
+  "Dalcha Mutton with Bagara Rice": {
+    "x": [
+      "Mutton dalcha, bagara rice",
+      "Rich, savoury, aromatic",
+      "Raita"
+    ],
+    "ab": "Dalcha is mutton cooked with lentils, served with bagara rice, a spiced rice. Rich and comforting."
+  },
+  "Pachi Pulusu Annam with Nethi Royyala Vepudu": {
+    "x": [
+      "Rice, pachi pulusu, prawn fry",
+      "Tangy, savoury, dry fry",
+      "Papad"
+    ],
+    "ab": "Rice with pachi pulusu, a tangy tamarind dish, and a dry prawn fry (royyala vepudu). Tangy and savoury."
+  },
+  "Ragi Sangati Guttivankaya Palli Chutney": {
+    "x": [
+      "Ragi sangati, brinjal curry, chutney",
+      "Earthy, hearty, nutty",
+      "Plain rice"
+    ],
+    "ab": "Ragi sangati with guttivankaya, a stuffed brinjal curry, and palli (peanut) chutney. Earthy, hearty and vegetarian."
+  },
+  "Muddapappu Avakaya Annam with Aloo Chips": {
+    "x": [
+      "Dal rice, mango pickle, aloo chips",
+      "Tangy, comforting, crunchy",
+      "Papad"
+    ],
+    "ab": "Rice with muddapappu (plain dal), avakaya (mango pickle) and aloo chips. A comforting vegetarian plate with a crunchy side."
+  },
+  "Sambar Rice with Aloo Chips": {
+    "x": [
+      "Sambar rice, aloo chips",
+      "Tangy, soft, crunchy",
+      "Papad"
+    ],
+    "ab": "Rice mixed with sambar, served with aloo (potato) chips. Soft, tangy and crunchy, a simple vegetarian plate."
+  },
+  "Tres Leches": {
+    "x": [
+      "A three-milk sponge cake",
+      "Milky, soft, sweet",
+      "Coffee"
+    ],
+    "ab": "Tres leches means three milks, and the sponge is soaked in them. Sweet, milky and soft, an easy end to the meal."
+  },
+  "Apricot Delight": {
+    "x": [
+      "A dessert built around apricot",
+      "Sweet, fruity, soft",
+      "Coffee"
+    ],
+    "ab": "A dessert built around apricot. Sweet and fruity. Ask your server how it is served."
+  },
+  "Chocolate Brownies": {
+    "x": [
+      "Chocolate brownies",
+      "Rich, chocolatey, soft",
+      "Coffee"
+    ],
+    "ab": "Chocolate brownies, rich and soft. A sweet finish that goes well with coffee."
+  },
+  "Honeymoon Jamun": {
+    "x": [
+      "A jamun-style Indian sweet",
+      "Sweet, soft, syrupy",
+      "Hot tea"
+    ],
+    "ab": "A jamun, the soft Indian sweet, with a playful name. Sweet and syrupy. Ask your server how it is served."
+  },
+  "VIRGIN MOJITO": {
+    "x": [
+      "Mint, lime and soda",
+      "Minty, tangy, sparkling",
+      "Warm afternoons"
+    ],
+    "ab": "The mojito without the rum: mint and lime topped with soda. Minty, tangy and sparkling, a cooling glass for a warm day."
+  },
+  "BLUE LAGOON": {
+    "x": [
+      "A blue citrus mocktail with soda",
+      "Citrusy, sweet, fizzy",
+      "Sharing a table"
+    ],
+    "ab": "A bright blue mocktail in the Blue Lagoon style, with a citrus note and a fizzy finish. Sweet, tangy and colourful."
+  },
+  "VIRGIN PINACOLADO": {
+    "x": [
+      "Pineapple and coconut",
+      "Creamy, tropical, sweet",
+      "Warm evenings"
+    ],
+    "ab": "The pina colada without the rum: pineapple and coconut in one creamy glass. Tropical and sweet, a good dessert-time drink."
+  },
+  "FRUIT PUNCH": {
+    "x": [
+      "Mixed fruit flavours",
+      "Fruity, sweet, cooling",
+      "The whole table"
+    ],
+    "ab": "A punch of mixed fruit flavours. Sweet, fruity and cooling, an easy pick when the table cannot agree on one drink."
+  },
+  "SMOKEY TEQUILA": {
+    "x": [
+      "A tequila cocktail with smoke",
+      "Smoky, agave-led, bold",
+      "Evening"
+    ],
+    "ab": "A tequila-based cocktail with a smoky character. Smoky and earthy. Ask your server what goes in alongside the tequila.",
+    "a": 1
+  },
+  "LONG ISLAND ICED TEA (classic)": {
+    "x": [
+      "Mixed spirits with citrus and cola",
+      "Tangy, sweet, long",
+      "Starters"
+    ],
+    "ab": "The classic Long Island iced tea blends several spirits with citrus and cola. Despite the name there is no tea in it, only the colour.",
+    "a": 1
+  },
+  "ELECTRIC ICED TEA (GINGER ALE)": {
+    "x": [
+      "Long Island style with ginger ale",
+      "Sweet, tangy, gingery",
+      "Starters"
+    ],
+    "ab": "A Long Island iced tea style drink finished with ginger ale. Tangy, sweet and gingery.",
+    "a": 1
+  },
+  "VILLAGE RIVER": {
+    "x": [
+      "A Long Island iced tea variation",
+      "Tangy, sweet, long",
+      "Evening"
+    ],
+    "ab": "A twist on the Long Island iced tea, from that part of the list. Ask your server what goes into it.",
+    "a": 1
+  },
+  "BULLFROG (Red bull)": {
+    "x": [
+      "Long Island style with Red Bull",
+      "Sweet, tangy, fizzy",
+      "Evening"
+    ],
+    "ab": "A Long Island iced tea style drink made with Red Bull. Sweet, tangy and fizzy.",
+    "a": 1
+  },
+  "LIIT - 500ml": {
+    "x": [
+      "Long Island iced tea, 500 ml",
+      "Tangy, sweet, long",
+      "Starters"
+    ],
+    "ab": "The Long Island iced tea in a 500 ml serving, a bigger glass for the table.",
+    "a": 1
+  },
+  "LIIT - 1 Ltr": {
+    "x": [
+      "Long Island iced tea, 1 litre",
+      "Tangy, sweet, long",
+      "Group tables"
+    ],
+    "ab": "The same Long Island iced tea served as a 1 litre pour, a large size for a group table.",
+    "a": 1
+  },
+  "KAMIKAZE (Vodka)": {
+    "x": [
+      "A vodka shooter",
+      "Sharp, tangy, citrusy",
+      "A quick round"
+    ],
+    "ab": "A vodka shooter in the Kamikaze style, which leans on a citrus tang. Served small, shooter-style.",
+    "a": 1
+  },
+  "LIP KISS (Tequila)": {
+    "x": [
+      "A tequila shooter",
+      "Bold, agave-led, quick",
+      "A group round"
+    ],
+    "ab": "A tequila shooter with a playful name, served small. Ask your server what goes with the tequila.",
+    "a": 1
+  },
+  "LONG DRIVE (Rum)": {
+    "x": [
+      "A rum shooter",
+      "Sweet, warm, quick",
+      "A group round"
+    ],
+    "ab": "A rum shooter from the shooters list. Served small; ask your server what is mixed with the rum.",
+    "a": 1
+  },
+  "JAGER BOMB": {
+    "x": [
+      "A Jager-based shooter",
+      "Herbal, sweet, sharp",
+      "A group round"
+    ],
+    "ab": "Built on Jager, the herbal liqueur, and served as a shooter. Small, quick and herbal.",
+    "a": 1
+  },
+  "LAMBORGHINI": {
+    "x": [
+      "A shooter from the shooters list",
+      "Small, quick, bold-named",
+      "Ask your server"
+    ],
+    "ab": "A shooter with a name as bold as a sports car, served small. Ask your server what goes into it.",
+    "a": 1
+  },
+  "GLENLIVET 12 Yrs.": {
+    "x": [
+      "A 12-year single malt whisky",
+      "Malty, smooth, rounded",
+      "Neat or with water"
+    ],
+    "ab": "A single malt with a 12-year age statement. Malty and rounded, poured by the 30 ml measure or by the bottle.",
+    "a": 1
+  },
+  "GLENFIDDICH 12 Yrs.": {
+    "x": [
+      "A 12-year single malt whisky",
+      "Malty, mellow, smooth",
+      "Neat or on ice"
+    ],
+    "ab": "Also a 12-year single malt, listed alongside the other single malts. Smooth and mellow, by the measure or the bottle.",
+    "a": 1
+  },
+  "TALISKER 10 Yrs": {
+    "x": [
+      "A 10-year single malt whisky",
+      "Malty, full, rounded",
+      "Neat or with water"
+    ],
+    "ab": "The 10-year entry among the single malts. Malty and full-flavoured, poured by the measure or the bottle.",
+    "a": 1
+  },
+  "MONKEY SHOULDER": {
+    "x": [
+      "Listed with the single malts",
+      "Malty, smooth, mellow",
+      "Neat or mixed"
+    ],
+    "ab": "Found on the single malt list, with a malty, mellow character. Available by the 30 ml measure or the bottle.",
+    "a": 1
+  },
+  "INDRI": {
+    "x": [
+      "Listed with the single malts",
+      "Malty, smooth, rounded",
+      "Neat or with water"
+    ],
+    "ab": "Indri sits on the single malt list. Expect a malty, rounded whisky, by the measure or the bottle.",
+    "a": 1
+  },
+  "JACK DANIEL'S No 7": {
+    "x": [
+      "An American whiskey",
+      "Mellow, smooth, easy",
+      "Neat, rocks or mixed"
+    ],
+    "ab": "An American whiskey from the American and Irish list. Mellow and easy-going, good on ice or with a mixer.",
+    "a": 1
+  },
+  "JAMESON": {
+    "x": [
+      "An Irish whiskey",
+      "Smooth, light, gentle",
+      "Neat, rocks or mixed"
+    ],
+    "ab": "Irish whiskey, listed with the American and Irish whiskeys. Smooth and gentle, by the measure or the bottle.",
+    "a": 1
+  },
+  "JIM BEAM": {
+    "x": [
+      "An American whiskey",
+      "Sweet, mellow, smooth",
+      "Rocks or with cola"
+    ],
+    "ab": "From the same list as Jameson, an American whiskey. Mellow and a little sweet, easy with ice or a mixer.",
+    "a": 1
+  },
+  "TOKI SUNTORY WHISKEY": {
+    "x": [
+      "A Japanese whiskey",
+      "Soft, balanced, gentle",
+      "Neat or with soda"
+    ],
+    "ab": "The Japanese whiskey on the list, soft and balanced. Poured by the measure or the bottle.",
+    "a": 1
+  },
+  "ROYAL SALUTE 21 Yrs.": {
+    "x": [
+      "A 21-year blended Scotch",
+      "Smooth, rich, rounded",
+      "Neat"
+    ],
+    "ab": "A blended Scotch whisky with a 21-year age statement. Smooth, rich and rounded, by the measure or the bottle.",
+    "a": 1
+  },
+  "CHIVAS REGAL 12 Yrs.": {
+    "x": [
+      "A 12-year blended Scotch",
+      "Smooth, mellow, rounded",
+      "Neat or on ice"
+    ],
+    "ab": "Blended Scotch aged 12 years, listed among the blended Scotch whiskies. Smooth and mellow.",
+    "a": 1
+  },
+  "J.W BLACK LABEL": {
+    "x": [
+      "A blended Scotch, Black Label",
+      "Smooth, rich, malty",
+      "Neat or on ice"
+    ],
+    "ab": "The Black Label of the J.W blended Scotch pair on the list. Smooth and rich, by the measure or the bottle.",
+    "a": 1
+  },
+  "J.W RED LABEL": {
+    "x": [
+      "A blended Scotch, Red Label",
+      "Smooth, bold, easy",
+      "Rocks or with soda"
+    ],
+    "ab": "The Red Label of the J.W pair. A blended Scotch that mixes easily with soda or ice.",
+    "a": 1
+  },
+  "TEACHER'S 50": {
+    "x": [
+      "A blended Scotch whisky",
+      "Smooth, malty, easy",
+      "Rocks or with soda"
+    ],
+    "ab": "A blended Scotch from the Teacher's pair on the list. Smooth and malty, with a measure or bottle to choose from.",
+    "a": 1
+  },
+  "TEACHER'S HIGHLAND": {
+    "x": [
+      "A blended Scotch whisky",
+      "Smooth, malty, mellow",
+      "Rocks or with soda"
+    ],
+    "ab": "The Highland version of Teacher's, a blended Scotch. Smooth and malty, by the measure or bottle.",
+    "a": 1
+  },
+  "BALLANTINE'S FINEST": {
+    "x": [
+      "A blended Scotch whisky",
+      "Smooth, mellow, easy",
+      "Rocks or with soda"
+    ],
+    "ab": "A blended Scotch whisky that is easy to mix or sip over ice. Smooth and mellow, by the measure or the bottle.",
+    "a": 1
+  },
+  "DEWAR'S WHITE LABEL": {
+    "x": [
+      "A blended Scotch, White Label",
+      "Smooth, light, easy",
+      "Rocks or with soda"
+    ],
+    "ab": "The White Label from Dewar's, a blended Scotch. Smooth and easy, good over ice or with soda.",
+    "a": 1
+  },
+  "BLACK DOG REGULAR": {
+    "x": [
+      "A blended Scotch whisky",
+      "Smooth, malty, easy",
+      "Rocks or with soda"
+    ],
+    "ab": "Black Dog Regular, a blended Scotch listed in the blended section. Smooth and malty, by the measure or the bottle.",
+    "a": 1
+  },
+  "100 PIPERS REGULAR": {
+    "x": [
+      "A blended Scotch whisky",
+      "Smooth, mellow, easy",
+      "Rocks or with soda"
+    ],
+    "ab": "The regular edition of 100 Pipers, a blended Scotch. Mellow and smooth, by the 30 ml measure or the bottle.",
+    "a": 1
+  },
+  "BLACK & WHITE": {
+    "x": [
+      "A blended Scotch whisky",
+      "Smooth, malty, easy",
+      "Rocks or with soda"
+    ],
+    "ab": "A blended Scotch at the end of the whisky list. Smooth and malty, by the measure or the bottle.",
+    "a": 1
+  },
+  "GREY GOOSE": {
+    "x": [
+      "A vodka",
+      "Clean, smooth, crisp",
+      "Neat or mixed"
+    ],
+    "ab": "A vodka, clear and clean on the palate. Poured by the 30 ml measure or the bottle, neat or with a mixer.",
+    "a": 1
+  },
+  "KETEL ONE": {
+    "x": [
+      "A vodka",
+      "Clean, crisp, smooth",
+      "Neat or mixed"
+    ],
+    "ab": "Clean and crisp in style, this vodka works neat, on ice or with a mixer, by the measure or the bottle.",
+    "a": 1
+  },
+  "ABSOLUT": {
+    "x": [
+      "A vodka",
+      "Clean, smooth, light",
+      "Neat or mixed"
+    ],
+    "ab": "Clear and smooth, this vodka comes by the measure or the bottle, on its own or with a mixer.",
+    "a": 1
+  },
+  "SMIRNOFF": {
+    "x": [
+      "A vodka",
+      "Clean, smooth, neutral",
+      "Mixed drinks"
+    ],
+    "ab": "Neutral and clean, so easy to mix. Available by the measure or by the bottle.",
+    "a": 1
+  },
+  "BOMBAY SAPPHIRE": {
+    "x": [
+      "A gin",
+      "Juniper, crisp, botanical",
+      "Gin and tonic"
+    ],
+    "ab": "A gin with juniper and botanical flavours. Crisp, and at home in a gin and tonic, by the measure or the bottle.",
+    "a": 1
+  },
+  "BEEFEATER": {
+    "x": [
+      "A gin",
+      "Juniper, dry, crisp",
+      "Gin and tonic"
+    ],
+    "ab": "Dry and juniper-led, this gin is crisp and clean. Good with tonic, by the measure or the bottle.",
+    "a": 1
+  },
+  "GREATER THAN": {
+    "x": [
+      "A gin",
+      "Juniper, crisp, botanical",
+      "Gin and tonic"
+    ],
+    "ab": "Juniper and botanicals define this gin. Crisp and clean, served by the measure or the bottle.",
+    "a": 1
+  },
+  "ROKU THE JAPANESE CRAFT": {
+    "x": [
+      "A Japanese craft gin",
+      "Botanical, crisp, smooth",
+      "Gin and tonic"
+    ],
+    "ab": "A Japanese craft gin with a botanical, smooth style. Crisp, good with tonic, by the measure or the bottle.",
+    "a": 1
+  },
+  "BACARDI WHITE": {
+    "x": [
+      "A white rum",
+      "Light, sweet, clean",
+      "Rum and cola"
+    ],
+    "ab": "A white rum, light and clean with a touch of sweetness. Good in mixed drinks, by the measure or the bottle.",
+    "a": 1
+  },
+  "OLD MONK XXX": {
+    "x": [
+      "A rum",
+      "Sweet, warm, rounded",
+      "Rum and cola"
+    ],
+    "ab": "An Old Monk rum from the rum list. Sweet and warm, easy with cola, by the measure or the bottle.",
+    "a": 1
+  },
+  "OLD MONK LEGEND": {
+    "x": [
+      "A rum",
+      "Sweet, warm, smooth",
+      "Neat or mixed"
+    ],
+    "ab": "The second Old Monk on the list, a rum with a warm, smooth, sweet character. By the measure or the bottle.",
+    "a": 1
+  },
+  "HENNESSY - VSOP": {
+    "x": [
+      "A VSOP brandy",
+      "Smooth, fruity, warm",
+      "Neat"
+    ],
+    "ab": "Graded VSOP, this brandy is smooth with a fruity warmth. Poured by the measure or the bottle.",
+    "a": 1
+  },
+  "MORPHUS": {
+    "x": [
+      "A brandy",
+      "Smooth, warm, rounded",
+      "Neat or mixed"
+    ],
+    "ab": "A brandy from the brandy list. Smooth and warm, by the 30 ml measure or the bottle.",
+    "a": 1
+  },
+  "MANSION HOUSE XO": {
+    "x": [
+      "An XO brandy",
+      "Smooth, warm, rounded",
+      "Neat"
+    ],
+    "ab": "XO is the grade here, in a smooth and warm brandy. Served by the measure or the bottle.",
+    "a": 1
+  },
+  "JOSE CUERVO": {
+    "x": [
+      "A tequila",
+      "Agave, bold, crisp",
+      "Neat or in cocktails"
+    ],
+    "ab": "A tequila made from agave, bold and crisp. Served by the measure or the bottle, and often used in margaritas.",
+    "a": 1
+  },
+  "DON ANGLE": {
+    "x": [
+      "A tequila",
+      "Agave, smooth, bold",
+      "Neat or in cocktails"
+    ],
+    "ab": "On the tequila list, with the earthy agave character the spirit is known for. By the measure or the bottle.",
+    "a": 1
+  },
+  "DESMONDJI 51 AGAVE": {
+    "x": [
+      "A tequila, agave in the name",
+      "Agave, earthy, smooth",
+      "Neat or in cocktails"
+    ],
+    "ab": "An agave spirit from the tequila list. Earthy and smooth, by the 30 ml measure or the bottle.",
+    "a": 1
+  },
+  "JAGERMEISTER": {
+    "x": [
+      "A herbal liqueur",
+      "Herbal, sweet, spiced",
+      "Neat or in shooters"
+    ],
+    "ab": "A herbal liqueur, sweet with a spiced, botanical taste. Poured by the measure or the bottle.",
+    "a": 1
+  },
+  "BAILEYS IRISH CREAM": {
+    "x": [
+      "A cream liqueur",
+      "Creamy, sweet, smooth",
+      "Rocks or in coffee"
+    ],
+    "ab": "Creamy and Irish, this liqueur is sweet and smooth. Good over ice, by the measure or the bottle.",
+    "a": 1
+  },
+  "KAHLUA": {
+    "x": [
+      "A coffee liqueur",
+      "Coffee, sweet, smooth",
+      "Rocks or in cocktails"
+    ],
+    "ab": "Coffee liqueur, sweet and smooth. It sits well over ice or in dessert-style cocktails.",
+    "a": 1
+  },
+  "JACOB'S CREEK CHARDONNAY": {
+    "x": [
+      "A white wine, Chardonnay",
+      "Smooth, fruity, rounded",
+      "Starters"
+    ],
+    "ab": "Chardonnay, a white wine, in a smooth and fruity style. Served by the bottle.",
+    "a": 1
+  },
+  "SULA DINDORI CHARDONNAY": {
+    "x": [
+      "A white wine, Chardonnay",
+      "Round, fruity, easy",
+      "Starters"
+    ],
+    "ab": "Another Chardonnay on the white wine list, from the Dindori line. Round and fruity, served by the bottle.",
+    "a": 1
+  },
+  "SULA CHENIN BLANC": {
+    "x": [
+      "A white wine, Chenin Blanc",
+      "Crisp, fruity, light",
+      "Starters"
+    ],
+    "ab": "Chenin Blanc is a white wine grape, and this one is crisp and fruity. Served by the bottle.",
+    "a": 1
+  },
+  "JACOB'S CREEK - CABERNET SHIRAZ": {
+    "x": [
+      "A red wine, Cabernet Shiraz",
+      "Rich, fruity, rounded",
+      "Mains"
+    ],
+    "ab": "A red wine blending Cabernet and Shiraz grapes. Rich and fruity, served by the bottle.",
+    "a": 1
+  },
+  "SULA SATORY": {
+    "x": [
+      "A red wine",
+      "Smooth, fruity, rounded",
+      "Mains"
+    ],
+    "ab": "From the red wine list, a smooth and fruity red. Served by the bottle.",
+    "a": 1
+  },
+  "SULA CABERNET SHIRAZ": {
+    "x": [
+      "A red wine, Cabernet Shiraz",
+      "Rich, fruity, smooth",
+      "Mains"
+    ],
+    "ab": "Sula's take on the Cabernet Shiraz red, rich and fruity. Served by the bottle.",
+    "a": 1
+  },
+  "SULA BRUT": {
+    "x": [
+      "A sparkling wine, brut",
+      "Dry, bubbly, crisp",
+      "Starters"
+    ],
+    "ab": "Brut means dry, and this is the sparkling wine on the list. Bubbly and crisp, served by the bottle.",
+    "a": 1
+  },
+  "AVAILABLE FLAVOURS (BREZZER)": {
+    "x": [
+      "Flavoured Brezzer drinks",
+      "Fruity, sweet, fizzy",
+      "Ask for flavours"
+    ],
+    "ab": "Brezzer comes in a range of flavours, fruity and fizzy. Ask your server which flavours are available, by the bottle or bucket.",
+    "a": 1
+  },
+  "HOEGAARDEN": {
+    "x": [
+      "A Belgian-style wheat beer",
+      "Light, citrusy, soft",
+      "Starters"
+    ],
+    "ab": "A wheat beer in the Belgian style, light and citrusy. Available by the bottle or the bucket.",
+    "a": 1
+  },
+  "CORONA": {
+    "x": [
+      "A light lager",
+      "Light, crisp, easy",
+      "Starters"
+    ],
+    "ab": "Corona is a light lager, crisp and easy. Available by the bottle or in a bucket.",
+    "a": 1
+  },
+  "HEINEKEN": {
+    "x": [
+      "A lager",
+      "Crisp, clean, slightly bitter",
+      "Starters"
+    ],
+    "ab": "Heineken, a lager with a crisp, clean taste and a touch of bitterness. By the bottle or the bucket.",
+    "a": 1
+  },
+  "BUDWEISER MAGNUM": {
+    "x": [
+      "A lager, Magnum edition",
+      "Crisp, light, easy",
+      "Starters"
+    ],
+    "ab": "The Magnum edition of Budweiser, a lager. Crisp and light, by the bottle or the bucket.",
+    "a": 1
+  },
+  "BUDWEISER": {
+    "x": [
+      "A lager",
+      "Crisp, light, easy",
+      "Starters"
+    ],
+    "ab": "Budweiser, a crisp and light lager. Choose a bottle or a bucket.",
+    "a": 1
+  },
+  "KINGFISHER ULTRA": {
+    "x": [
+      "A lager",
+      "Light, crisp, smooth",
+      "Starters"
+    ],
+    "ab": "Kingfisher Ultra is a lager with a light, smooth taste. By the bottle or the bucket.",
+    "a": 1
+  },
+  "KINGFISHER ULTRA MAX": {
+    "x": [
+      "A lager, Max edition",
+      "Crisp, smooth, malty",
+      "Starters"
+    ],
+    "ab": "The Max edition of Kingfisher Ultra, a lager. Crisp and smooth, by the bottle or the bucket.",
+    "a": 1
+  },
+  "KF DRAUGHT": {
+    "x": [
+      "Draught beer from the tap",
+      "Light, crisp, smooth",
+      "Starters"
+    ],
+    "ab": "Kingfisher on draught, poured from the tap. Light, crisp and smooth.",
+    "a": 1
+  },
+  "GEIST (Witty Wit/ James Bond)": {
+    "x": [
+      "Draught: Witty Wit, James Bond",
+      "Light, smooth, varied",
+      "Starters"
+    ],
+    "ab": "Two Geist beers on draught, Witty Wit and James Bond. Ask your server about the style of each.",
+    "a": 1
+  },
+  "RED BULL": {
+    "x": [
+      "A canned energy drink",
+      "Sweet, tangy, fizzy",
+      "Cold"
+    ],
+    "ab": "The canned energy drink, sweet, tangy and fizzy. Served cold."
+  },
+  "FRESH JUICE": {
+    "x": [
+      "Fruit juice, ask for the fruits",
+      "Fruity, sweet, cooling",
+      "Any meal"
+    ],
+    "ab": "Juice made from fruit. Ask your server which fruits are available."
+  },
+  "GINGER ALE": {
+    "x": [
+      "A ginger-flavoured soda",
+      "Gingery, fizzy, gentle",
+      "Plain or mixed"
+    ],
+    "ab": "Ginger soda with a gentle ginger taste and a good fizz. Served plain or as a mixer."
+  },
+  "TONIC WATER": {
+    "x": [
+      "Tonic water",
+      "Fizzy, bittersweet, crisp",
+      "Plain or mixed"
+    ],
+    "ab": "Tonic with a bittersweet edge and plenty of fizz. Served plain or used as a mixer."
+  },
+  "FRESH LIME SODA": {
+    "x": [
+      "Lime and soda",
+      "Tangy, fizzy, bright",
+      "Spicy food"
+    ],
+    "ab": "Lime topped with soda. Tangy and fizzy, a simple glass that goes with spicy food."
+  },
+  "CANNED JUICE": {
+    "x": [
+      "A canned fruit juice",
+      "Fruity, sweet, cold",
+      "Any meal"
+    ],
+    "ab": "A canned fruit juice. Ask your server which flavours are in stock."
+  },
+  "SPRITE": {
+    "x": [
+      "A lemon-lime soda",
+      "Fizzy, citrusy, sweet",
+      "Any meal"
+    ],
+    "ab": "Lemon-lime soda with a fizzy, citrusy taste."
+  },
+  "THUMS UP": {
+    "x": [
+      "A cola",
+      "Bold, fizzy, sharp",
+      "Starters"
+    ],
+    "ab": "Cola with a sharp, bold fizz."
+  },
+  "DIET COKE": {
+    "x": [
+      "A diet cola",
+      "Crisp, fizzy, light",
+      "Any meal"
+    ],
+    "ab": "Diet Coke is a cola in the diet style, crisp and fizzy."
+  },
+  "SODA DECANTER": {
+    "x": [
+      "Plain soda, in a decanter",
+      "Fizzy, plain, clean",
+      "Mixers"
+    ],
+    "ab": "Plain soda water served in a decanter. Fizzy and clean, good on its own or as a mixer."
+  },
+  "BOTTLE WATER": {
+    "x": [
+      "Bottled drinking water",
+      "Plain, clean, simple",
+      "Any meal"
+    ],
+    "ab": "Bottled water for the table. Plain and simple."
+  },
+  "TENDER COCONUT SHAKE": {
+    "x": [
+      "Tender coconut in a shake",
+      "Creamy, cooling, sweet",
+      "Warm days"
+    ],
+    "ab": "Tender coconut blended into a shake. Creamy, cooling and sweet."
+  },
+  "STRAWBERRY SHAKE": {
+    "x": [
+      "Strawberry and milk",
+      "Fruity, creamy, sweet",
+      "Dessert"
+    ],
+    "ab": "A strawberry milkshake. Fruity, creamy and sweet."
+  },
+  "BLACK CURRANT SHAKE": {
+    "x": [
+      "Black currant and milk",
+      "Tangy, creamy, sweet",
+      "Dessert"
+    ],
+    "ab": "Black currant in a milkshake: tangy, creamy and sweet."
+  },
+  "MIX BERRY SMOOTHIE": {
+    "x": [
+      "Mixed berries, blended",
+      "Fruity, tangy, sweet",
+      "Any time"
+    ],
+    "ab": "Mixed berries blended into a smoothie. Fruity and tangy, with a berry sweetness."
+  },
+  "VANILLA LATTE": {
+    "x": [
+      "Espresso, steamed milk, vanilla",
+      "Creamy, sweet, smooth",
+      "Cookies"
+    ],
+    "ab": "A latte with vanilla: espresso and steamed milk, creamy and gently sweet."
+  },
+  "HAZELNUT LATTE": {
+    "x": [
+      "Latte with hazelnut flavour",
+      "Nutty, creamy, smooth",
+      "Cookies"
+    ],
+    "ab": "Hazelnut gives this latte a nutty, rounded flavour. Creamy, with espresso underneath."
+  },
+  "CARAMEL LATTE": {
+    "x": [
+      "Latte with caramel",
+      "Sweet, creamy, rounded",
+      "Brownies"
+    ],
+    "ab": "A latte with caramel, sweet and creamy. Espresso and steamed milk, sweetened."
+  },
+  "VIETNAMESE": {
+    "x": [
+      "Vietnamese-style hot coffee",
+      "Bold, sweet, rich",
+      "Dessert"
+    ],
+    "ab": "Coffee in the Vietnamese style, usually sweetened with condensed milk. Bold and rich."
+  },
+  "Cortado": {
+    "x": [
+      "Espresso cut with warm milk",
+      "Smooth, balanced, coffee-led",
+      "Cookies"
+    ],
+    "ab": "Espresso cut with a little warm milk. Smooth and balanced, with the coffee still in front."
+  },
+  "MACCHIATO": {
+    "x": [
+      "Espresso marked with milk foam",
+      "Bold, smooth, small",
+      "Cookies"
+    ],
+    "ab": "Macchiato means marked: espresso with a dash of milk foam on top. Small and coffee-forward."
+  },
+  "HOT CHOCOLATE": {
+    "x": [
+      "Hot milk and chocolate",
+      "Rich, sweet, comforting",
+      "Cookies"
+    ],
+    "ab": "Chocolate melted into hot milk. Rich and sweet, a warm cup beside a cookie or brownie."
+  },
+  "CLASSIC COLD COFFEE": {
+    "x": [
+      "Cold coffee with milk",
+      "Creamy, sweet, chilled",
+      "Warm days"
+    ],
+    "ab": "A familiar cafe order: cold coffee with milk. Creamy and sweet."
+  },
+  "HAZELNUT & CHOCOLATE FRAPPE": {
+    "x": [
+      "Coffee frappe, hazelnut, chocolate",
+      "Nutty, chocolatey, cold",
+      "Dessert"
+    ],
+    "ab": "A cold frappe with hazelnut and chocolate. Creamy and sweet, with coffee behind the flavours."
+  },
+  "CARAMEL & NUTS FRAPPE": {
+    "x": [
+      "Frappe with caramel and nuts",
+      "Sweet, nutty, cold",
+      "Dessert"
+    ],
+    "ab": "Caramel and nuts in a cold frappe. Sweet and nutty, a dessert-style coffee."
+  },
+  "BISCOFF FRAPPE": {
+    "x": [
+      "Frappe with Biscoff flavour",
+      "Caramelly, sweet, cold",
+      "Cookies"
+    ],
+    "ab": "Frappe with Biscoff, the caramelised spiced biscuit flavour. Sweet, cold and cosy."
+  },
+  "BROWNIE TOASTED NUTS FRAPPE": {
+    "x": [
+      "Frappe, brownie, toasted nuts",
+      "Chocolatey, nutty, cold",
+      "Dessert"
+    ],
+    "ab": "A frappe built around brownie and toasted nuts. Chocolatey and nutty, with a dessert-like sweetness."
+  },
+  "CHOCOLATE FRAPPE": {
+    "x": [
+      "A chocolate frappe",
+      "Chocolatey, creamy, cold",
+      "Dessert"
+    ],
+    "ab": "Chocolate frappe, cold and creamy. One for the chocolate lovers."
+  },
+  "BANANA PEANUT MOCHA": {
+    "x": [
+      "Banana, peanut and mocha",
+      "Chocolatey, nutty, creamy",
+      "Dessert"
+    ],
+    "ab": "A cold mocha with banana and peanut. Chocolatey, nutty and creamy."
+  },
+  "CHOCOLATE MOCHA FRAPPE": {
+    "x": [
+      "Mocha frappe with chocolate",
+      "Chocolatey, coffee-led, cold",
+      "Cookies"
+    ],
+    "ab": "Coffee and chocolate together in a cold, creamy mocha frappe."
+  },
+  "ICED AMERICANO": {
+    "x": [
+      "Espresso over water and ice",
+      "Bold, clean, cold",
+      "Cookies"
+    ],
+    "ab": "Espresso poured over water and ice. Clean, black and bold."
+  },
+  "ICED LATTE": {
+    "x": [
+      "Espresso, cold milk and ice",
+      "Smooth, milky, cold",
+      "Cookies"
+    ],
+    "ab": "Latte served over ice, with espresso and cold milk. Smooth and mellow."
+  },
+  "ICED MOCHA": {
+    "x": [
+      "Espresso, milk, chocolate, ice",
+      "Chocolatey, smooth, cold",
+      "Dessert"
+    ],
+    "ab": "A mocha over ice: coffee and chocolate with milk. Smooth, cold and chocolatey."
+  },
+  "ICED HAZELNUT": {
+    "x": [
+      "Iced coffee with hazelnut",
+      "Nutty, sweet, cold",
+      "Cookies"
+    ],
+    "ab": "Hazelnut flavour in an iced coffee. Nutty, smooth and cold."
+  },
+  "ICED VIETNAMESE": {
+    "x": [
+      "Iced Vietnamese-style coffee",
+      "Bold, sweet, cold",
+      "Dessert"
+    ],
+    "ab": "Vietnamese-style coffee over ice, usually with condensed milk. Bold, sweet and cold."
+  },
+  "CHAI": {
+    "x": [
+      "Tea simmered with milk",
+      "Milky, warm, comforting",
+      "Biscuits"
+    ],
+    "ab": "Chai, tea with milk, an everyday Indian cup. Warm and milky."
+  },
+  "GINGER HONEY TEA": {
+    "x": [
+      "Tea with ginger and honey",
+      "Gingery, sweet, warm",
+      "Cookies"
+    ],
+    "ab": "Tea with ginger and honey. Gingery and gently sweet."
+  },
+  "GREEN TEA": {
+    "x": [
+      "Green tea",
+      "Light, grassy, clean",
+      "Plain or with a snack"
+    ],
+    "ab": "Green tea, light and clean on the palate with a grassy note."
+  },
+  "ASSAM BLACK TEA": {
+    "x": [
+      "Assam black tea",
+      "Malty, deep, brisk",
+      "Biscuits"
+    ],
+    "ab": "Black tea from Assam, the region in the name. Malty and brisk, good with a biscuit."
+  },
+  "LEMON TEA": {
+    "x": [
+      "Tea with lemon",
+      "Tangy, light, warm",
+      "Biscuits"
+    ],
+    "ab": "Lemon in tea: tangy and light, a warm cup without milk."
+  },
+  "MASALA TEA": {
+    "x": [
+      "Tea with masala spices",
+      "Spiced, warm, aromatic",
+      "Biscuits"
+    ],
+    "ab": "Tea with masala spices. Aromatic and warming."
+  },
+  "GOLD MILK": {
+    "x": [
+      "A warm golden milk drink",
+      "Warm, milky, mellow",
+      "Evening"
+    ],
+    "ab": "A warm milk drink in the golden milk style. Ask your server what spices go in."
+  },
+  "SOFT DRINK": {
+    "x": [
+      "A fizzy soft drink",
+      "Fizzy, sweet, cold",
+      "Any meal"
+    ],
+    "ab": "A fizzy soft drink. Ask your server which ones are available."
+  },
+  "WATER BOTTLE": {
+    "x": [
+      "A bottle of drinking water",
+      "Plain, clean, simple",
+      "Any meal"
+    ],
+    "ab": "A bottle of drinking water, simply served."
+  },
+  "JABILI": {
+    "x": [
+      "Pineapple, coconut, lemon, triple sec",
+      "Tropical, tangy, smooth",
+      "Evening sip"
+    ],
+    "ab": "Pineapple, coconut and lemon with triple sec for a tropical, tangy taste. Smooth, bright and made for evenings."
+  },
+  "MONAGADU": {
+    "x": [
+      "Whisky, peach, bitters",
+      "Smooth, fruity",
+      "Slow sipping"
+    ],
+    "ab": "Whisky with peach syrup and bitters over sweet-and-sour. Smooth and fruity, made for slow sipping.",
+    "a": 1
+  },
+  "JAI BALAYA": {
+    "x": [
+      "Gin, watermelon, basil, passionfruit",
+      "Fruity, herbal, bright",
+      "Warm evenings"
+    ],
+    "ab": "Gin with watermelon chunks, basil and passionfruit syrup. Fruity, herbal and bright, a lovely drink for warm evenings.",
+    "a": 1
+  },
+  "3 IDIOTS": {
+    "x": [
+      "White rum and malai coconut water",
+      "Creamy, tropical, cooling",
+      "Seafood starters"
+    ],
+    "ab": "White rum with malai coconut water, garnished with a little white umbrella. Creamy, tropical and cooling.",
+    "a": 1
+  },
+  "RAAJASAM": {
+    "x": [
+      "Whisky with orange, cinnamon, rosemary",
+      "Warm, spiced, aromatic",
+      "Slow sipping"
+    ],
+    "ab": "Whisky infused with orange, cinnamon and rosemary. Warm, spiced and aromatic, a drink to sip slowly.",
+    "a": 1
+  },
+  "BEER RAIGNI": {
+    "x": [
+      "A beer-based drink",
+      "Light, bubbly, refreshing",
+      "Wings"
+    ],
+    "ab": "A beer-based drink, light, bubbly and refreshing. A natural match for wings and fried starters.",
+    "a": 1
+  },
+  "MAMIDI MAYA": {
+    "x": [
+      "Raw mango and gin with lemon-lime soda",
+      "Tangy, sparkling, summery",
+      "Chaat, starters"
+    ],
+    "ab": "Mamidi is mango in Telugu. Raw mango and gin with a lemon-lime soda top-up make a tangy, sparkling summer drink. Good with chaat and starters.",
+    "a": 1
+  },
+  "CARAMEL & PEANUT BUTTER SHAKE": {
+    "x": [
+      "Caramel and peanut butter in cold milk",
+      "Sweet, salty, nutty",
+      "Dessert"
+    ],
+    "ab": "Sweet caramel and salty peanut butter in cold milk. A sweet-salty-nutty combination that is hard to stop sipping."
+  }
+}
