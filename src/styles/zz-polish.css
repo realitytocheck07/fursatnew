@@ -25,3 +25,13 @@ html body:has(.sf-footer):not(.zz-a):not(.zz-b){padding-bottom:0!important}
 /* POLISH-4A pass 2 */
 /* headings: balanced wrapping stops one-word last lines (Cafe "Good Food. Great Company.", long Menu H1). Home hero headline is left alone. */
 :where(h1,h2,h3):not(.fxhero *){text-wrap:balance}
+
+/* POLISH-4B: press feedback + one tap target (transform only, 120 ms, arrival curve) */
+/* these controls had no :active at all (header menu button, Reserve-page mode tabs, ghost buttons, Party option rows, Banquet "call back" link, gallery dots/segments). `html body` lifts them over component-scoped rules. */
+html body .sh-burger,html body .pb-row-b,html body .pb-alt,html body .pc-dot,html body .ch-seg{transition:transform 120ms cubic-bezier(.16,1,.3,1)}
+html body .rs-mode{transition:color .15s ease,transform 120ms cubic-bezier(.16,1,.3,1)}
+html body .sh-burger:active,html body .rs-mode:active,html body .fk-btn--ghost:active,html body .pb-alt:active,html body .pc-dot:active,html body .ch-seg:active{transform:scale(.97)}
+/* wide full-row buttons shrink less so the edge does not visibly jump */
+html body .pb-row-b:active{transform:scale(.985)}
+/* Banquet guest count: the centre of the stepper was a 202x27 borderless input beside 48px buttons; make the whole cell a 48px tap target (no visible change: it has no border or fill) */
+.pb-step.fk-f-step input{min-height:48px}
