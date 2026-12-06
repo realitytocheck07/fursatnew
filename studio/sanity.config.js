@@ -13,7 +13,7 @@ const { projectId, dataset } = readEnv({
 })
 
 // The settings documents exist once: it can be edited and published, never created again, duplicated or deleted.
-const SINGLETONS = ['homeNews', 'tableOffer']
+const SINGLETONS = ['homeNews', 'tableOffer', 'elephantCoupon']
 const SETTINGS_ACTIONS = ['publish', 'discardChanges', 'restore']
 
 export default defineConfig({

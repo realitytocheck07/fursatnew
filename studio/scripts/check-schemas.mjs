@@ -79,6 +79,10 @@ const cases = [
   ['Bad: usual discount 12.5', 'tableOffer', { defaultDiscount: 12.5 }, 'whole number from 0 to 100'],
   ['Bad: time discount 150', 'tableOffer', { defaultDiscount: 10, slotOverrides: [{ time: '8 PM', discount: 150 }] }, 'whole number from 0 to 100'],
   ['Bad: time not on the list', 'tableOffer', { defaultDiscount: 10, slotOverrides: [{ time: '3 AM', discount: 10 }] }, 'not a table time'],
+  ['Good: elephant coupon off by default', 'elephantCoupon', { enabled: false }, null],
+  ['Good: elephant coupon with a prize', 'elephantCoupon', { enabled: true, foodPrizes: [{ text: 'A prize typed by the client', weight: 10 }], validDays: 7, termsText: 'Terms typed by the client.' }, null],
+  ['Bad: elephant prize weight 25', 'elephantCoupon', { foodPrizes: [{ text: 'x', weight: 25 }] }, 'from 1 to 20'],
+  ['Bad: elephant valid days 31', 'elephantCoupon', { validDays: 31 }, 'from 1 to 30'],
   ['Bad: same time twice', 'tableOffer', { defaultDiscount: 10, slotOverrides: [{ time: '8 PM', discount: 10 }, { time: '8 PM', discount: 20 }] }, 'appears twice'],
   ['Bad: last day before first day', 'tableOffer', { defaultDiscount: 10, dateRules: [{ fromDate: '2026-12-26', toDate: '2026-12-24', discount: 20 }] }, 'same day as First day, or later'],
   ['Bad: special date without a first day', 'tableOffer', { defaultDiscount: 10, dateRules: [{ toDate: '2026-12-24', discount: 20 }] }, 'Choose the first day'],
@@ -155,7 +159,7 @@ for (const t of schemaTypes) {
     for (const n of f.fields || []) structure.push([`Help text on ${t.name}.${f.name}.${n.name}`, Boolean(n.description)])
   }
 }
-structure.push(['Schemas are announcement + homeNews + tableOffer', schemaTypes.map((t) => t.name).join(',') === 'announcement,homeNews,tableOffer'])
+structure.push(['Schemas are announcement + homeNews + tableOffer + elephantCoupon', schemaTypes.map((t) => t.name).join(',') === 'announcement,homeNews,tableOffer,elephantCoupon'])
 
 // --- desk structure: table offer and settings on top, then Active, Scheduled, Ended ---
 const { deskStructure, FILTERS } = await import('../structure/index.js')
@@ -170,7 +174,7 @@ const fakeS = new Proxy({}, {
 })
 const deskItems = deskStructure(fakeS).items
 const deskOrder = deskItems.map((i) => (i.divider ? '---' : i.t)).join(' | ')
-structure.push([`Desk order is: ${deskOrder}`, deskOrder === "Table offer | --- | What's new settings | --- | Active now | Scheduled | Ended | --- | All cards"])
+structure.push([`Desk order is: ${deskOrder}`, deskOrder === "Table offer | Elephant coupon | --- | What's new settings | --- | Active now | Scheduled | Ended | --- | All cards"])
 structure.push(['Desk filters use start/end dates', FILTERS.active.includes('startAt <= now()') && FILTERS.scheduled.includes('startAt > now()') && FILTERS.ended.includes('endAt <= now()')])
 
 let pass = 0, fail = 0

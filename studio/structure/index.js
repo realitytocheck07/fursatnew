@@ -1,4 +1,4 @@
-import { CheckmarkCircleIcon, ClockIcon, CogIcon, DocumentsIcon, PlayIcon, TagIcon } from '@sanity/icons'
+import { CheckmarkCircleIcon, ClockIcon, CogIcon, DocumentsIcon, PlayIcon, StarIcon, TagIcon } from '@sanity/icons'
 import CardPreview from '../components/CardPreview.js'
 
 const TYPE = '_type == "announcement"'
@@ -42,6 +42,11 @@ export const deskStructure = (S) =>
         .id('tableOffer')
         .icon(TagIcon)
         .child(S.document().schemaType('tableOffer').documentId('tableOffer').title('Table offer')),
+      S.listItem()
+        .title('Elephant coupon')
+        .id('elephantCoupon')
+        .icon(StarIcon)
+        .child(S.document().schemaType('elephantCoupon').documentId('elephantCoupon').title('Elephant coupon')),
       S.divider(),
       S.listItem()
         .title("What's new settings")

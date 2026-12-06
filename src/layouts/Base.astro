@@ -167,7 +167,9 @@ const faqLd = faq && faq.length
   ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })
   : '';
 import { getOfferOnce, offerJson } from '../lib/cms/offer.ts';
+import { getCouponOnce, couponJson } from '../lib/cms/coupon.ts';
 const offerData = offerJson((await getOfferOnce()).offer);
+const couponData = couponJson((await getCouponOnce()).coupon);   // null while the client has not switched the elephant coupon on and added prizes
 ---
 <!doctype html>
 <html lang="en">
@@ -214,6 +216,7 @@ const offerData = offerJson((await getOfferOnce()).offer);
 {faqLd && <script type="application/ld+json" is:inline set:html={faqLd}></script>}
 <script is:inline define:vars={{ fkForms: site.forms }}>window.__FK_FORMS = fkForms;</script>
 <script type="application/json" id="fz-offer" is:inline set:html={offerData}></script>
+<script type="application/json" id="fz-coupon" is:inline set:html={couponData}></script>
 <script>
   // One resolver for every offer number on the page: src/scripts/offer.ts. Data = the JSON above (built from Sanity, else slots.json).
   import { readEmbedded, discountFor, offerLine, istToday } from '../scripts/offer.ts';
