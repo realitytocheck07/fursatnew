@@ -12,11 +12,11 @@ ibox.style.background="#0e0a07";icard.style.willChange="opacity";   /* the dark 
 function bez(x1,y1,x2,y2){function X(t){return 3*(1-t)*(1-t)*t*x1+3*(1-t)*t*t*x2+t*t*t}function Y(t){return 3*(1-t)*(1-t)*t*y1+3*(1-t)*t*t*y2+t*t*t}return function(t){t=cl(t,0,1);var lo=0,hi=1,m,i;for(i=0;i<14;i++){m=(lo+hi)/2;X(m)<t?lo=m:hi=m}return Y((lo+hi)/2)}}
 var ez=bez(.7,0,.15,1),eo=bez(.6,0,.2,1);
 /* LOGO -> GLASSES: the logo flies in one arc onto the logo reflected in the lens (accelerate, then settle: cubic-bezier .7,0,.15,1), the lens holds one beat, then the picture pushes in on the lens (scale 1.3) and dissolves onto the hero (opacity, ease .6,0,.2,1). Only transform and opacity change per frame. */
-function frame(p){var vw=VW,vh=VH,s=Math.max(vw/700,vh/875),ox=cl(vw*.5-497.6*s,vw-700*s,0),oy=cl(vh*.42-321.6*s,vh-875*s,0),X=ox+497.6*s,Y=oy+321.6*s,r0=32*s,d=2*r0,
+function frame(p){var vw=VW,vh=VH,s=Math.max(vw/700,vh*.74/875),ox=cl(vw*.5-497.6*s,Math.min(0,vw-700*s),Math.max(0,vw-700*s)),oy=cl(vh*.42-321.6*s,Math.min(0,vh-875*s),Math.max(0,vh-875*s)),X=ox+497.6*s,Y=oy+321.6*s,r0=32*s,d=2*r0,
  S=Math.min(vw*.6,vh*.46,300,512/Math.min(devicePixelRatio||1,3)),sx=vw/2,sy=vh*.42,a=ez((p-.08)/.36),b=eo((p-.5)/.5),z=1+.3*b,
  cxp=sx-vw*.16,cyp=sy-vh*.2,u=1-a,cx=u*u*sx+2*u*a*cxp+a*a*X,cy=u*u*sy+2*u*a*cyp+a*a*Y,k=(d/S-1)*a+1;
  if(Sz!==S){Sz=S;lgo.style.width=lgo.style.height=S+"px"}
- if(OP!==ox+","+oy){OP=ox+","+oy;icard.style.objectPosition=ox.toFixed(1)+"px "+oy.toFixed(1)+"px"}   /* the crop follows the lens, so the lens is never cut off on a tall phone */
+ if(OP!==ox+","+oy+","+s){OP=ox+","+oy+","+s;var st=icard.style;st.position="absolute";st.objectFit="fill";st.width=(700*s).toFixed(1)+"px";st.height=(875*s).toFixed(1)+"px";st.left=ox.toFixed(1)+"px";st.top=oy.toFixed(1)+"px";st.webkitMaskImage=st.maskImage=875*s<vh-1?"linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)":"none"}   /* phones: show more of the picture (less zoom); the crop follows the lens, spare top/bottom fades into the dark plate */
  icard.style.opacity=(.42+.58*a).toFixed(3);
  lgo.style.transform="translate3d("+(cx-S/2).toFixed(1)+"px,"+(cy-S/2).toFixed(1)+"px,0) scale("+(k*(1+.35*b)).toFixed(4)+")";
  lgo.style.opacity=(1-eo(b*1.7)).toFixed(2);
