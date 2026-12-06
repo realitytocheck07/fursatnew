@@ -1,0 +1,219 @@
+---
+// Feed me: the panel behind the Fursat elephant badge (AskFab). A <dialog> (bottom sheet on phones, card at the bottom-left on desktop): Escape closes, focus returns to the badge.
+// Two big chips, Food and Drink: tap one, or drag it onto the elephant (pointer events; the tap is the alternative). The item flies to the mouth, eat / sip pose with a chew bounce,
+// cheer pose + dance, back to idle. One feeding of each kind per guest per day (localStorage, optional). After a feeding: the coupon ticket IF the client switched it on in Sanity
+// and that kind has prizes (#fz-coupon, logic in src/lib/cms/coupon.ts); otherwise only a thank-you line and two buttons. No offer text exists in this file.
+// Music vibe: a fixed BPM drives a head-bob and the equalizer bars (no audio analysis). If `track` is set and the file loads, it plays quietly from the tap that opened the panel,
+// with a mute button; never without a tap. Empty `track` or a missing file = silent vibes.
+import site from '../data/site.json';
+const track = '';   // the owner's file (<= 400 KB), e.g. '/assets/ele/stage-music.mp3'. Empty = no music and no mute button.
+const BPM = 100;
+const wa = site.whatsapp;
+---
+<dialog class="fm" id="fm" aria-labelledby="fm-h" data-wa={wa} data-track={track || undefined} data-bpm={BPM}>
+  <div class="fm-top">
+    <h2 id="fm-h">Feed the Fursat elephant</h2>
+    <button type="button" class="fm-mute" aria-label="Mute music" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="fm-on" d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="fm-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="fm-off" d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="fm-off" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" class="fm-x" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="fm-stage" aria-hidden="true">
+    <span class="fm-ele">
+      <img class="on" data-p="idle" src="/assets/ask/badge-idle-480.webp" alt="" width="148" height="148" />
+      <img data-p="sip" alt="" width="148" height="148" />
+      <img data-p="eat" alt="" width="148" height="148" />
+      <img data-p="cheer" alt="" width="148" height="148" />
+    </span>
+    <span class="fm-eq"><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+  <p class="fm-line" role="status" aria-live="polite">Hungry! Feed me?</p>
+  <div class="fm-res" hidden></div>
+  <div class="fm-chips">
+    <button type="button" class="fm-chip" data-kind="food" autofocus>
+      <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M6 24h36a18 18 0 0 1-36 0z" fill="#f3c56b" stroke="#13301d" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 40h20" stroke="#13301d" stroke-width="2.2" stroke-linecap="round"/><path d="M16 17c0-3 3-3 3-6M24 17c0-3 3-3 3-6M32 17c0-3 3-3 3-6" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/><circle cx="17" cy="28" r="1.6" fill="#13301d"/><circle cx="25" cy="31" r="1.6" fill="#13301d"/><circle cx="32" cy="28" r="1.6" fill="#13301d"/></svg>
+      <span class="fm-k">Food</span>
+    </button>
+    <button type="button" class="fm-chip" data-kind="drink">
+      <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M8 10h32L24 28z" fill="#f4a6a0" stroke="#13301d" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 28v12M15 40h18" stroke="#13301d" stroke-width="2.2" stroke-linecap="round"/><path d="M30 4l-5 12" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/><path d="M13 14h22" stroke="#fff8e8" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="fm-k">Drink</span>
+    </button>
+  </div>
+  <p class="fm-hint">Tap one, or drag it onto the elephant.</p>
+</dialog>
+<script>
+  import { cleanCoupon, resolveCoupon, feedLog, claimLink } from '../lib/cms/coupon.ts';
+  import type { Kind, Ticket } from '../lib/cms/coupon.ts';
+  const d = document.getElementById('fm') as HTMLDialogElement | null;
+  if (d) {
+    const q = <T extends Element>(s: string) => d.querySelector(s) as T;
+    const root = document.querySelector('.afab') as HTMLElement | null, badge = document.querySelector('.afab-btn') as HTMLElement | null;
+    const stage = q<HTMLElement>('.fm-ele'), line = q<HTMLElement>('.fm-line'), res = q<HTMLElement>('.fm-res'), mute = q<HTMLButtonElement>('.fm-mute'), eq = [...d.querySelectorAll('.fm-eq i')] as HTMLElement[];
+    const chips = [...d.querySelectorAll('.fm-chip')] as HTMLButtonElement[], imgs: Record<string, HTMLImageElement> = {};
+    d.querySelectorAll('.fm-ele img').forEach((i) => { imgs[(i as HTMLElement).dataset.p as string] = i as HTMLImageElement; });
+    const BPM = Number(d.dataset.bpm) || 100, beat = 60000 / BPM, track = d.dataset.track || '';
+    const OUT = 'cubic-bezier(.19,1,.22,1)', SP = 'cubic-bezier(.34,1.56,.64,1)';
+    let coupon: any = null; try { const t = document.getElementById('fz-coupon')?.textContent; coupon = t ? cleanCoupon(JSON.parse(t)) : null; } catch { coupon = null; }
+    const log = feedLog(() => localStorage);
+    let busy = false, shown = 'idle', want = 'idle', au: HTMLAudioElement | null = null, bobA: Animation | null = null, eqT = 0, fade = 0, muted = false, opener: HTMLElement | null = null;
+    try { muted = sessionStorage.getItem('fk_ele_mute') === '1'; } catch { /* storage unavailable */ }
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const el = (tag: string, cls: string, text?: string) => { const e = document.createElement(tag); e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+    const say = (t: string) => { line.textContent = t; };
+
+    // ---- poses: opacity cross-fade between the stacked images, swapped once the file is ready ----
+    const loaded: Record<string, Promise<void>> = {};
+    const load = (n: string) => loaded[n] || (loaded[n] = new Promise((r) => { const i = imgs[n]; if (!i.getAttribute('src')) i.src = `/assets/ask/badge-${n}-480.webp`; if (i.complete && i.naturalWidth) r(); else i.onload = i.onerror = () => r(); }));
+    const pose = (n: string) => { want = n; return load(n).then(() => { if (want !== n || shown === n) return; imgs[shown].classList.remove('on'); imgs[n].classList.add('on'); shown = n; }); };
+
+    // ---- music vibe: a head-bob + equalizer at a fixed BPM; the track (if any) starts inside the opening tap ----
+    const setBars = () => { const t = Date.now() / beat; eq.forEach((b, k) => b.style.setProperty('--h', String(.25 + .75 * Math.abs(Math.sin(t * 1.5707 + k * 1.3))))); };
+    const vibeOn = () => {
+      if (!bobA) bobA = stage.animate([{ translate: '0 0' }, { translate: '0 -4px', offset: .5 }, { translate: '0 0' }], { duration: beat, iterations: Infinity, easing: 'ease-in-out' });
+      if (!eqT) { setBars(); eqT = window.setInterval(setBars, beat / 2); } d.classList.add('vibe');
+    };
+    const vibeOff = () => { if (bobA) { bobA.cancel(); bobA = null; } clearInterval(eqT); eqT = 0; d.classList.remove('vibe'); };
+    const startMusic = () => {
+      if (!track || au) return;
+      const a = new Audio(track); a.loop = true; a.volume = 0; au = a; mute.hidden = false; syncMute();
+      a.addEventListener('error', () => { au = null; mute.hidden = true; });   // the file is missing: silent vibes
+      if (!muted) a.play().then(() => { fadeTo(.25); }).catch(() => { /* blocked or missing: stay silent */ });
+    };
+    const fadeTo = (v: number, done?: () => void) => {
+      clearInterval(fade); if (!au) return; const a = au;
+      fade = window.setInterval(() => { const n = a.volume + (v > a.volume ? .03 : -.03); if (Math.abs(n - v) < .035) { a.volume = Math.max(0, v); clearInterval(fade); if (done) done(); } else a.volume = Math.max(0, Math.min(1, n)); }, 40);
+    };
+    const stopMusic = () => { if (!au) return; const a = au; au = null; clearInterval(fade); const iv = window.setInterval(() => { if (a.volume > .04) a.volume = Math.max(0, a.volume - .04); else { clearInterval(iv); a.pause(); } }, 40); setTimeout(() => { clearInterval(iv); a.pause(); }, 900); };
+    const syncMute = () => { mute.setAttribute('aria-pressed', String(muted)); mute.setAttribute('aria-label', muted ? 'Unmute music' : 'Mute music'); mute.classList.toggle('is-off', muted); };
+    mute.addEventListener('click', () => {
+      muted = !muted; try { sessionStorage.setItem('fk_ele_mute', muted ? '1' : '0'); } catch { /* storage unavailable */ } syncMute();
+      if (!au) return; if (muted) fadeTo(0, () => au && au.pause()); else au.play().then(() => fadeTo(.25)).catch(() => {});
+    });
+
+    // ---- open / close ----
+    const open = () => {
+      if (d.open) return; opener = badge; busy = false; res.hidden = true; res.textContent = ''; say('Hungry! Feed me?'); pose('idle'); ['sip', 'eat', 'cheer'].forEach(load);
+      refresh(); d.showModal(); vibeOn(); startMusic();
+      d.animate([{ opacity: 0, transform: 'translateY(24px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: OUT });
+    };
+    const closed = () => {
+      vibeOff(); stopMusic(); busy = false;
+      document.dispatchEvent(new CustomEvent('fk-feed-closed'));
+      let n = 0; const iv = setInterval(() => { if (opener) opener.focus({ preventScroll: true }); if (document.activeElement === opener || ++n > 20) clearInterval(iv); }, 60);   // the badge comes back from hiding within a moment
+    };
+    d.addEventListener('close', closed);
+    q<HTMLElement>('.fm-x').addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });   // a tap on the dim area
+    document.addEventListener('fursat:feed-open', open);
+    document.addEventListener('visibilitychange', () => { if (document.hidden && d.open) { if (au) au.pause(); } else if (!document.hidden && d.open && au && !muted) au.play().catch(() => {}); });
+    addEventListener('pagehide', () => { if (au) au.pause(); });
+
+    // ---- the day's feedings ----
+    const refresh = () => chips.forEach((c) => { const done = log.done(c.dataset.kind as Kind, new Date()); c.classList.toggle('is-done', done); c.setAttribute('aria-label', (c.dataset.kind === 'food' ? 'Food' : 'Drink') + (done ? ', fed today' : '')); });
+    const ticketView = (t: Ticket) => {
+      const w = el('div', 'fm-ticket'); w.setAttribute('role', 'group'); w.setAttribute('aria-label', 'Your ticket');
+      w.append(el('p', 'fm-prize', t.prize), el('p', 'fm-code', t.code), el('p', 'fm-until', 'Valid until ' + t.until));
+      if (t.note) w.append(el('p', 'fm-note', t.note));
+      if (t.terms) w.append(el('p', 'fm-terms', t.terms));
+      const row = el('div', 'fm-btns'), cp = el('button', 'fm-btn', 'Copy code') as HTMLButtonElement; cp.type = 'button';
+      cp.addEventListener('click', () => {
+        const ok = () => { cp.textContent = 'Copied'; setTimeout(() => { cp.textContent = 'Copy code'; }, 1800); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.code).then(ok).catch(() => {});
+        else { const r = document.createRange(); r.selectNodeContents(w.querySelector('.fm-code') as Node); const s = getSelection(); s?.removeAllRanges(); s?.addRange(r); try { document.execCommand('copy'); ok(); } catch { /* nothing to do */ } }
+      });
+      const wl = el('a', 'fm-btn fm-gold', 'Claim on WhatsApp') as HTMLAnchorElement; wl.href = claimLink(d.dataset.wa || '', t); wl.target = '_blank'; wl.rel = 'noopener';
+      row.append(cp, wl); w.append(row); return w;
+    };
+    const thanksView = () => {
+      const w = el('div', 'fm-thanks'), row = el('div', 'fm-btns'), ask = el('a', 'fm-btn fm-gold', 'Ask Fursat') as HTMLAnchorElement, rs = el('a', 'fm-btn', 'Reserve') as HTMLAnchorElement;
+      ask.href = root?.dataset.href || '/ask'; rs.href = '/reserve';
+      w.append(el('p', 'fm-prize', 'Thank you, that was lovely!')); row.append(ask, rs); w.append(row); return w;
+    };
+    const showRes = (n: Node) => { res.textContent = ''; res.append(n); res.hidden = false; };
+
+    // ---- the feeding: fly to the mouth, eat / sip with a chew bounce, cheer + dance, idle ----
+    const mouth = () => { const r = stage.getBoundingClientRect(); return [r.left + r.width * .3, r.top + r.height * .6]; };
+    const fly = async (kind: string, x: number, y: number) => {
+      const src = d.querySelector(`.fm-chip[data-kind="${kind}"] svg`) as SVGElement, g = src.cloneNode(true) as SVGElement, [mx, my] = mouth();
+      g.classList.add('fm-fly'); g.style.left = x - 22 + 'px'; g.style.top = y - 22 + 'px'; d.append(g);
+      const dx = mx - x, dy = my - y;
+      await g.animate([{ transform: 'translate(0,0) scale(1.2)' }, { transform: `translate(${dx * .5}px,${dy * .5 - 50}px) scale(1) rotate(-12deg)`, offset: .5 }, { transform: `translate(${dx}px,${dy}px) scale(.5)`, opacity: .9 }], { duration: 520, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }).finished.catch(() => {});
+      g.remove();
+    };
+    const feed = async (kind: Kind, x: number, y: number) => {
+      if (busy) return; const now = new Date(), prev = log.get(kind, now);
+      if (prev) { say('I am full for now. Come back tomorrow!'); if (prev.t) showRes(ticketView(prev.t)); return; }
+      busy = true; chips.forEach((c) => { c.disabled = true; }); res.hidden = true;
+      const ticket = resolveCoupon(coupon, kind);
+      await fly(kind, x, y);
+      pose(kind === 'food' ? 'eat' : 'sip'); say(kind === 'food' ? 'Mmm, so tasty!' : 'Ahh, so refreshing!');
+      await stage.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.06,.94)', offset: .2 }, { transform: 'scale(.97,1.04)', offset: .4 }, { transform: 'scale(1.05,.95)', offset: .6 }, { transform: 'scale(1,1)' }], { duration: 900, easing: 'ease-in-out', transformOrigin: '50% 100%' } as any).finished.catch(() => {});
+      log.set(kind, now, ticket); refresh();
+      pose('cheer'); say('Thank you!');
+      await stage.animate([{ transform: 'translateY(0) rotate(0deg)' }, { transform: 'translateY(-14px) rotate(-6deg) scale(.97,1.05)', offset: .25 }, { transform: 'translateY(0) rotate(0deg) scale(1.05,.95)', offset: .5 }, { transform: 'translateY(-14px) rotate(6deg) scale(.97,1.05)', offset: .75 }, { transform: 'translateY(0) rotate(0deg)' }], { duration: 500, iterations: 4, transformOrigin: '50% 100%' } as any).finished.catch(() => {});
+      pose('idle'); say(ticket ? 'A little something for you!' : 'Full and happy!');
+      showRes(ticket ? ticketView(ticket) : thanksView());
+      busy = false; chips.forEach((c) => { c.disabled = false; });
+    };
+
+    // ---- chips: tap = feed; drag onto the elephant = feed (pointer events). A drag that ends elsewhere does nothing. ----
+    chips.forEach((c) => {
+      let sx = 0, sy = 0, ghost: HTMLElement | null = null, drag = false, id = -1;
+      const over = (x: number, y: number) => { const r = stage.getBoundingClientRect(); return x > r.left - 24 && x < r.right + 24 && y > r.top - 24 && y < r.bottom + 24; };
+      c.addEventListener('pointerdown', (e) => { if (busy || c.disabled) return; sx = e.clientX; sy = e.clientY; drag = false; id = e.pointerId; try { c.setPointerCapture(id); } catch { /* ignore */ } });
+      c.addEventListener('pointermove', (e) => {
+        if (id !== e.pointerId) return;
+        if (!drag && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) { drag = true; ghost = c.querySelector('svg')!.cloneNode(true) as unknown as HTMLElement; ghost.classList.add('fm-fly'); d.append(ghost); }
+        if (drag && ghost) { ghost.style.left = e.clientX - 22 + 'px'; ghost.style.top = e.clientY - 22 + 'px'; stage.classList.toggle('is-target', over(e.clientX, e.clientY)); }
+      });
+      const end = (e: PointerEvent, cancel: boolean) => {
+        if (id !== e.pointerId) return; id = -1; stage.classList.remove('is-target');
+        if (drag) { ghost?.remove(); ghost = null; drag = false; if (!cancel && over(e.clientX, e.clientY)) { drop = 1; feed(c.dataset.kind as Kind, e.clientX, e.clientY); } else drop = 1; }
+      };
+      let drop = 0;
+      c.addEventListener('pointerup', (e) => end(e, false)); c.addEventListener('pointercancel', (e) => end(e, true));
+      c.addEventListener('click', () => { if (drop) { drop = 0; return; } const r = c.getBoundingClientRect(); feed(c.dataset.kind as Kind, r.left + r.width / 2, r.top + r.height / 2); });   // tap, Enter or Space
+    });
+  }
+</script>
+<style is:global>
+.fm { --out: cubic-bezier(.19,1,.22,1); box-sizing: border-box; margin: 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); border: 0; color: #13301d; background: #fff8e8; font: 500 .95rem/1.35 Rupee,Poppins, system-ui, sans-serif; overflow: auto; overscroll-behavior: contain;
+  position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 92dvh; border-radius: 22px 22px 0 0; box-shadow: 0 -12px 40px -12px rgb(10 30 18 / .5), inset 0 0 0 1px rgb(243 197 107 / .7); }
+.fm::backdrop { background: rgb(10 30 18 / .42); }
+@media (min-width: 768px) { .fm { inset: auto auto 24px 30px; width: 360px; max-height: calc(100dvh - 48px); border-radius: 22px; padding-bottom: 18px; } .fm::backdrop { background: rgb(10 30 18 / .18); } }
+.fm-top { display: flex; align-items: center; gap: 4px; }
+.fm h2 { flex: 1; margin: 0; font: 700 1.05rem/1.2 Rupee,Poppins, system-ui, sans-serif; }
+.fm-x, .fm-mute { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #f6e4c9; color: #13301d; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fm-mute[hidden] { display: none; }
+.fm-mute .fm-off, .fm-mute.is-off .fm-on { display: none; }
+.fm-mute.is-off .fm-off { display: inline; }
+.fm-x:focus-visible, .fm-mute:focus-visible, .fm-chip:focus-visible, .fm-btn:focus-visible { outline: 3px solid #13301d; outline-offset: 2px; }
+.fm-stage { position: relative; display: grid; place-items: center; height: 168px; margin: 4px 0 2px; }
+.fm-ele { position: relative; display: block; width: 148px; height: 148px; border: 4px solid #f3c56b; border-radius: 50%; overflow: hidden; background: #f6e4c9; box-sizing: border-box; box-shadow: 0 0 0 1px #13301d, 0 12px 24px -12px rgb(10 30 18 / .7); transform-origin: 50% 100%; }
+.fm-ele img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 160ms ease-out; pointer-events: none; }
+.fm-ele img.on { opacity: 1; }
+.fm-ele.is-target { box-shadow: 0 0 0 1px #13301d, 0 0 0 7px rgb(243 197 107 / .85); }
+.fm-eq { position: absolute; left: 50%; bottom: 4px; display: flex; gap: 4px; align-items: flex-end; height: 22px; translate: 70px 0; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.fm.vibe .fm-eq { opacity: 1; }
+.fm-eq i { display: block; width: 5px; height: 22px; border-radius: 2px; background: linear-gradient(#fffaf0, #f3c56b); box-shadow: 0 0 0 1px #13301d; transform-origin: 50% 100%; transform: scaleY(var(--h, .3)); transition: transform 180ms ease-out; }
+.fm-line { margin: 0 0 10px; min-height: 1.4em; text-align: center; font-weight: 700; }
+.fm-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fm-chip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 92px; padding: 10px; border: 0; border-radius: 18px; background: #f6e4c9; color: #13301d; font: 700 1rem/1 Rupee,Poppins, system-ui, sans-serif; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; box-shadow: inset 0 0 0 2px #f3c56b; }
+.fm-chip:active { scale: .97; }
+.fm-chip.is-done, .fm-chip:disabled { opacity: .55; }
+.fm-hint { margin: 10px 0 0; text-align: center; font-size: .8rem; color: #4d5a4c; }
+.fm-res { margin: 0 0 12px; }
+.fm-ticket, .fm-thanks { padding: 14px; border-radius: 16px; background: #fff; text-align: center; box-shadow: inset 0 0 0 2px #f3c56b; }
+.fm-ticket { border-style: dashed; }
+.fm p { margin: 0; }
+.fm-prize { font: 700 1.1rem/1.3 Rupee,Poppins, system-ui, sans-serif; }
+.fm-code { margin: 8px 0 4px; font: 700 1.5rem/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; user-select: all; -webkit-user-select: all; }
+.fm-until { font-weight: 600; }
+.fm-note, .fm-terms { margin-top: 6px; font-size: .8rem; color: #4d5a4c; }
+.fm-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+.fm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #f6e4c9; color: #13301d; font: 700 .9rem/1 Rupee,Poppins, system-ui, sans-serif; text-decoration: none; cursor: pointer; box-shadow: 0 0 0 1.5px #13301d; -webkit-tap-highlight-color: transparent; }
+.fm-gold { background: #f3c56b; }
+.fm-fly { position: fixed; width: 44px; height: 44px; pointer-events: none; z-index: 5; }
+</style>

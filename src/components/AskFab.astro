@@ -4,6 +4,7 @@
 // The badge never leaves the viewport and never hides for a button or a field: it DOCKS at the nearest free spot with a jump arc, and only steps away while a dialog is open.
 // One hint bubble per [data-ask-hint] section (3 s, once per visit). Motion: breathing, lean + run-bob while scrolling, hop when scrolling stops, wiggle on a new section, jump arc to a new spot,
 // double-hop on tap, happy dance + power-up on 'fursat:fed'. WAAPI, transform / opacity only. No sound.
+import FeedMe from './FeedMe.astro';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const HINTS: Record<string, string> = {
   '/cafe': 'coffee and desserts',
@@ -22,6 +23,7 @@ const SS = '(min-width: 768px) 84px, 68px';
 const ss = (n: string) => [160, 240, 480].map((s) => `/assets/ask/badge-${n}-${s}.webp ${s}w`).join(', ');
 ---
 {show && <link rel="preload" as="image" imagesrcset={ss('idle')} imagesizes={SS} type="image/webp" />}
+{show && <FeedMe />}
 {show && (
   <div class="afab" data-home={path === '/' ? '' : undefined} data-feed-ready data-href={href}>
     <button type="button" class="afab-btn" data-feed aria-label="Feed the Fursat elephant">
@@ -205,7 +207,8 @@ const ss = (n: string) => [160, 240, 480].map((s) => `/assets/ask/badge-${n}-${s
 
     // ---- the elephant: a button. Now it only double-hops (cheer pose for a moment); data-feed-ready on the root + the 'fursat:feed-open' event let Feed me hook in. ----
     let cht = 0;
-    btn.addEventListener('click', () => { dhop(); warm(); pose('cheer'); clearTimeout(cht); cht = setTimeout(() => pose('idle'), 900); a.dispatchEvent(new CustomEvent('fursat:feed-open', { bubbles: true })); });
+    btn.addEventListener('click', () => { dhop(); warm(); a.dispatchEvent(new CustomEvent('fursat:feed-open', { bubbles: true })); });
+    document.addEventListener('fk-feed-closed', () => req(0));   // Feed me closed: the badge comes back at once
     btn.addEventListener('contextmenu', (e) => e.preventDefault());
     // Feed me tells the badge what happened: eat / sip, then the happy dance with the cheer pose
     a.addEventListener('fursat:fed', (e) => { const k = e.detail && e.detail.drink ? 'sip' : 'eat'; warm(); pose(k); setTimeout(() => { pose('cheer'); dance(); }, 700); clearTimeout(cht); cht = setTimeout(() => pose('idle'), 3000); });
