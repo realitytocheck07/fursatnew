@@ -139,7 +139,8 @@ const ss = (n: string) => [160, 240, 480].map((s) => `/assets/ask/badge-${n}-${s
     // ---- motion (Web Animations: transform / rotate / scale / opacity only; no layout) ----
     const wake = () => { lastAct = now(); if (sleep) { sleep.cancel(); sleep = null; } };
     const wave = () => { wake(); inn.animate([{ rotate: '0deg' }, { rotate: '-5deg', offset: .3 }, { rotate: '5deg', offset: .65 }, { rotate: '0deg' }], { duration: 600, easing: SP }); };   // wiggle on a new section
-    const S = (x, y, sx, sy) => `translate(${x}px,${y}px) scale(${sx},${sy})`;
+    const Q = (v) => 1 + (v - 1) * .22;   // the badge is a round photo: squash/stretch stays under ~3% so the face never looks stretched
+    const S = (x, y, sx, sy) => `translate(${x}px,${y}px) scale(${Q(sx).toFixed(3)},${Q(sy).toFixed(3)})`;
     const hop = () => { lastHop = now(); a.animate([{ transform: S(0, 0, 1, 1) }, { transform: S(0, -8, .96, 1.06), offset: .35 }, { transform: S(0, 0, 1.06, .94), offset: .7 }, { transform: S(0, 0, 1, 1) }], { duration: 420, easing: SP }); };
     // the tap: a quick double-hop, squash on every landing, stretch in the air
     const dhop = () => { wake(); a.animate([{ transform: S(0, 0, 1, 1) }, { transform: S(0, 0, 1.1, .88), offset: .08 }, { transform: S(0, -15, .94, 1.1), offset: .24 }, { transform: S(0, 0, 1.1, .88), offset: .4 }, { transform: S(0, 0, 1, 1), offset: .47 }, { transform: S(0, -11, .95, 1.08), offset: .62 }, { transform: S(0, 0, 1.08, .9), offset: .8 }, { transform: S(0, 0, 1, 1) }], { duration: 640, easing: 'ease-out' }); };
@@ -154,7 +155,7 @@ const ss = (n: string) => [160, 240, 480].map((s) => `/assets/ask/badge-${n}-${s
     const dance = () => {
       wake(); spark();
       a.animate([{ transform: S(0, 0, 1, 1) }, { transform: S(0, 0, 1.18, .84), offset: .25 }, { transform: S(0, -18, .9, 1.2), offset: .55 }, { transform: S(0, 0, 1.1, .92), offset: .8 }, { transform: S(0, 0, 1, 1) }], { duration: 560, easing: SP })
-        .finished.then(() => a.animate([{ transform: 'translateY(0) rotate(0deg)' }, { transform: 'translateY(-10px) rotate(-6deg) scale(.97,1.05)', offset: .25 }, { transform: 'translateY(0) rotate(0deg) scale(1.05,.95)', offset: .5 }, { transform: 'translateY(-10px) rotate(6deg) scale(.97,1.05)', offset: .75 }, { transform: 'translateY(0) rotate(0deg)' }], { duration: 500, iterations: 4 })).catch(() => {});
+        .finished.then(() => a.animate([{ transform: 'translateY(0) rotate(0deg)' }, { transform: 'translateY(-10px) rotate(-6deg) scale(.993,1.011)', offset: .25 }, { transform: 'translateY(0) rotate(0deg) scale(1.011,.989)', offset: .5 }, { transform: 'translateY(-10px) rotate(6deg) scale(.993,1.011)', offset: .75 }, { transform: 'translateY(0) rotate(0deg)' }], { duration: 500, iterations: 4 })).catch(() => {});
     };
     // poses: idle (preloaded), sip, eat, cheer (loaded on the first interaction, or when the browser is idle). A pose is an opacity cross-fade between the stacked <img>; it swaps only once its file is ready.
     const IM = {}, PS = {}; a.querySelectorAll('.afab-img').forEach((i) => { IM[i.dataset.pose] = i; });
