@@ -16,3 +16,12 @@ html body:has(.sf-footer):not(.zz-a):not(.zz-b){padding-bottom:0!important}
 /* Visit & reserve: the arch is cut to the photo so there is no empty cream above the elephant */
 .hv-elew{aspect-ratio:640/582!important;overflow:hidden;place-items:stretch!important}
 .hv-elew img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover}
+
+/* POLISH-4A (6 Dec): small refinements, transform/opacity only */
+/* footer links on phones were 42x44 and 36x44: give the width a 44px tap target too (no visual change) */
+@media(max-width:899px){.sf-link{min-width:44px}}
+/* press feedback for cards/tiles/chips that had none (same 0.97 scale as the main buttons; they already transition transform) */
+.mv-schip:not(:disabled):active,.mc-tile:active,.eh-tile:active,.ig-tile:active,.od-btn--out:active,.od-btn--ghost:active,.sh-drop-btn:not(:disabled):active,.sf-btn:active{transform:scale(.97)}
+/* POLISH-4A pass 2 */
+/* headings: balanced wrapping stops one-word last lines (Cafe "Good Food. Great Company.", long Menu H1). Home hero headline is left alone. */
+:where(h1,h2,h3):not(.fxhero *){text-wrap:balance}

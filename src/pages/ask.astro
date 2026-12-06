@@ -221,8 +221,8 @@ picture.ah-sl img{display:block;object-position:34% 55%}
 /* the pill is drawn behind the dots, so the buttons can be 44px tall without a taller bar */
 .ah-dots::before{content:"";position:absolute;inset:6px 4px;z-index:-1;border-radius:999px;background:rgba(20,32,22,.45)}
 .ah-dots button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
-.ah-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,248,232,.55);transition:width .3s ease,background-color .3s}
-.ah-dots button[aria-current=true]::before{width:20px;border-radius:5px;background:#f3c56b}
+.ah-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,248,232,.55);transition:transform .3s cubic-bezier(.16,1,.3,1),background-color .3s}
+.ah-dots button[aria-current=true]::before{transform:scaleX(2.5);background:#f3c56b}
 .ah-lead a{display:inline-block;box-sizing:border-box;min-height:44px;padding:10px 6px;margin:-10px -6px;vertical-align:baseline}
 .ah-dots button:focus-visible{outline:2px solid #f3c56b;border-radius:6px}
 .ah-hero .ah-bubble{left:auto;right:7%;bottom:22%;max-width:min(240px,60%)}
