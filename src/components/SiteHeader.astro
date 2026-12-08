@@ -55,6 +55,7 @@ const hoursData = JSON.stringify(site.hours.schedule.map((s) => ({ d: s.dayOfWee
 
       <a href="/restaurant-bar" class:list={["sh-link", { active: active === 'restaurant-bar' }]} aria-current={active === 'restaurant-bar' ? 'page' : undefined}>Bar &amp; Kitchen</a>
       <a href="/cafe" class:list={["sh-link", { active: active === 'cafe' }]} aria-current={active === 'cafe' ? 'page' : undefined}>Café</a>
+      <a href="/order" class:list={["sh-link", { active: active === 'order' }]} aria-current={active === 'order' ? 'page' : undefined}>Order</a>
       <a href="/ask" class:list={["sh-link", { active: active === 'ask' }]} aria-current={active === 'ask' ? 'page' : undefined}>Ask Fursat</a>
       <a href="/story" class:list={["sh-link", { active: active === 'story' }]} aria-current={active === 'story' ? 'page' : undefined}>Story</a>
     </nav>
@@ -77,6 +78,7 @@ const hoursData = JSON.stringify(site.hours.schedule.map((s) => ({ d: s.dayOfWee
     <nav class="sh-mp-scroll" aria-label="Site menu">
       <a href="/" class="sh-mp-link" style="--i:0" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
       <a href="/menu" class="sh-mp-link" style="--i:1" aria-current={active === 'menu' ? 'page' : undefined}>Explore Menu</a>
+      <a href="/order" class="sh-mp-link" style="--i:2" aria-current={active === 'order' ? 'page' : undefined}>Order Online</a>
       <a href="/restaurant-bar" class="sh-mp-link" style="--i:2" aria-current={active === 'restaurant-bar' ? 'page' : undefined}>Restaurant &amp; Bar (21+)</a>
       <a href="/cafe" class="sh-mp-link" style="--i:3" aria-current={active === 'cafe' ? 'page' : undefined}>Fursat Café &amp; Shakes</a>
       <a href="/ask" class="sh-mp-link" style="--i:4" aria-current={active === 'ask' ? 'page' : undefined}>Ask Fursat</a>

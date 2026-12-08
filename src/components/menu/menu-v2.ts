@@ -45,6 +45,7 @@ function init(root: HTMLElement) {
   // while we scroll the page ourselves (Full food / drinks menu, hotspots, chips) the scroll-spy must not flip the side:
   // passing through the other side's groups used to switch the list and the jump ended in the wrong menu.
   let autoUntil = 0;
+  const isFar = (el: Element) => Math.abs(el.getBoundingClientRect().top) > innerHeight * 2.5;
   const scrollTo = (el: Element | null) => {
     if (!el) return;
     autoUntil = performance.now() + 1600;
@@ -57,7 +58,7 @@ function init(root: HTMLElement) {
       el.style.scrollMarginTop = Math.round(sb.offsetHeight) + 8 + 'px';
       setTimeout(() => { el.style.scrollMarginTop = ''; }, 4000);
     }
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.scrollIntoView({ behavior: isFar(el) ? 'instant' : 'smooth', block: 'start' });   // a long way (Food → Drinks): land there at once, no scroll through hundreds of dishes
   };
   function need21(side: Side, run: () => void) {
     if (side === 'drinks' && !CAFE && !ageOk()) { pending = run; if (!dlg.open) dlg.showModal(); return; }
@@ -174,6 +175,8 @@ function init(root: HTMLElement) {
   function fillAll() { $$('.mv-sec').forEach(fillSection); }
   function fillThrough(el: Element | null) {
     if (!el) return;
+    // far away: only the sections we land in are built (the ones above stay as placeholders and fill when scrolled to); near: fill everything above so the landing is exact
+    if (isFar(el)) { $$('.mv-sec').forEach((s) => { if (s === el || el.contains(s)) fillSection(s); }); return; }
     $$('.mv-sec').forEach((s) => { if (s === el || el.contains(s) || !(el.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING)) fillSection(s); });
   }
   const lazySecs = $$('.mv-sec').filter((s) => s.querySelector('.mv-items[data-lazy]'));

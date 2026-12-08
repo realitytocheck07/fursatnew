@@ -72,6 +72,7 @@ const LIVE: Record<string, 'main' | 'bites' | 'banquets'> = { 'fursatind.in': 'm
 <main class="xp" id="main">
   <CornerHero page={heroKey} id="xp-h1" kicker={p.kicker} h1a={p.h1a} h1b={p.h1b} lead={p.lead} ctas={p.ctas} alt={p.hero.alt} />
 
+  <div class="xp-ember" data-ember-band>
   <section class="xp-band" aria-label={`${p.h1a} highlights`}>
     <ul class="xp-pillars" data-fk-stagger="80">
       {p.pillars.map((pl) => (
@@ -113,6 +114,7 @@ const LIVE: Record<string, 'main' | 'bites' | 'banquets'> = { 'fursatind.in': 'm
       <div class="xp-orn" aria-hidden="true"><i></i><img src="/assets/brand/fursat-elephant-3d-v1@2x.webp" srcset="/assets/brand/fursat-elephant-3d-v1@2x.webp 1x, /assets/brand/fursat-elephant-3d-v1@3x.webp 2x" width="40" height="51" alt="" loading="lazy" decoding="async" /><i></i></div>
     </div>
   </section>
+  </div>
 
   <slot name="before-cards" />
 
@@ -207,6 +209,17 @@ const LIVE: Record<string, 'main' | 'bites' | 'banquets'> = { 'fursatind.in': 'm
   .xp-ph--0 { grid-row: 1 / 3; border-radius: 120px 22px 22px 22px; }
   .xp-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .xp-closing { display: grid; justify-items: center; gap: 14px; margin-top: clamp(44px, 5vw, 72px); text-align: center; }
+  .xp-ember { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(180deg, #c02818 0%, #b02212 50%, #8e1a0e 100%); }
+  .xp-ember::before { content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none; background: radial-gradient(circle at 25% 72%, rgba(232,72,48,.55), transparent 52%), radial-gradient(circle at 78% 38%, rgba(255,150,110,.32), transparent 46%), radial-gradient(circle at 50% 105%, rgba(192,40,24,.7), transparent 58%); animation: xp-glow 13s ease-in-out infinite alternate; }
+  .xp-ember.eb-gl::before { display: none; }
+  .xp-ember .xp-band { background: transparent; }
+  .xp-ember .xp-h2 em { color: #fff1dc; }
+  .eb-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; pointer-events: none; }
+  @keyframes xp-glow { from { transform: translate3d(-5%, 3%, 0) scale(1); } to { transform: translate3d(5%, -4%, 0) scale(1.12); } }
+  .xp-closing .xp-orn img { box-sizing: border-box; width: 60px; height: 60px; padding: 10px; object-fit: contain; background: #fff1dc; border-radius: 50%; box-shadow: 0 6px 22px rgba(30,3,2,.38); }
+  .xp-closing .xp-orn i { background: linear-gradient(90deg, transparent, rgba(255,241,220,.7), transparent); }
+  .xp-closing .xp-tagline { color: #fff1dc; }
+  .xp-closing .xp-tagline em { color: #ffd9a8; }
   .xp-tagline { font: italic 500 clamp(1.8rem, 3.4vw, 2.8rem)/1.1 var(--fk-serif); color: #fbf3e6; }
   .xp-tagline em { color: #eda05a; }
   .xp-orn { display: flex; align-items: center; gap: 14px; width: min(300px, 70%); }
@@ -257,3 +270,4 @@ const LIVE: Record<string, 'main' | 'bites' | 'banquets'> = { 'fursatind.in': 'm
     .xp-clip.xp-clip-in { clip-path: inset(0 0 0 0); transition: clip-path 700ms var(--fk-ease-out, cubic-bezier(0.23,1,0.32,1)); }
   }
 </style>
+<script is:inline src="/js/ember-band.js" defer></script>

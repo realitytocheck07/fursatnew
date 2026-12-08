@@ -18,6 +18,7 @@ const marquee = ['Café', 'Kitchen', 'Bar', 'Banquets', 'Catering', 'Capital Par
 const hasLegalDialog = Astro.url.pathname === '/';
 ---
 <footer class="sf-footer" id="visit" data-sf>
+  <div class="sf-glow" aria-hidden="true"></div>
   <div class="sf-marquee" aria-hidden="true">
     <div class="sf-mq-track">
       {[0, 1].map(() => (
@@ -63,6 +64,7 @@ const hasLegalDialog = Astro.url.pathname === '/';
         <nav class="sf-col sf-explore" aria-labelledby="sf-t-explore">
           <h2 class="sf-title" id="sf-t-explore">Explore</h2>
           <a class="sf-link" href="/menu">Menu</a>
+          <a class="sf-link" href="/order">Order online</a>
           <a class="sf-link" href="/restaurant-bar">Bar &amp; Kitchen</a>
           <a class="sf-link" href="/cafe">Café</a>
           <a class="sf-link" href="/story">Our Story</a>
@@ -130,6 +132,13 @@ const hasLegalDialog = Astro.url.pathname === '/';
   .sf-word { display:inline-flex; align-items:center; min-height:44px; gap:clamp(10px,1.4vw,16px); }
   .sf-badge { flex:none; display:grid; place-items:center; width:clamp(52px,5.4vw,68px); aspect-ratio:1; border-radius:50%; background:var(--sf-cream); box-shadow:0 6px 22px rgba(30,3,2,.38); }
   .sf-badge img { display:block; width:60%; height:auto; }
+  /* CSS glow: the moving red backdrop on phones/browsers where the WebGL embers are not running (no WebGL, data saver, low power). Transform only, hidden while the canvas runs. */
+  .sf-glow { position:absolute; inset:0; overflow:hidden; z-index:0; pointer-events:none; }
+  .sf-glow::before { content:""; position:absolute; inset:-20%; background:radial-gradient(circle at 25% 72%,rgba(232,72,48,.55),transparent 52%),radial-gradient(circle at 78% 38%,rgba(255,150,110,.32),transparent 46%),radial-gradient(circle at 50% 105%,rgba(192,40,24,.7),transparent 58%); animation:sf-glow-drift 13s ease-in-out infinite alternate; }
+  @keyframes sf-glow-drift { from { transform:translate3d(-5%,3%,0) scale(1); } to { transform:translate3d(5%,-4%,0) scale(1.12); } }
+  .sf-gl .sf-glow { display:none; }
+  .sf-footer.sf-paused .sf-glow::before { animation-play-state:paused; }
+  @media (max-width:899px) { .sf-word .sf-wm { height:clamp(30px,8.4vw,40px); } }
   .sf-ember { position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0; pointer-events:none; }
   .sf-tagline { margin:10px 0 0; font-size:.9375rem; color:var(--sf-cream); }
   .sf-actions { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
@@ -285,10 +294,11 @@ const hasLegalDialog = Astro.url.pathname === '/';
         + 'vec3 c=mix(vec3(.42,.07,.05),vec3(.62,.11,.07),smoothstep(.1,.4,heat));c=mix(c,vec3(.753,.157,.094),smoothstep(.25,.6,heat));c=mix(c,vec3(.90,.27,.18),smoothstep(.86,1.05,heat));'
         + 'float sp=0.;for(int i=0;i<3;i++){vec2 g=uv*vec2(asp,1.)*(14.+float(i)*9.);g.y-=t*(.6+float(i)*.3);vec2 id=floor(g);vec2 fr=fract(g)-.5;float k=h(id+float(i)*7.);vec2 o=(vec2(h(id+1.3),h(id+2.7))-.5)*.6;sp+=step(.82,k)*smoothstep(.12,.0,length(fr-o))*(.5+.5*sin(t*3.+k*30.));}'
         + 'c+=vec3(1.,.55,.4)*sp*.7;c*=mix(.66,1.,smoothstep(.05,1.,uv.y));c*=1.-.14*pow(length(uv-vec2(.5,.55)),2.);c+=(h(gl_FragCoord.xy+t)-.5)*.025;gl_FragColor=vec4(c,1.);}';
-      var cv, gl, U, raf = 0, vis = false, t0 = 0, mx = .5, my = .4, tx = .5, ty = .4, last = 0, tick = 0, small = window.matchMedia('(max-width: 899px)').matches;
+      var cv, gl, U, pm = false, inV = false, raf = 0, vis = false, t0 = 0, mx = .5, my = .4, tx = .5, ty = .4, last = 0, tick = 0, small = window.matchMedia('(max-width: 899px)').matches;
       function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
-      function kill() { stop(); vis = false; if (cv && cv.parentNode) cv.parentNode.removeChild(cv); cv = null; }
+      function kill() { stop(); vis = false; f.classList.remove('sf-gl'); if (cv && cv.parentNode) cv.parentNode.removeChild(cv); cv = null; }
       function init() {
+        document.dispatchEvent(new Event('fk-ember-footer-on'));   // one WebGL canvas per page: whoever starts last takes over
         try {
           cv = document.createElement('canvas'); cv.className = 'sf-ember'; cv.setAttribute('aria-hidden', 'true');
           gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); if (!gl) throw 0;
@@ -298,8 +308,9 @@ const hasLegalDialog = Astro.url.pathname === '/';
           var l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
           U = { r: gl.getUniformLocation(pr, 'r'), t: gl.getUniformLocation(pr, 't'), m: gl.getUniformLocation(pr, 'm') };
           cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); kill(); });
-          f.insertBefore(cv, f.firstChild); t0 = performance.now();
-          f.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var q = f.getBoundingClientRect(); tx = (e.clientX - q.left) / q.width; ty = 1 - (e.clientY - q.top) / q.height; last = performance.now(); }, { passive: true });
+          f.insertBefore(cv, f.firstChild); f.classList.add('sf-gl'); t0 = performance.now();
+          if (!pm) f.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var q = f.getBoundingClientRect(); tx = (e.clientX - q.left) / q.width; ty = 1 - (e.clientY - q.top) / q.height; last = performance.now(); }, { passive: true });
+          pm = true;
         } catch (e) { kill(); }
       }
       function frame(now) {
@@ -313,7 +324,9 @@ const hasLegalDialog = Astro.url.pathname === '/';
         raf = requestAnimationFrame(frame);
       }
       function go() { if (!raf && cv && vis && !document.hidden) raf = requestAnimationFrame(frame); }
-      new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis && !cv && gl !== false) { init(); if (!cv) gl = false; } if (vis) go(); else stop(); }, { rootMargin: '200px' }).observe(f);
+      new IntersectionObserver(function (e) { inV = vis = e[0].isIntersecting; if (vis && !cv && gl !== false) { init(); if (!cv) gl = false; } if (vis) go(); else kill(); }, { rootMargin: '200px' }).observe(f);
+      document.addEventListener('fk-ember-band-on', function () { if (cv) kill(); });
+      document.addEventListener('fk-ember-free', function () { if (inV && !cv && gl !== false) { vis = true; init(); if (!cv) gl = false; go(); } });
       document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else go(); });
     })();
     // once-in-view entrance + pause marquee off screen

@@ -205,13 +205,22 @@ export function initMenuBook() {
   }
   lv.innerHTML = `<div id="lv-food" class="fb-lvs f">${lvFood}</div><div id="lv-drinks" class="fb-lvs d b${ageOk() ? '' : ' gated'}">${lvDrinks}</div>`;
 
+  // The page-flip library takes over touches on the book, so a finger tap on a dish never became a click and the details did not open. Treat a short, still touch on a dish as a tap (a swipe still flips the page).
+  let lastTap = 0, tapAt: { x: number; y: number; t: number } | null = null;
+  stage.addEventListener('pointerdown', (e: PointerEvent) => { tapAt = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY, t: Date.now() }; }, true);
+  stage.addEventListener('pointerup', (e: PointerEvent) => {
+    const a = tapAt; tapAt = null;
+    if (!a || Math.hypot(e.clientX - a.x, e.clientY - a.y) > 10 || Date.now() - a.t > 700) return;
+    const k = (e.target as HTMLElement).closest<HTMLElement>('.fb-d')?.dataset.k; if (!k) return;
+    lastTap = Date.now(); dish(k, drawer.classList.contains('on'));
+  }, true);
   // ───────── events
   root.addEventListener('click', (e) => {
     const t = e.target as HTMLElement, c = (s: string) => t.closest<HTMLElement>(s);
     if (!c('.fb-search')) res.hidden = true;
     if (c('[data-mb-close]')) return root.close();
     const h = c('[data-hit]'); if (h) { const k = h.dataset.hit!; res.hidden = true; return jump(meta[k].pg, k); }
-    const d = c('.fb-d'); if (d?.dataset.k) return dish(d.dataset.k, drawer.classList.contains('on'));
+    const d = c('.fb-d'); if (d?.dataset.k) { if (Date.now() - lastTap < 600) return; return dish(d.dataset.k, drawer.classList.contains('on')); }
     const add = c('[data-add]'); if (add) {
       const r = find(add.dataset.add!), v = r.vs[+add.dataset.i!], id = r.k + '|' + (v[0] ?? '');
       if (picks.has(id)) picks.delete(id); else { picks.set(id, { n: r.n, l: v[0], p: v[1] }); fly(add); }
