@@ -49,7 +49,7 @@ const ss = (n: string) => [160, 240, 480].map((s) => `/assets/ask/badge-${n}-${s
     const SP = 'cubic-bezier(.34,1.56,.64,1)', OUT = 'cubic-bezier(.19,1,.22,1)';
     let AW = 104, AH = 102;   // footprint: the 104px pill is wider than the badge and hangs 34px below it (it overlaps the badge by 10px)
     const typing = () => { const e = document.activeElement; return !!e && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || e.isContentEditable); };
-    let live = !home, dock = 0, cur = null, pt = 0, lastPlace = 0, lastHop = -1e9, lastAct = now(), sleep = null, bt = 0, st = 0, tilt = 0, moved = 0, lastScr = -1e9, th = 0, lastSec = '', tk = 0, bob = null, lastF = 0;
+    let cost = 0, lastBs = 0, live = !home, dock = 0, cur = null, pt = 0, lastPlace = 0, lastHop = -1e9, lastAct = now(), sleep = null, bt = 0, st = 0, tilt = 0, moved = 0, lastScr = -1e9, th = 0, lastSec = '', tk = 0, bob = null, lastF = 0;
     const seen = new Set(), ly = new WeakMap(), pend = new Map();
 
     // ---- where is Ask free? Hit-test a few points of a box: the top thing there must not be a button, field, tile or bar ----
@@ -64,7 +64,7 @@ const ss = (n: string) => [160, 240, 480].map((s) => `/assets/ask/badge-${n}-${s
       }
       return n;
     };
-    const scan = (list) => { let best = null, bs = 1e9; for (const [x, y] of list) { if (y < 8 || x < 0 || x + AW > R.clientWidth || y + AH > R.clientHeight) continue; const s = score(x, y, AW, AH, bs); if (s < bs) { bs = s; best = { x, y }; if (!s) break; } } return best; };
+    const scan = (list) => { let best = null, bs = 1e9; for (const [x, y] of list) { if (y < 8 || x < 0 || x + AW > R.clientWidth || y + AH > R.clientHeight) continue; const s = score(x, y, AW, AH, bs); if (s < bs) { bs = s; best = { x, y }; if (!s) break; } } lastBs = best ? bs : 0; return best; };
     // a dialog is open (it traps focus): the only time Ask steps away completely
     let modals = null, modalsAt = -1e9;   // [aria-modal] list cached for 1 s (it was queried on every place())
     const hidden = () => {
@@ -79,8 +79,9 @@ const ss = (n: string) => [160, 240, 480].map((s) => `/assets/ask/badge-${n}-${s
     };
 
 
-    const place = () => {
-      pt = 0; if (!live || a.classList.contains('is-intro')) return;
+    const place = () => { const t0 = now(); place1(); const c = now() - t0; if (c > 1) cost = c; };   // cost of the last full placement pass; the 700 ms poll waits 8x that, so hit-tests never use more than ~11% of the main thread
+    const place1 = () => {
+      pt = 0; lastBs = 0; if (!live || a.classList.contains('is-intro')) return;
       if (now() - lastScr < 250) { pt = setTimeout(() => { lastPlace = now(); place(); }, 260 - (now() - lastScr)); return; }   // no hit-tests while the page scrolls; one trailing run after it stops
       const off = hidden(); a.toggleAttribute('data-hide', off); if (off) return;
       const W = R.clientWidth, H = R.clientHeight, P = ph(), vv = window.visualViewport, sz = P ? 68 : 84, ov = (AW - sz) / 2;
@@ -102,7 +103,7 @@ const ss = (n: string) => [160, 240, 480].map((s) => `/assets/ask/badge-${n}-${s
       const r0 = a.getBoundingClientRect(), was = !a.hasAttribute('data-hide');
       if (!t) { if (dock) { dock = 0; cur = null; a.removeAttribute('data-dock'); a.style.setProperty('--wx', '0px'); a.style.setProperty('--wy', '0px'); } }
       else { if (!dock) { dock = 1; a.setAttribute('data-dock', ''); } cur = t; a.style.setProperty('--wx', t.x + ov - a.offsetLeft + 'px'); a.style.setProperty('--wy', t.y - a.offsetTop + 'px'); }
-      const blocked = !!t && score(t.x, t.y, AW, AH, 1) > 0;
+      const blocked = !!t && lastBs > 0;   // the scan already counted the winner's blocked points; a kept `cur` was just re-checked free, so no second pass
       a.toggleAttribute('data-hide', blocked);   // no clear spot anywhere along the edge (full-width CTAs): step aside until one opens, never sit on a control
       if (!blocked && was && live2()) { const r1 = a.getBoundingClientRect(), dx = r0.left - r1.left, dy = r0.top - r1.top; if (Math.abs(dx) + Math.abs(dy) > 8) jump(dx, dy); }
     };
@@ -191,7 +192,7 @@ const ss = (n: string) => [160, 240, 480].map((s) => `/assets/ask/badge-${n}-${s
     addEventListener('resize', () => req(), { passive: true });
     addEventListener('focusin', () => { unsay(); req(); }); addEventListener('focusout', () => setTimeout(req, 60));
     if (window.visualViewport) visualViewport.addEventListener('resize', () => req());
-    setInterval(() => { if (!document.hidden) { req(); gate(); if (pend.size) tryHints(); } }, 700);          // catches bars and dialogs that open on their own
+    setInterval(() => { if (!document.hidden) { req(Math.max(140, cost * 8)); gate(); if (pend.size) tryHints(); } }, 700);          // catches bars and dialogs that open on their own
 
     // ---- a new section arrives: wave, and its hint bubble if it has one ([data-ask-hint="line|question to pre-fill"]) ----
     if ('IntersectionObserver' in window) {
