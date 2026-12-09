@@ -8,7 +8,7 @@ function start(tap){if(started)return;started=true;clearTimeout(auto);
  g.classList.remove("on");g.classList.add("out");setTimeout(function(){g.remove()},700);
  window.__fzGo();
  if(window.__fzIntroSound)window.__fzIntroSound(!!tap)}
-g.classList.add("on");try{btn.focus({preventScroll:true})}catch(e){}
+g.classList.add("on");try{btn.focus({preventScroll:true})}catch(e){}if(window.__fzSongWarm)window.__fzSongWarm();
 auto=setTimeout(function(){start(false)},3000);
 btn.addEventListener("click",function(){start(true)});
 })();
