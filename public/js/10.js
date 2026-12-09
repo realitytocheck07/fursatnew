@@ -368,7 +368,7 @@ window.FursatConcierge={open:openIt,route:route};
   /* REEL-HQ-4: hero-reel-full.* is the owner's original reel, full length, with its own audio. Sound on: intro-song.mp3 plays with the intro and fades out at the hand-over while the reel starts unmuted from its 0:00.
      Sound off: the reel plays muted from its 0:00 at the animation end. Slow / Save-Data networks keep the old 540-a files (no song, muted). */
   var conn=navigator.connection||{},sk=false,natEnd=false,g0=window.__fzGo;
-  function goodNet(){return !save&&!/^(slow-2g|2g|3g)$/.test(conn.effectiveType||"")}
+  function goodNet(){var t=conn.effectiveType||"";return !save&&!/^(slow-2g|2g)$/.test(t)&&!(t==="3g"&&matchMedia("(pointer:coarse)").matches)}
   if(!goodNet()){window.__fzReel.noSong=true;rv.querySelectorAll('source[src*="hero-reel-full"]').forEach(function(x){x.remove()})}
   document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("#fxskipall"))sk=true},true);
   if(g0&&goodNet())window.__fzGo=function(){g0();if(st==="idle"&&!again)load();if(window.__fzSongWarm)window.__fzSongWarm()};   /* the reel and the song start loading when Enter is tapped / the auto-enter starts, not at page load */
