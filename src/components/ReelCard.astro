@@ -63,7 +63,7 @@ const { base, alt, heading } = Astro.props;
     return !!(c && c.effectiveType && c.effectiveType !== '4g');
   };
   const fill = (v: HTMLVideoElement, base: string, kind: string) => {
-    for (const [ext, type] of [['mp4', 'video/mp4'], ['webm', 'video/webm; codecs="vp9"']]) {
+    for (const [ext, type] of [['webm', 'video/webm; codecs="vp9"'], ['mp4', 'video/mp4']]) {
       const s = document.createElement('source'); s.src = `${base}-${kind}.${ext}`; s.type = type; v.appendChild(s);
     }
     v.load();
