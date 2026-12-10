@@ -21,16 +21,18 @@ const paSlide = (cap: string, alt: string, full: string, fw: number, fh: number,
 const paSS = {
   label: 'Photos of celebrations at Fursat',
   mask: { d: '/assets/heroes/pa-hero-window-mask.webp', p: '/assets/heroes/pa-hero-window-mask-phone.webp' },
-  win: { d: [56.3, 20.6, 100, 68.8], p: [2, 29.6, 99, 91.3] }, ui: { d: [68.7, 20.6, 100, 63], p: [2, 29.6, 99, 91.3] },
+  win: { d: [55.3, 19.6, 100, 69.9], p: [0, 29.6, 100, 95.5] }, ui: { d: [68.7, 20.6, 100, 63], p: [2, 29.6, 99, 91.3] },
   cats: [{ id: 'birthday', label: 'Birthdays' }, { id: 'kitty', label: 'Kitty parties' }, { id: 'corporate', label: 'Corporate' }, { id: 'cakes', label: 'Cakes' }],
   slides: [
     paSlide('Set for a party', 'High tables at Fursat ready for a party', '/assets/interior/tour-high-tables.webp', 1050, 1400, 'birthday'),
     paSlide('Birthday cake', 'A birthday cake on the table', C + 'birthday-cake-dad-640.webp', 640, 853, 'birthday', `${A}g-birthday-cake.webp`, ['50% 35%', '50% 46%']),
+    paSlide('Balloon arch', 'Two men and a woman holding a child stand in front of a blue and white balloon arch', C + 'balloon-arch-family-1120.webp', 1120, 1400, 'birthday', C + 'balloon-arch-family-1120.webp', ['50% 55%', '50% 66%']),
+    paSlide('Balloon clouds', 'Guests gathered on a stage under a ceiling of white balloon clouds', C + 'balloon-clouds-stage-1120.webp', 1120, 1098, 'birthday', C + 'balloon-clouds-stage-1120.webp', ['50% 68%', '50% 62%']),
     paSlide('Kitty games', 'Guests playing games at a high table', C + 'kitty-high-table-games-640.webp', 640, 853, 'kitty', `${A}g-kitty-games.webp`, ['50% 25%', '50% 24%']),
     paSlide('Corporate evening', 'A corporate audience seated in the hall facing a lit stage', C + 'corporate-audience-stage-640.webp', 640, 853, 'corporate', `${A}g-corporate.webp`, ['50% 59%', '50% 50%']),
     paSlide('Felicitation', 'A felicitation group photo on the stage at Fursat', C + 'felicitation-group-stage-640.webp', 640, 853, 'corporate', `${A}g-felicitation.webp`, ['50% 41%', '50% 33%']),
-    paSlide('Celebration cake', 'A rose celebration cake', '/assets/bites/bw-03-720.webp', 720, 900, 'cakes', `${A}g-cake-rose.webp`, ['50% 90%', '50% 70%']),
-    paSlide('Celebration cake', 'Guests cutting a celebration cake together on the Fursat stage', '/assets/bites/bw-21-720.webp', 720, 900, 'cakes', '/assets/bites/bw-21-720.webp', ['50% 77%', '50% 66%']),
+    paSlide('Celebration cake', 'A rose celebration cake', '/assets/bites/bw-03-1120.webp', 1120, 1400, 'cakes', '/assets/bites/bw-03-1120.webp', ['50% 90%', '50% 70%']),
+    paSlide('Celebration cake', 'Guests cutting a celebration cake together on the Fursat stage', '/assets/bites/bw-21-1120.webp', 1120, 1400, 'cakes', '/assets/bites/bw-21-1120.webp', ['50% 77%', '50% 66%']),
   ],
 };
 const closePhoto = { src: '/assets/interior/tour-high-tables.webp', alt: 'High tables at Fursat ready for a party', w: 1050, h: 1400, pos: '50% 55%' };
