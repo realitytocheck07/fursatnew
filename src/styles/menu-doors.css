@@ -44,13 +44,13 @@
 
 /* ── FOOD: half-visible rotating table (dish positions set by menu-doors.ts) ── */
 .mt{position:absolute;z-index:2;top:0;bottom:0;left:calc(var(--rest) + (100% - var(--rest)) / 2);width:calc((100% - var(--rest)) * .96);translate:-50% 0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.mt-table{position:absolute;left:50%;top:var(--cy,64%);width:var(--tw,110%);height:var(--th,60%);translate:-50% -50%;border-radius:50%;pointer-events:none;
-  outline:2px solid rgb(224 170 80 / .55);
-  background:radial-gradient(70% 38% at 50% 0,rgb(255 214 150 / .12),transparent),radial-gradient(80% 42% at 50% 100%,rgb(0 0 0 / .5),transparent),radial-gradient(60% 60% at 50% 38%,#5a3a22,#2e1d12 58%,#1c120b)}
-/* dark rim + thin gold edge (outside the outline) and the soft floor shadow: static gradient layers, nothing blurs */
-.mt-table::before{content:"";position:absolute;inset:-10px;z-index:-1;border-radius:50%;background:rgb(40 26 15 / .9);border:1px solid rgb(224 170 80 / .35)}
-.mt-table::after{content:"";position:absolute;left:4%;right:4%;top:34%;bottom:-34%;z-index:-2;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0 / .55),rgb(0 0 0 / .22) 60%,transparent)}
-.mt-table i{position:absolute;inset:14% 18%;border-radius:50%;background:radial-gradient(closest-side,rgb(255 230 180 / .14),transparent)}
+.mt-table{position:absolute;left:50%;top:var(--cy,64%);width:var(--tw,110%);height:var(--th,60%);translate:-50% -50%;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,#4a3320,#2a1b10)}
+/* the round marble table photo: its table-top ellipse is mapped onto this box (the ring of dishes), the sofa and floor around it fade out at the edges */
+.mt-photo{position:absolute;display:block;left:-5.41%;top:-10.06%;width:110.25%;height:138.57%;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+/* warm light on the marble under the front plate (static gradient, no animation): the plate looks lit, not pasted on */
+.mt-table::after{content:"";position:absolute;left:50%;bottom:calc(var(--d,160px) * .02);width:calc(var(--d,160px) * 2);height:calc(var(--d,160px) * 1.2);translate:-50% 0;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgb(255 214 140 / .30),rgb(255 214 140 / .12) 55%,transparent)}
+.mt-photo img{display:block;width:100%;height:100%;max-width:none;object-fit:fill}
+@media (max-width:820px){.mt-photo{left:-2.46%;top:-143.55%;width:105.02%;height:385.25%}}
 .mt-ring{list-style:none;margin:0;padding:0;position:absolute;inset:0}
 .mt-dish{position:absolute;left:0;top:0;width:var(--d,160px);height:var(--d,160px);will-change:transform}
 .mt-plate{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}

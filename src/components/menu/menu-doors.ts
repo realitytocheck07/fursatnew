@@ -221,6 +221,7 @@ function init(md: HTMLElement) {
   let angle = 0; // degrees; dish i is in front when angle = i * STEP
   let geo = { W: 0, H: 0, cx: 0, cy: 0, rx: 0, ry: 0, D: 0 };
   let front = -1;
+  const capEl = lab.parentElement as HTMLElement; let capAnim: Animation | null = null;
 
   function measure() {
     const W = mt.clientWidth, H = mt.clientHeight;
@@ -263,10 +264,13 @@ function init(md: HTMLElement) {
   function setFront(i: number) {
     dishes[front]?.classList.remove('is-front');
     dishes[front]?.querySelector('video')?.remove();
+    const firstFront = front < 0;
     front = i;
     const d = dishes[i];
     d.classList.add('is-front');
     lab.textContent = d.dataset.label!; nm.textContent = d.dataset.title!; pr.textContent = d.dataset.price!;
+    // the caption follows the plate: it settles in (opacity + 6px rise) instead of snapping, and restarts cleanly if the ring keeps turning
+    if (!firstFront) { capAnim?.cancel(); capAnim = capEl.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.16,1,.3,1)' }); }
     seeBtn.setAttribute('aria-label', `See dish: ${d.dataset.title}`);
     dishes.forEach((x, j) => x.querySelector('.mt-plate')!.setAttribute('aria-current', String(j === i)));
     // spin clip: plays on the front dish only, when the clip exists
