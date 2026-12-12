@@ -1,0 +1,137 @@
+---
+// PartyHero: the Party page hero built around the photos we actually play. A tall gold arch frame holds a cross-fading slideshow
+// (the photos are mostly portrait, so no masks and no baked art), the text sits beside it (above it on phones).
+// Desktop only (>= 821 px): the phone keeps its own finished hero (CornerHero). Click or tap a photo to open it full screen (CelebrationViewer, group "hero-slides"). Motion: opacity + transform only.
+interface Cta { label: string; href: string; primary?: boolean }
+interface Slide { cap: [string, string]; alt: string; full: string; fw: number; fh: number; d?: string; p?: string; cat?: string; pos?: [string, string]; filt?: string; zoom?: number }
+interface Props { tag?: 'h1' | 'h2'; id?: string; kicker: string; h1a: string; h1b?: string; hlColor?: string; sub?: string; subHl?: string; lead: string; ctas: Cta[]; label: string; slides: Slide[]; cats?: { id: string; label: string }[] }
+const { tag = 'h1', id = 'ph-h1', kicker, h1a, h1b, hlColor, sub, subHl, lead, ctas, label, slides, cats } = Astro.props;
+const Tag = tag;
+const subParts = sub ? (subHl && sub.includes(subHl) ? [sub.slice(0, sub.indexOf(subHl)), subHl, sub.slice(sub.indexOf(subHl) + subHl.length)] : [sub]) : null;
+const shown = (s: Slide) => s.d || s.full;
+const st = (s: Slide) => `${s.pos ? `--pd:${s.pos[0]};--pp:${s.pos[1]};` : ''}${s.filt ? `--pf:${s.filt};` : ''}${s.zoom ? `--pz:${s.zoom};--po:50% 100%;` : ''}` || undefined;
+---
+<section class="ph" aria-labelledby={id} style={hlColor ? `--ph-hl:${hlColor}` : undefined} data-ph>
+  <div class="ph-copy">
+    <p class="fk-ty-label ph-kick">{kicker}</p>
+    <Tag class="fk-ty-hero ph-h1" id={id}>{h1a}{h1b && <> <span class="ph-hl">{h1b}</span></>}</Tag>
+    {subParts && <p class="ph-sub">{subParts[0]}{subParts.length > 1 && <em class="ph-hl">{subParts[1]}</em>}{subParts[2]}</p>}
+    <svg class="ph-orn" viewBox="0 0 260 24" aria-hidden="true"><path d="M2 12 H104" /><path d="M156 12 H258" /><path d="M130 3 C122 9 122 15 130 21 C138 15 138 9 130 3 Z" /></svg>
+    <p class="ph-lead">{lead}</p>
+    <div class="ph-btns">
+      {ctas.map((c) => (
+        <a class:list={['fk-btn', c.primary ? 'fk-btn--primary' : 'fk-btn--secondary']} href={c.href}><span>{c.label}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+      ))}
+    </div>
+    {cats && (
+      <div class="ph-chips" role="group" aria-label="Celebration types">
+        {cats.map((c) => <button type="button" class="ph-chip" data-cat={c.id} aria-pressed="false">{c.label}</button>)}
+      </div>
+    )}
+  </div>
+  <div class="ph-stage" role="region" aria-roledescription="carousel" aria-label={label}>
+    <div class="ph-frame">
+      <div class="ph-win">
+        {slides.map((sl, i) => (
+          <div class={`ph-sl${i === 0 ? ' is-on' : ''}`} data-cat={sl.cat || ''}>
+            {i === 0
+              ? <picture><source media="(max-width: 820px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><img src={shown(sl)} alt={sl.alt} width={sl.fw} height={sl.fh} fetchpriority="high" loading="eager" decoding="async" style={st(sl)} /></picture>
+              : <img data-src={shown(sl)} alt={sl.alt} width={sl.fw} height={sl.fh} decoding="async" style={st(sl)} />}
+          </div>
+        ))}
+        <button type="button" class="ph-hit" aria-label="Open this photo full screen"></button>
+        <div class="ph-cap" aria-hidden="true">
+          {slides.map((sl, i) => <p class={`ph-ci${i === 0 ? ' is-on' : ''}`}><span class="ph-ct">{sl.cap[0]}</span><span class="ph-cn">{sl.cap[1]}</span></p>)}
+        </div>
+      </div>
+    </div>
+    <div class="ph-pg" role="group" aria-label="Choose a photo">
+      {slides.map((sl, i) => <button type="button" class={`ph-pd${i === 0 ? ' is-on' : ''}`} aria-label={`Show photo ${i + 1} of ${slides.length}: ${sl.cap[1]}`}><span aria-hidden="true"></span></button>)}
+    </div>
+    <div class="ph-cvs" data-cv-group="hero-slides">
+      {slides.map((sl) => <button type="button" class="ph-cvb" data-cv-full={sl.full} data-cv-alt={sl.alt} data-cv-w={sl.fw} data-cv-h={sl.fh} data-cat={sl.cat || ''} aria-haspopup="dialog" tabindex="-1">{`View photo: ${sl.cap[1]}`}</button>)}
+    </div>
+  </div>
+</section>
+<script is:inline>
+(function () {
+  var root = document.querySelector('[data-ph]'); if (!root) return;
+  var slides = [].slice.call(root.querySelectorAll('.ph-sl')), caps = [].slice.call(root.querySelectorAll('.ph-ci')), dots = [].slice.call(root.querySelectorAll('.ph-pd')),
+    chips = [].slice.call(root.querySelectorAll('.ph-chip')), cvb = [].slice.call(root.querySelectorAll('.ph-cvb')), hit = root.querySelector('.ph-hit'), stage = root.querySelector('.ph-stage');
+  var n = slides.length; if (!n) return;
+  var cats = slides.map(function (s) { return s.getAttribute('data-cat') || ''; });
+  var cur = 0, seq = 0, timer = 0, held = false, seen = true, DELAY = 5200;
+  function load(i) { var im = slides[i] && slides[i].querySelector('img'); if (im && !im.getAttribute('src') && im.getAttribute('data-src')) im.src = im.getAttribute('data-src'); return im; }
+  function ready(im) { return new Promise(function (res) { if (!im) return res(false); if (im.complete && im.naturalWidth) return res(true); if (im.decode) im.decode().then(function () { res(true); }, function () { res(false); }); else { im.onload = function () { res(true); }; im.onerror = function () { res(false); }; } }); }
+  function show(i) {
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+    caps.forEach(function (c, k) { c.classList.toggle('is-on', k === i); });
+    dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(cats[i] === c.getAttribute('data-cat'))); });
+    load((i + 1) % n);
+  }
+  function go(i, user) {
+    i = (i + n) % n; if (i === cur) { if (user) restart(); return; }
+    var my = ++seq, im = load(i);
+    ready(im).then(function (ok) { if (my === seq && ok) show(i); });
+    if (user) restart();
+  }
+  function tick() { if (!held && seen && !document.hidden) go(cur + 1); }
+  function restart() { clearInterval(timer); timer = setInterval(tick, DELAY); }
+  show(0); restart();
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k, true); }); });
+  chips.forEach(function (c) { c.addEventListener('click', function () { var k = cats.indexOf(c.getAttribute('data-cat')); if (k > -1) go(k, true); }); });
+  stage.addEventListener('mouseenter', function () { held = true; }); stage.addEventListener('mouseleave', function () { held = false; });
+  stage.addEventListener('focusin', function () { held = true; }); stage.addEventListener('focusout', function () { held = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }, { threshold: 0.2 }).observe(root);
+  var sx = 0, sid = -1, moved = false;
+  hit.addEventListener('pointerdown', function (e) { sx = e.clientX; sid = e.pointerId; moved = false; });
+  hit.addEventListener('pointerup', function (e) { if (e.pointerId !== sid) return; var dx = e.clientX - sx; sid = -1; if (Math.abs(dx) > 40) { moved = true; go(cur + (dx < 0 ? 1 : -1), true); } });
+  hit.addEventListener('pointercancel', function () { sid = -1; });
+  hit.addEventListener('click', function (e) { if (moved) { moved = false; e.preventDefault(); return; } if (cvb[cur]) cvb[cur].click(); });
+})();
+</script>
+<style>
+.ph { --e: cubic-bezier(.23, 1, .32, 1); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; column-gap: clamp(24px, 5vw, 80px); min-height: 100svh; box-sizing: border-box; padding: calc(var(--sh-h, 84px) + clamp(12px, 2.5vh, 32px)) clamp(24px, 6vw, 96px) clamp(16px, 3vh, 40px); background: radial-gradient(120% 90% at 76% 42%, #fbeed7 0%, #f6e4c9 55%, #efd8b3 100%); overflow: hidden; isolation: isolate; }
+.ph-copy { color: #1f2a1a; max-width: 600px; }
+.ph-copy > * { animation: ph-rise 560ms var(--e) both; animation-delay: calc(var(--ri, 0) * 70ms + 120ms); }
+.ph-copy > :nth-child(2) { --ri: 1; } .ph-copy > :nth-child(3) { --ri: 2; } .ph-copy > :nth-child(4) { --ri: 3; } .ph-copy > :nth-child(5) { --ri: 4; } .ph-copy > :nth-child(6) { --ri: 5; } .ph-copy > :nth-child(7) { --ri: 6; }
+@keyframes ph-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.ph-kick { margin: 0 0 12px; color: #8a5a22; }
+.ph-h1 { color: #18301f; }
+.ph-hl { color: var(--ph-hl, #9c4f1c); font-style: italic; }
+.ph-sub { margin: 14px 0 0; font: italic 500 clamp(1.25rem, 1.6vw, 1.6rem)/1.25 var(--fk-serif, 'Playfair Display', Georgia, serif); color: #18301f; }
+.ph-orn { width: 180px; height: 18px; margin: 18px 0 14px; fill: none; stroke: #c99a43; stroke-width: 1.4; }
+.ph-lead { margin: 0 0 24px; max-width: 46ch; font: 400 clamp(1rem, 1.2vw, 1.12rem)/1.6 var(--fk-sans, Rupee, Poppins, sans-serif); color: #4d4434; text-wrap: pretty; }
+.ph-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.ph-btns .fk-btn--secondary { background: #fcf7f0; border-color: #c99a43; }
+.ph-btns .fk-btn { touch-action: manipulation; transition: transform 150ms var(--e), background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.ph-btns .fk-btn:active { transform: scale(.96); }
+.ph-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.ph-chip { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #c99a43; background: #fcf7f0; font: 600 .78rem/1 var(--fk-sans, Rupee, Poppins, sans-serif); color: #4d4434; cursor: pointer; touch-action: manipulation; transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 120ms var(--e); }
+.ph-chip[aria-pressed="true"] { background: #18301f; border-color: #18301f; color: #fcf7f0; }
+.ph-chip:active { transform: scale(.97); }
+.ph-chip:focus-visible, .ph-pd:focus-visible, .ph-hit:focus-visible { outline: 2px solid #18301f; outline-offset: 2px; }
+@media (hover: hover) { .ph-chip:not([aria-pressed="true"]):hover { background: #f3dcae; } }
+/* the stage: a tall gold arch, 4:5, so portrait photos fill it with little crop */
+.ph-stage { position: relative; justify-self: center; height: min(calc(100svh - var(--sh-h, 84px) - 120px), 680px); aspect-ratio: 4 / 5; max-width: 100%; margin-bottom: 34px; }
+.ph-stage::before { content: ""; position: absolute; inset: 0; border: 1.5px solid #c99a43; border-radius: 50% 50% 30px 30px / 40% 40% 30px 30px; translate: 16px -14px; opacity: .75; pointer-events: none; }
+.ph-frame { position: absolute; inset: 0; padding: 10px; border-radius: 50% 50% 30px 30px / 40% 40% 30px 30px; background: linear-gradient(150deg, #f6dc95 0%, #c99a43 38%, #9c6f26 62%, #e9c577 100%); box-shadow: 0 30px 50px -28px rgba(52, 32, 8, .55); }
+.ph-win { position: relative; width: 100%; height: 100%; box-sizing: border-box; overflow: hidden; border: 3px solid #f7ead2; border-radius: 50% 50% 20px 20px / 40% 40% 20px 20px; background: #e6cfa6; }
+.ph-sl { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity 700ms var(--e), visibility 0s linear 700ms; }
+.ph-sl.is-on { visibility: visible; opacity: 1; transition: opacity 700ms var(--e), visibility 0s; }
+.ph-sl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pd, 50% 50%); filter: var(--pf, none); display: block; transform-origin: var(--po, 50% 50%); transform: scale(calc(var(--pz, 1) * 1.07)); transition: transform 1600ms var(--e); }
+.ph-sl.is-on img { transform: scale(var(--pz, 1)); }
+.ph-hit { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.ph-cap { position: absolute; left: 18px; bottom: 18px; z-index: 3; max-width: calc(100% - 36px); pointer-events: none; }
+.ph-ci { display: none; margin: 0; padding: 10px 16px 11px; border-radius: 14px; background: #fcf7f0; border: 1px solid #c99a43; box-shadow: 0 6px 16px -8px rgba(42, 27, 8, .45); }
+.ph-ci.is-on { display: block; animation: ph-rise 400ms var(--e) both; }
+.ph-ct { display: block; font: italic 500 1.05rem/1.25 var(--fk-serif, 'Playfair Display', Georgia, serif); color: #18301f; }
+.ph-cn { display: block; margin-top: 3px; font: 600 .68rem/1.2 var(--fk-sans, Rupee, Poppins, sans-serif); letter-spacing: .08em; text-transform: uppercase; color: #8a5a22; }
+.ph-pg { position: absolute; left: 0; right: 0; bottom: -40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2px; }
+.ph-pd { width: 30px; height: 40px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; }
+.ph-pd span { display: block; width: 20px; height: 4px; border-radius: 4px; background: rgba(24, 48, 31, .25); transition: transform 260ms var(--e), background-color 260ms ease; }
+.ph-pd.is-on span { background: #c99a43; transform: scaleX(1.5); }
+.ph-cvs { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

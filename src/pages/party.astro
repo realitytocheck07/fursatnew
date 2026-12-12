@@ -7,6 +7,7 @@ import ReelCard from '../components/ReelCard.astro';
 import MobileBar from '../components/MobileBar.astro';
 import HyWindows from '../components/hybrid/HyWindows.astro';
 import CornerHero from '../components/CornerHero.astro';
+import PartyHero from '../components/PartyHero.astro';
 import PartyPackages from '../components/party/PartyPackages.astro';
 import PartyBuilder from '../components/party/PartyBuilder.astro';
 import CelebrationViewer from '../components/CelebrationViewer.astro';
@@ -17,7 +18,7 @@ import '../styles/fk-tokens.css';
 // TODO(client): real banquet-hall and party photos for the closing panel.
 const A = '/assets/heroes/slides/', C = '/assets/celebrations/';
 // g = graded full-aspect photo (same grade as the old window crops); pos = object-position [laptop, phone] so the faces/dishes stay in the frame; filt = one CSS warm grade for the cold cake
-const paSlide = (cap: string, alt: string, full: string, fw: number, fh: number, cat: string, g?: string, pos?: [string, string], filt?: string) => ({ cap: ['Real celebrations at Fursat', cap] as [string, string], alt, full, fw, fh, cat, d: g, p: g, pos, filt });
+const paSlide = (cap: string, alt: string, full: string, fw: number, fh: number, cat: string, g?: string, pos?: [string, string], filt?: string, zoom?: number) => ({ cap: ['Real celebrations at Fursat', cap] as [string, string], alt, full, fw, fh, cat, d: g, p: g, pos, filt, zoom });
 const paSS = {
   label: 'Photos of celebrations at Fursat',
   mask: { d: '/assets/heroes/pa-hero-window-mask.webp', p: '/assets/heroes/pa-hero-window-mask-phone.webp' },
@@ -25,7 +26,7 @@ const paSS = {
   cats: [{ id: 'birthday', label: 'Birthdays' }, { id: 'kitty', label: 'Kitty parties' }, { id: 'corporate', label: 'Corporate' }, { id: 'cakes', label: 'Cakes' }],
   slides: [
     paSlide('Set for a party', 'High tables at Fursat ready for a party', '/assets/interior/tour-high-tables.webp', 1050, 1400, 'birthday'),
-    paSlide('Birthday cake', 'A birthday cake on the table', C + 'birthday-cake-dad-640.webp', 640, 853, 'birthday', `${A}g-birthday-cake.webp`, ['50% 35%', '50% 46%']),
+    paSlide('Birthday cake', 'A birthday cake on the table', C + 'birthday-cake-dad-640.webp', 640, 853, 'birthday', `${A}g-birthday-cake.webp`, ['50% 100%', '50% 100%'], undefined, 1.1),
     paSlide('Balloon arch', 'Two men and a woman holding a child stand in front of a blue and white balloon arch', C + 'balloon-arch-family-1120.webp', 1120, 1400, 'birthday', C + 'balloon-arch-family-1120.webp', ['50% 55%', '50% 66%']),
     paSlide('Balloon clouds', 'Guests gathered on a stage under a ceiling of white balloon clouds', C + 'balloon-clouds-stage-1120.webp', 1120, 1098, 'birthday', C + 'balloon-clouds-stage-1120.webp', ['50% 68%', '50% 62%']),
     paSlide('Kitty games', 'Guests playing games at a high table', C + 'kitty-high-table-games-640.webp', 640, 853, 'kitty', `${A}g-kitty-games.webp`, ['50% 25%', '50% 24%']),
@@ -46,7 +47,7 @@ const WA = '919059670033';
 const waHi = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Fursat! I would like to plan a party.');
 import InstagramFeed from '../components/InstagramFeed.astro';
 ---
-<Base title="Parties & Events – Fursat Kitchen & Bar, Madhapur" description="Birthdays, corporate gatherings, kitty parties and bar bashes at Fursat, Madhapur. Bar party, elite buffet and banquet packages." canonical="https://fursatind.in/party/" preloadImages={[{ href: '/assets/heroes/party-phone-780.webp', imagesrcset: '/assets/heroes/party-phone-780.webp 780w, /assets/heroes/party-phone-1080.webp 1080w', imagesizes: '100vw', media: '(max-width: 820px)', type: 'image/webp' }, { href: '/assets/heroes/party-1024.webp', imagesrcset: '/assets/heroes/party-768.webp 768w, /assets/heroes/party-1024.webp 1024w, /assets/heroes/party-1536.webp 1536w', imagesizes: '100vw', media: '(min-width: 821px)', type: 'image/webp' }]}>
+<Base title="Parties & Events – Fursat Kitchen & Bar, Madhapur" description="Birthdays, corporate gatherings, kitty parties and bar bashes at Fursat, Madhapur. Bar party, elite buffet and banquet packages." canonical="https://fursatind.in/party/" preloadImages={[{ href: '/assets/heroes/party-phone-780.webp', imagesrcset: '/assets/heroes/party-phone-780.webp 780w, /assets/heroes/party-phone-1080.webp 1080w', imagesizes: '100vw', media: '(max-width: 820px)', type: 'image/webp' }, { href: '/assets/interior/tour-high-tables.webp', media: '(min-width: 821px)', type: 'image/webp' }]}>
 <a class="skip" href="#pk-main">Skip to main content</a>
 <div class="pa">
   <SiteHeader active="celebrate" variant="plaster" />
@@ -54,13 +55,24 @@ import InstagramFeed from '../components/InstagramFeed.astro';
   <!-- v5.72 stacked sticky sections: the 4 panels are SIBLINGS of one parent (.pa-stack) so position:sticky can layer them -->
   <main id="pk-main" tabindex="-1" class="pa-stack">
     <div class="pa-panel pa-panel--hero" data-pa-panel>
-      <CornerHero page="party" id="pa-h1" kicker="Celebrate beautifully at FURSAT"
+      <h1 class="pa-h1-sr">Every Occasion Deserves a Beautiful Celebration</h1>
+      <div class="pa-hero-m">
+      <CornerHero page="party" id="pa-h1" headingTag="h2" phoneOnly kicker="Celebrate beautifully at FURSAT"
         h1a="Every Occasion Deserves a Beautiful" h1b="Celebration" hlColor="#c02a1a"
         sub="Make yours unforgettable." subHl="unforgettable"
         lead="Pick a package, tell us how many are coming, and we will confirm the rest on WhatsApp."
         ss={paSS}
         alt="Two oval gold windows with photos of Fursat set for a party"
         ctas={[{ label: 'Plan Your Party', href: '#pa-plan', primary: true }, { label: 'See Packages', href: '#pa-packs' }]} />
+      </div>
+      <div class="pa-hero-d">
+      <PartyHero tag="h2" id="ph-h1" kicker="Celebrate beautifully at FURSAT"
+        h1a="Every Occasion Deserves a Beautiful" h1b="Celebration" hlColor="#c02a1a"
+        sub="Make yours unforgettable." subHl="unforgettable"
+        lead="Pick a package, tell us how many are coming, and we will confirm the rest on WhatsApp."
+        label={paSS.label} slides={paSS.slides} cats={paSS.cats}
+        ctas={[{ label: 'Plan Your Party', href: '#pa-plan', primary: true }, { label: 'See Packages', href: '#pa-packs' }]} />
+      </div>
     </div>
     <div class="pa-panel pa-panel--plan" data-ask-hint="Not sure which package? Ask me|Which party package should I pick" data-pa-panel data-pa-last>
       <PartyPackages />
@@ -115,6 +127,9 @@ import InstagramFeed from '../components/InstagramFeed.astro';
 .pa-stack{position:relative;isolation:isolate;display:block;background:#f6e6d1}
 .pa-panel{position:sticky;top:var(--pa-top,var(--sh-h,104px));z-index:var(--pa-z,1);box-sizing:border-box;min-height:calc(100svh - var(--sh-h,104px));background:var(--fk-plaster);box-shadow:0 -14px 34px -10px rgba(52,32,8,.34);transform-origin:50% 0}
 .pa-panel--hero{--pa-z:1;top:var(--pa-top,0px);min-height:0;background:#f6e4c9;box-shadow:none}
+.pa-h1-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pa-hero-d{display:none}
+@media (min-width:821px){.pa-hero-m{display:none}.pa-hero-d{display:block}}
 .pa-panel--plan{padding-top:clamp(8px,1.5vw,24px)}
 .pa-panel--feast{--pa-z:3;display:flex;flex-direction:column;justify-content:center}
 .pa-panel--plan{--pa-z:4;position:relative;top:auto}
@@ -129,7 +144,7 @@ html[data-daypart="evening"] .pa-panel--plan::before{opacity:1;background:radial
 /* phone: both hero buttons must sit above the fixed bottom nav bar at scroll 0 (bar = 64px + 12px offset = --pa-bar). The hero keeps its full-screen height (the free space sits below the buttons, behind the bar). Buttons share one row; the hero picture takes whatever height is left (never taller than its normal 16:9). */
 @media (max-width:767px){
   .pa{--pa-bar:calc(76px + env(safe-area-inset-bottom,0px))}
-  .pa-panel--hero .ch{min-height:100svh;box-sizing:border-box}
+  .pa-panel--hero .ch,.pa-panel--hero .ph{min-height:100svh;box-sizing:border-box}
 }
 
 /* push-back: the panel that gets covered shrinks to .94 and dims (transform + opacity only). Driven by the NEXT panel's view timeline (CSS scroll-driven animations). */
