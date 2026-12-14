@@ -36,12 +36,13 @@ const paSS = {
     paSlide('Celebration cake', 'Guests cutting a celebration cake together on the Fursat stage', '/assets/bites/bw-21-1120.webp', 1120, 1400, 'cakes', '/assets/bites/bw-21-1120.webp', ['50% 77%', '50% 66%']),
   ],
 };
-// Desktop hero (PartyHero): full-bleed layers, so ONLY sharp sources (>= 1050 px wide). The soft 640 px photos and the two balloon photos (guests, consent unconfirmed) stay out.
+// Desktop hero (PartyHero): people first. Sources are 1120 px wide (layers are capped at x1.35). The owner confirmed (14 Dec) the balloon-photo guests agree to appear on the site. The four 640 px photos stay out.
 const heroSlides = [
   { cap: 'Celebration cake', alt: 'Guests cutting a celebration cake together on the Fursat stage', src: '/assets/bites/bw-21-1120.webp', w: 1120, h: 1400, pos: '50% 36%' },
-  { cap: 'Celebration cake', alt: 'A rose celebration cake', src: '/assets/bites/bw-03-1120.webp', w: 1120, h: 1400, pos: '50% 80%' },
+  { cap: 'Balloon clouds', alt: 'Guests gathered on a stage under a ceiling of white balloon clouds', src: '/assets/celebrations/balloon-clouds-stage-1120.webp', w: 1120, h: 1098, pos: '50% 100%' },
+  { cap: 'Balloon arch', alt: 'Two men and a woman holding a child stand in front of a blue and white balloon arch', src: '/assets/celebrations/balloon-arch-family-1120.webp', w: 1120, h: 1400, pos: '50% 58%' },
   { cap: 'Set for a party', alt: 'High tables at Fursat ready for a party', src: '/assets/interior/tour-high-tables.webp', w: 1050, h: 1400, pos: '50% 46%' },
-  { cap: 'Set for a celebration', alt: 'Rows of chairs with red sashes facing a lit stage in the Fursat hall', src: '/assets/venue/banquet/banquet-stage-01.webp', w: 1200, h: 1600, pos: '50% 55%' },
+  { cap: 'Celebration cake', alt: 'A rose celebration cake', src: '/assets/bites/bw-03-1120.webp', w: 1120, h: 1400, pos: '50% 100%', zoom: 1.4, org: '50% 100%' },
 ];
 const closePhoto = { src: '/assets/interior/tour-high-tables.webp', alt: 'High tables at Fursat ready for a party', w: 1050, h: 1400, pos: '50% 55%' };
 const why = [
