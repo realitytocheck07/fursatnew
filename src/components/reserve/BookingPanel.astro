@@ -120,20 +120,24 @@ const uniformOff = slots.length > 0 && slots.every((x) => x.discount > 0 && x.di
         </div>
 
         <div class="rs-q rs-q-3" id="f-name">
-          <label class="rs-ql" for="res-name"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6"/></svg>Your Name<span class="rs-req" aria-hidden="true"> *</span></label>
+          <label class="rs-ql" for="res-name"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6"/></svg>Your Name<span class="rs-req" aria-hidden="true"> *</span><span class="rs-pre" aria-hidden="true">Pre-filled</span></label>
           <div class="rs-box"><input type="text" id="res-name" autocomplete="name" placeholder="Full name" required aria-required="true" aria-describedby="res-name-err" /></div>
           <p class="rs-ferr" id="res-name-err" role="alert"></p>
         </div>
         <div class="rs-q rs-q-3" id="f-phone">
-          <label class="rs-ql" for="res-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.6 4-2 1.3a11 11 0 0 0 5.1 5.1l1.3-2 4 1.6v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>Mobile<span class="rs-long"> Number</span><span class="rs-req" aria-hidden="true"> *</span></label>
+          <label class="rs-ql" for="res-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.6 4-2 1.3a11 11 0 0 0 5.1 5.1l1.3-2 4 1.6v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>Mobile<span class="rs-long"> Number</span><span class="rs-req" aria-hidden="true"> *</span><span class="rs-pre" aria-hidden="true">Pre-filled</span></label>
           <div class="rs-box"><input type="tel" id="res-phone" autocomplete="tel" inputmode="tel" placeholder="10-digit number" required aria-required="true" aria-describedby="res-phone-hint res-phone-err" /></div>
           <span class="rs-sr" id="res-phone-hint">Enter a 10-digit mobile number.</span>
           <p class="rs-ferr" id="res-phone-err" role="alert"></p>
         </div>
         <div class="rs-q" id="f-email">
-          <label class="rs-ql" for="res-email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7.5l8 6 8-6"/></svg>Email<span class="rs-sr"> (optional)</span><span class="rs-long" aria-hidden="true"> (optional)</span></label>
+          <label class="rs-ql" for="res-email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7.5l8 6 8-6"/></svg>Email<span class="rs-sr"> (optional)</span><span class="rs-long" aria-hidden="true"> (optional)</span><span class="rs-pre" aria-hidden="true">Pre-filled</span></label>
           <div class="rs-box"><input type="email" id="res-email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="you@example.com" aria-describedby="res-email-err" /></div>
           <p class="rs-ferr" id="res-email-err" role="alert"></p>
+          <div class="rs-remember" id="rs-remember" hidden>
+            <span>Booking as <b id="rs-rname"></b></span>
+            <button type="button" id="rs-clear">Not you? Clear</button>
+          </div>
         </div>
       </div>
     </div>
@@ -325,6 +329,23 @@ const uniformOff = slots.length > 0 && slots.every((x) => x.discount > 0 && x.di
   emailEl.addEventListener('input', () => { booking.email = emailEl.value; clearErr(['f-email']); });
   emailEl.addEventListener('blur', () => { const v = emailEl.value.trim(); if (v && !emailOk(v)) { $('res-email-err').textContent = 'Please check the email address.'; emailEl.setAttribute('aria-invalid', 'true'); $('f-email').classList.add('is-bad'); } });
   const syncInputs = () => { nameEl.value = booking.name; phoneEl.value = booking.phone; emailEl.value = booking.email; occEl.value = booking.occasion; };
+  /* saved details: the SAME localStorage key and shape (fk-me {name, phone, email}) that the Catering and Banquet forms write after a send */
+  const savedRow = $('rs-remember'), SAVED = ['f-name', 'f-phone', 'f-email'];
+  const digits10 = (v) => { let x = String(v || '').replace(/\D/g, ''); if (x.length > 10 && x.startsWith('91')) x = x.slice(2); if (x.length === 11 && x[0] === '0') x = x.slice(1); return x; };
+  try {
+    const me = JSON.parse(localStorage.getItem('fk-me') || 'null');
+    if (me && me.name) {
+      booking.name = me.name || ''; booking.phone = me.phone || ''; booking.email = me.email || '';
+      $('rs-rname').textContent = me.name.trim().split(/\s+/)[0]; savedRow.hidden = false;
+      SAVED.forEach((id) => { if (booking[id.slice(2)]) $(id).classList.add('is-prefilled'); });
+    }
+  } catch (x) {}
+  [['f-name', nameEl], ['f-phone', phoneEl], ['f-email', emailEl]].forEach((p) => p[1].addEventListener('input', () => $(p[0]).classList.remove('is-prefilled')));
+  $('rs-clear').addEventListener('click', () => {
+    try { localStorage.removeItem('fk-me'); } catch (x) {}
+    booking.name = booking.phone = booking.email = ''; syncInputs(); updateTicket(); savedRow.hidden = true;
+    SAVED.forEach((id) => $(id).classList.remove('is-prefilled')); nameEl.focus();
+  });
 
   /* ───────── render: Quick DOM from the booking object ───────── */
   function renderQuick() {
@@ -575,6 +596,7 @@ const uniformOff = slots.length > 0 && slots.every((x) => x.discount > 0 && x.di
       return;
     }
     clearErr();
+    try { const d = digits10(phone); localStorage.setItem('fk-me', JSON.stringify({ name, phone: d.length === 10 ? d : phone, email })); } catch (x) {}
     const date = friendly(booking.date), occasion = booking.occasion || 'Dining';
     const msg = window.fkWa.format({ kind: 'table', name, phone, date: booking.date, time: booking.time, guests: booking.guests, lines: [['Email', email], ['Occasion', occasion], ['Table', booking.table]], offer: (dOf(booking.date, booking.time) > 0 ? dOf(booking.date, booking.time) + '% off when you book online' : '') });
     const url = 'https://wa.me/919059670033?text=' + encodeURIComponent(msg);
@@ -690,6 +712,12 @@ const uniformOff = slots.length > 0 && slots.every((x) => x.discount > 0 && x.di
 </script>
 
 <script>import '../../scripts/fe-swipe.js';</script>
+<script>
+  /* phone grouping + email domain chips: loaded on the first touch of the form */
+  const rf = document.getElementById('res-form'); let rfOn = false;
+  const rfLoad = () => { if (rfOn) return; rfOn = true; import('../../scripts/fe-fields.js').then((m) => m.fields(rf)); };
+  ['pointerover', 'pointerdown', 'focusin', 'keydown'].forEach((t) => rf.addEventListener(t, rfLoad, { once: true, passive: true }));
+</script>
 <script is:inline src="/js/mx-mascot.js" defer></script>
 <style is:global>
 /* U1: compact send pill + arrow-circle swipe handle (src/scripts/fe-swipe.js) */

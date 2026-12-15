@@ -187,6 +187,23 @@ export function feFlow(cfg) {
 
   /* send: WhatsApp opens inside the tap; the tear and the check play at the same moment */
   const ding = () => { try { if (sessionStorage.getItem('fk-sound') !== '1') return; const C = window.AudioContext || window.webkitAudioContext, a = new C(), o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = 880; g.gain.setValueAtTime(.0001, a.currentTime); g.gain.exponentialRampToValueAtTime(.12, a.currentTime + .02); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + .35); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .4); } catch (x) {} };
+  /* ONE message builder: the real send and the live preview both call it, so the two can never drift apart.
+     Shared WhatsApp format (public/js/fk-wa.js); the Web3Forms payload (sent) is unchanged. A field that is empty or not yet valid is skipped. */
+  const compose = () => {
+    const core = {}, extra = [], sent = {};
+    cfg.order.forEach((id) => {
+      const el = document.getElementById(id), t = el.dataset.v; let v = el.value.trim();
+      if (el.type === 'email' && !v) return; // optional: only sent when filled
+      if (el.type === 'hidden' && !v) return; // occasion / cuisine step skipped
+      if (t === 'phone') { const x = digits(v); if (!/^[6-9]\d{9}$/.test(x)) return; v = '+91 ' + x.slice(0, 5) + ' ' + x.slice(5); }
+      else if (t === 'date') { if (!v) return; v = new Date(v + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); }
+      else if (el.tagName === 'SELECT') v = (!el.value && el.dataset.empty) ? el.dataset.empty : el.selectedOptions[0].textContent.trim();
+      const l = el.dataset.l;
+      if (l === 'Name') core.name = el.value.trim(); else if (l === 'Phone') core.phone = el.value.trim(); else if (l === 'Date') core.date = el.value.trim(); else if (l === 'Guests') core.guests = el.value.trim(); else extra.push([l, v]);
+      sent[l] = v;
+    });
+    return { sent, text: window.fkWa.format({ kind: cfg.kind, name: core.name, phone: core.phone, date: core.date, guests: core.guests, lines: extra }) };
+  };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (sending) return;
@@ -196,29 +213,17 @@ export function feFlow(cfg) {
     if (first) { if (step2.includes(first)) go(2); focusFirst(first); return; }
     sending = true; sendBtn.setAttribute('aria-busy', 'true');
     sendBtn.style.width = sendBtn.offsetWidth + 'px'; sendBtn.classList.add('is-busy'); setSendLab('Opening WhatsApp…');
-    /* one shared WhatsApp format (public/js/fk-wa.js); the Web3Forms payload (sent) is unchanged */
-    const core = {}, extra = [], sent = {};
-    cfg.order.forEach((id) => {
-      const el = document.getElementById(id), t = el.dataset.v; let v = el.value.trim();
-      if (el.type === 'email' && !v) return; // optional: only sent when filled
-      if (el.type === 'hidden' && !v) return; // occasion / cuisine step skipped
-      if (t === 'phone') { const x = digits(v); v = '+91 ' + x.slice(0, 5) + ' ' + x.slice(5); }
-      else if (t === 'date') v = new Date(v + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-      else if (el.tagName === 'SELECT') v = (!el.value && el.dataset.empty) ? el.dataset.empty : el.selectedOptions[0].textContent.trim();
-      const l = el.dataset.l;
-      if (l === 'Name') core.name = el.value.trim(); else if (l === 'Phone') core.phone = el.value.trim(); else if (l === 'Date') core.date = el.value.trim(); else if (l === 'Guests') core.guests = el.value.trim(); else extra.push([l, v]);
-      sent[l] = v;
-    });
+    const { sent, text } = compose(); /* the same builder the live preview uses */
     window.fkForm?.send('events', cfg.subject, sent, $('[name=botcheck]'));
-    try { localStorage.setItem('fk-me', JSON.stringify({ name: nameEl.value.trim(), phone: phoneEl.value.trim(), email: emailEl.value.trim() })); } catch (x) {}
-    const url = 'https://wa.me/919059670033?text=' + encodeURIComponent(window.fkWa.format({ kind: cfg.kind, name: core.name, phone: core.phone, date: core.date, guests: core.guests, lines: extra }));
+    try { localStorage.setItem('fk-me', JSON.stringify({ name: nameEl.value.trim(), phone: digits(phoneEl.value), email: emailEl.value.trim() })); } catch (x) {}
+    const url = 'https://wa.me/919059670033?text=' + encodeURIComponent(text);
     $('#fe-done-wa').href = url;
     window.open(url, '_blank', 'noopener,noreferrer');
     /* the tick pops in the chip, then the tear and the done screen play together */
     setTimeout(() => sendBtn.classList.add('is-ok'), 450);
     setTimeout(() => {
       $('.fe-step[data-step="3"] [data-fe-tk]').classList.add('is-torn');
-      done.hidden = false; void done.offsetWidth; done.classList.add('is-in'); if (innerWidth < 821) card.scrollIntoView({ behavior: 'smooth', block: 'end' }); ding();
+      done.hidden = false; void done.offsetWidth; done.classList.add('is-in'); if (innerWidth < 821) card.scrollIntoView({ behavior: 'smooth', block: 'end' }); ding(); lazy().then((x) => x.done());
     }, 750);
   });
   $('#fe-again').addEventListener('click', () => { done.classList.remove('is-in'); done.hidden = true; $$('.fe-tk').forEach((t) => t.classList.remove('is-torn')); sending = false; sendReset(); });
@@ -235,5 +240,8 @@ export function feFlow(cfg) {
   form.classList.add('fe-pre');
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { form.classList.add('fe-in'); io.disconnect(); } }, { threshold: .15 }); io.observe(card); }
   else form.classList.add('fe-in');
+  /* effects (message preview, phone grouping, email chips, step touches, enquiry card) load on the first touch of the form, not with the page */
+  let ex; const lazy = () => ex || (ex = import('./fe-extras.js').then((m) => m.feExtras({ form, card, done, compose, kind: cfg.kind })));
+  ['pointerover', 'pointerdown', 'focusin', 'keydown'].forEach((t) => form.addEventListener(t, lazy, { once: true, passive: true }));
   ready();
 }
