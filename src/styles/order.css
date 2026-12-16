@@ -209,7 +209,7 @@
   .od-scene{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);grid-template-areas:"photo cards" "rail cards" "strip strip" "note note";column-gap:clamp(16px,1.8vw,26px);row-gap:12px;padding:clamp(12px,1.4vw,20px) max(clamp(14px,3.4vw,52px),calc((100% - 1300px)/2)) clamp(24px,3vw,40px)}
   .od-scene::before{display:none}
   .od-hero-pic{position:relative;inset:auto;z-index:auto;grid-area:photo;height:auto;aspect-ratio:16/9;border-radius:24px;overflow:hidden;-webkit-mask-image:none;mask-image:none;box-shadow:0 24px 50px -22px rgba(40,24,6,.55)}
-  .od-hero-bg{object-position:50% 56%}
+  .od-hero-bg{object-position:50% 50%}
   /* light ivory fade on the top-left only (headline reads dark on it); the lower-left plate and the logo stay untouched */
   .od-hero-pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,249,238,.94) 0%,rgba(255,249,238,.78) 24%,rgba(255,249,238,0) 44%);-webkit-mask-image:linear-gradient(#000 55%,transparent 78%);mask-image:linear-gradient(#000 55%,transparent 78%)}
   .od-hero-in{grid-area:photo;z-index:2;align-self:start;justify-self:start;max-width:44%;margin:0;padding:clamp(16px,2vw,28px) 0 0 clamp(18px,2.2vw,32px)}
@@ -269,7 +269,7 @@
   /* phone: headline sits on plain ivory, the photo shows in a window below it and fades into the cards */
   .od-scene::before{display:none}
   .od-hero-pic{top:198px;bottom:auto;height:290px;-webkit-mask-image:linear-gradient(transparent 0,#000 18%,#000 80%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 18%,#000 80%,transparent 100%)}
-  .od-hero-bg{object-position:50% 52%}
+  .od-hero-bg{object-position:50% 14%}
   .od-hero-in{margin-bottom:250px}
   .od-hero-in .od-chips{display:none}
 }
