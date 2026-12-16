@@ -21,6 +21,9 @@ import partyData from '../data/party.json';
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 const pkgOpts = (partyData as any).packages.filter((p: any) => p.group === 'banquet').sort((a: any, b: any) => a.price - b.price).map((p: any) => ({ id: p.id, text: `${inr(p.price)} ${p.veg ? 'Veg' : 'Non-veg'} package` }));
 import slotsData from '../data/slots.json';
+import siteData from '../data/site.json';
+// closing time per weekday, read from site.json hours (nothing hard-coded); empty when the data is missing
+const dnHours = JSON.stringify(Object.fromEntries(((siteData as any).hours?.schedule || []).flatMap((x: any) => (x.dayOfWeek || []).map((d: string) => [d, x.close])).filter((e: any) => e[1])));
 // last slot start hour (24h) from slots.json: after it, the date strip starts at Tomorrow
 const lastHour = (() => { const t = String((slotsData as any[]).at(-1)?.time || '11 PM').match(/(\d+)\s*(AM|PM)/i); return t ? (Number(t[1]) % 12) + (/pm/i.test(t[2]) ? 12 : 0) : 23; })();
 // Lock your date: occasion tiles. v = exact text sent on WhatsApp (unchanged); t/sub = what the tile shows. Real Fursat photos only.
@@ -120,7 +123,7 @@ const FE_T = feHas('public' + FE_M + 'thumbs-480.webp');
                 <div class="fe-tiles" role="radiogroup" aria-labelledby="fe-s1-h" id="fe-tiles">
                   {occasions.map((o, i) => (
                     <label class="fe-tile" style={`--i:${i}`}>
-                      <input type="radio" name="fe-occ" value={o.v} data-t={o.t} />
+                      <input type="radio" name="fe-occ" value={o.v} data-t={o.t} data-ph={o.img2} />
                       <img src={o.img} srcset={`${o.img} ${o.w}w, ${o.img2} ${o.w2}w`} sizes="(max-width: 700px) 46vw, 250px" width={o.w2} height={o.h2} alt="" loading="lazy" decoding="async" />
                       <span class="fe-tile-txt"><b><span class="fe-tic" set:html={FE_TIC[i]} />{o.t}</b>{o.sub && <small>{o.sub}</small>}</span>
                       <span class="fe-tile-ring" aria-hidden="true"></span>
@@ -145,6 +148,7 @@ const FE_T = feHas('public' + FE_M + 'thumbs-480.webp');
                   <span class="fe-weeknav"><button type="button" class="fe-link" id="fe-week-prev" hidden><span aria-hidden="true">←</span> Earlier</button><button type="button" class="fe-link" id="fe-week-next">Next week <span aria-hidden="true">→</span></button></span>
                 </div>
                 <div class="fe-days" role="group" aria-labelledby="eq-date-l" id="fe-days"></div>
+                <p class="fe-dn" id="fe-dn" aria-live="polite" data-hours={dnHours}></p>
                 <button type="button" class="fe-pick" id="fe-pick" aria-expanded="false" aria-controls="eq-date">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                   Pick a date
@@ -338,6 +342,10 @@ const FE_T = feHas('public' + FE_M + 'thumbs-480.webp');
     /* WhatsApp text order, as before: Name, Phone, Email (if filled), Date, Occasion (if picked), Guests, Package */
     order: ['eq-name', 'eq-phone', 'eq-email', 'eq-date', 'fe-occ', 'eq-guests', 'eq-package'],
   });
+  /* ticket photo per occasion + date note: loaded on the first touch of the form */
+  const bqForm = document.querySelector('form[data-wa-form]'); let bqOn = false;
+  const bqLoad = () => { if (bqOn) return; bqOn = true; import('../scripts/fe-bq.js').then((m) => m.bq(bqForm)); };
+  ['pointerover', 'pointerdown', 'focusin', 'keydown'].forEach((t) => bqForm.addEventListener(t, bqLoad, { once: true, passive: true }));
   /* package prefilled from the Craft your feast choice */
   const pkgSel = document.getElementById('eq-package');
   document.addEventListener('pb:pkg', (e) => { const o = [...pkgSel.options].find((x) => x.dataset.pkg === e.detail.id); if (o) pkgSel.value = o.value; });
@@ -345,6 +353,9 @@ const FE_T = feHas('public' + FE_M + 'thumbs-480.webp');
 </Base>
 
 <style is:global>
+/* date note: weekday facts only; its height is always reserved (no layout shift) */
+.fe-dn { position: relative; min-height: 20px; margin: 10px 0 0; font: 400 13px/20px 'Poppins', sans-serif; color: #6f6a66; }
+.fe-dn > span { position: absolute; left: 0; top: 0; white-space: nowrap; }
 /* bx: package tags were .72rem (11.5px): 12px minimum */
 .pb-pkg .pb-tag { font-size: .75rem; }
 
