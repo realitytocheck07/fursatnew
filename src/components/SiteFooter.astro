@@ -225,6 +225,28 @@ const hasLegalDialog = Astro.url.pathname === '/';
   .sf-curtain-lift { position:relative; z-index:1; }
   .sf-footer.sf-curtain::before { content:""; position:absolute; left:0; right:0; top:0; height:72px; background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,0)); pointer-events:none; z-index:2; }
 
+  /* PHONE ONLY (up to 639 px): designed tiles instead of a plain link list, the action row back, a bigger cocktail beside the brand, and the giant wordmark lifted above the floating bars so it can be seen. Tablet and desktop rules above are untouched. */
+  @media (max-width:639px) {
+    .sf-brand { max-width:calc(100% - 108px); min-height:136px; }
+    .sf-tagline { line-height:1.45; text-wrap:balance; }
+    .sf-glass { top:56px; right:10px; width:98px; }
+    .sf-actions { display:grid; grid-template-columns:1.3fr 1fr .8fr; gap:8px; margin-top:6px; }
+    .sf-actions .sf-btn { min-height:46px; padding:0 10px; font-size:.875rem; }
+    .sf-visit { border:1px solid rgba(255,225,163,.3); }
+    .sf-explore, .sf-celebrate, .sf-connect { grid-column:1 / -1; }
+    .sf-explore { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:stretch; }
+    .sf-celebrate { display:grid; grid-template-columns:1fr; gap:8px; align-items:stretch; }
+    .sf-explore .sf-title, .sf-celebrate .sf-title, .sf-explore .sf-order { grid-column:1 / -1; margin:2px 0 0; }
+    .sf-explore .sf-order { margin-top:2px; }
+    .sf-conn-links { display:grid; grid-template-columns:1fr; gap:8px; width:100%; }
+    .sf-ig { width:100%; }
+    .sf-explore .sf-link, .sf-celebrate .sf-link, .sf-conn-links .sf-link { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:44px; padding:0 14px; border-radius:12px; background:rgba(22,3,3,.34); border:1px solid rgba(255,225,163,.22); font-weight:500; }
+    .sf-celebrate .sf-link { border-color:rgba(255,225,163,.5); background:linear-gradient(135deg,rgba(255,225,163,.17),rgba(22,3,3,.34)); }
+    .sf-explore .sf-link::after, .sf-celebrate .sf-link::after, .sf-conn-links .sf-link::after { content:"\203A"; position:static; height:auto; background:none; transform:none; transition:none; margin-left:8px; color:var(--sf-gold); font-size:1.35rem; line-height:1; }
+    .sf-band { padding-bottom:calc(var(--mb-clear,76px) + 176px + env(safe-area-inset-bottom,0px)); }
+    .sf-giant { bottom:calc(var(--mb-clear,76px) + 100px + env(safe-area-inset-bottom,0px)); }
+    .sf-js.sf-in .sf-giant { opacity:.17; }
+  }
 </style>
 
 <script is:inline>
