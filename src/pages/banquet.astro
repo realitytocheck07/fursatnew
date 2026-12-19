@@ -28,7 +28,7 @@ const dnHours = JSON.stringify(Object.fromEntries(((siteData as any).hours?.sche
 const lastHour = (() => { const t = String((slotsData as any[]).at(-1)?.time || '11 PM').match(/(\d+)\s*(AM|PM)/i); return t ? (Number(t[1]) % 12) + (/pm/i.test(t[2]) ? 12 : 0) : 23; })();
 // Lock your date: occasion tiles. v = exact text sent on WhatsApp (unchanged); t/sub = what the tile shows. Real Fursat photos only.
 const occasions = [
-  { v: 'Birthday Celebration', t: 'Birthday', sub: '', img: '/assets/celebrations/birthday-cake-dad-360.webp', w: 360, img2: '/assets/celebrations/birthday-cake-dad-640.webp', w2: 640, h2: 853 },
+  { v: 'Birthday Celebration', t: 'Birthday', sub: '', img: '/assets/celebrations/birthday-cake-dad-360.webp', w: 360, img2: '/assets/celebrations/birthday-cake-dad-640.webp', w2: 640, h2: 853, ph: '/assets/celebrations/balloon-arch-family-1120.webp' },
   { v: 'Wedding / Sangeet / Reception', t: 'Wedding', sub: 'Sangeet · Reception', img: '/assets/venue/banquet/banquet-hall-04-480.webp', w: 480, img2: '/assets/venue/banquet/banquet-hall-04-720.webp', w2: 720, h2: 960 },
   { v: 'Corporate Gala / Seminar', t: 'Corporate', sub: 'Gala · Seminar', img: '/assets/celebrations/talk-event-stage-360.webp', w: 360, img2: '/assets/celebrations/talk-event-stage-640.webp', w2: 640, h2: 853 },
   { v: 'Anniversary Celebration', t: 'Anniversary', sub: '', img: '/assets/venue/banquet/banquet-stage-01-480.webp', w: 480, img2: '/assets/venue/banquet/banquet-stage-01-720.webp', w2: 720, h2: 960 },
@@ -123,7 +123,7 @@ const FE_T = feHas('public' + FE_M + 'thumbs-480.webp');
                 <div class="fe-tiles" role="radiogroup" aria-labelledby="fe-s1-h" id="fe-tiles">
                   {occasions.map((o, i) => (
                     <label class="fe-tile" style={`--i:${i}`}>
-                      <input type="radio" name="fe-occ" value={o.v} data-t={o.t} data-ph={o.img2} />
+                      <input type="radio" name="fe-occ" value={o.v} data-t={o.t} data-ph={o.ph || o.img2} />
                       <img src={o.img} srcset={`${o.img} ${o.w}w, ${o.img2} ${o.w2}w`} sizes="(max-width: 700px) 46vw, 250px" width={o.w2} height={o.h2} alt="" loading="lazy" decoding="async" />
                       <span class="fe-tile-txt"><b><span class="fe-tic" set:html={FE_TIC[i]} />{o.t}</b>{o.sub && <small>{o.sub}</small>}</span>
                       <span class="fe-tile-ring" aria-hidden="true"></span>
